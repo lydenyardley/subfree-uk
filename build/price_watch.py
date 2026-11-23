@@ -225,6 +225,11 @@ MONEY = re.compile(
 CARD_PRICE = re.compile(
     r"£\s*(\d{1,3}(?:,\d{3})*(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?)"
 )
+# A bundle card names the same model with a quantity above one. The recorded
+# price is for one unit, so "4 Cameras" is a different product.
+CARD_PACK = re.compile(
+    r"\b(\d+)[\s-]*(?:x|cameras?|packs?|units?|kits?)\b", re.IGNORECASE
+)
 CURRENCY = {
     "£": "GBP",
     "GBP": "GBP",
@@ -796,11 +801,13 @@ def card_price(value: str) -> float | None:
 
 
 def card_matches(want: Want, adapter: Adapter, card: str) -> bool:
-    """Whether a listing card names the recorded product."""
+    """Whether a listing card names the recorded product, one unit of it."""
     match = adapter.match or want.model
     terms = [normalise(part) for part in match.split("|") if part.strip()]
     haystack = normalise(card)
-    return any(term and term in haystack for term in terms)
+    if not any(term and term in haystack for term in terms):
+        return False
+    return not any(int(count) > 1 for count in CARD_PACK.findall(card))
 
 
 def configuration_matches(want: Want, text: str) -> bool:

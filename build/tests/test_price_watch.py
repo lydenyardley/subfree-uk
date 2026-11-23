@@ -278,7 +278,7 @@ class FixtureTests(unittest.IsolatedAsyncioTestCase):
             cards = await read_listing_cards(page, (".product-card",))
         finally:
             await page.close()
-        self.assertEqual(len(cards), 3)
+        self.assertEqual(len(cards), 4)
         rlc = make_want(
             row_id="reo-rlc820a", source="reo_gb_home", model="RLC-820A"
         )
@@ -305,6 +305,10 @@ class FixtureTests(unittest.IsolatedAsyncioTestCase):
             [cards[1]],
         )
         self.assertEqual(card_price(cards[1]), 82.49)
+        bundle = cards[2]
+        self.assertIn("4 Cameras", bundle)
+        self.assertEqual(card_price(bundle), 219.79)
+        self.assertFalse(card_matches(rlc, Adapter(match="RLC-820A"), bundle))
 
     def test_a_blocked_page_retries_in_the_fallback_browser(self) -> None:
         blocked = Observation(want=make_want(), status=BLOCKED, detail="HTTP 403")

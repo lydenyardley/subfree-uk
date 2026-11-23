@@ -872,7 +872,7 @@ RINGS = {
          "lasts up to 14 days and adds nothing to the price. It has no Home "
          "Assistant integration."),
         ("batt", "Best value:", "{v:rc-2:RingConn Gen 2}",
-         ", which keeps its data free for {p:rc-2}, adds the sleep-apnea "
+         ", which keeps its data free, adds the sleep-apnea "
          "insights the Air leaves out, and lasts up to 12 days on a charge."),
         ("avoid", "Avoid if you won't pay monthly:", "{v:oura-5:Oura Ring 5}",
          " shows only three daily scores without its membership; the sleep "
