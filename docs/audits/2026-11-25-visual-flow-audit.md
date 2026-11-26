@@ -79,6 +79,7 @@ here so a later pass does not reopen them as new work.
 | Say "no affiliate links" once | 28 Oct, minor | Fixed. `category records` fails a page that still claims there are no affiliate links |
 | Stop repeating the count three times | 28 Oct, minor | Fixed for the meta line. The dek and the count line still name it, which is the pair doing work |
 | The short-answer rail is clipped at 1440 | 7 Nov, finding 4 | Not reproduced. The rail ends inside the viewport and wraps, as `home-desktop-1440.png` shows |
+| Close the source card on a padding click | 15 Nov, scan 2 | Not reproduced. A click on the padding or the backdrop targets the dialog, and the card closes. A click on the heading or body text leaves it open. The one-line test is correct |
 | Give the legacy redirect the site shell | 7 Nov, finding 6 | Deliberate. It is a 487-byte redirect, and `generated alias` holds it there |
 | Explain the row colours and badges | 11 Nov, task 6 | The badge text carries the meaning. Not re-raised |
 | Tone down white photo tiles in dark | 11 Nov, task 13 | Fixed. The photo filter dims every tile |
@@ -95,7 +96,7 @@ page, per the 15 November scan).
 
 ## Tasks
 
-There are 30. Each has one number. The source line names the earlier
+There are 29. Each has one number. The source line names the earlier
 documents that raised it, and the task that absorbs the duplicates.
 
 ### 1. [P1] The comparison loses its column names while it is still being read
@@ -106,11 +107,11 @@ measured the same header.
 **Screens.** `compare-3-desktop.png`, `compare-3-mobile.png`.
 
 **Measured.** At 1440 the comparison panel is 979px tall and its table
-904px. After scrolling 700px into the panel the header's top is -642px
-and its bottom -511px. The header is not sticky. The cost row is pinned
-at the top of the table, so the names leave before the first
-specification row. `.cmp-t thead th` is still `position: relative` in
-`build/page.css`.
+904px. The cost row is the table's first row and is not sticky. After
+scrolling the window 700px with the panel at the top the header's top is
+-642px and its bottom -511px, and the cost row follows it off screen at
+-510px. `.cmp-t thead th` is `position: relative`, and `.cmp-scroll`
+cannot scroll because its content is 904px in a 904px box.
 
 **Why it matters.** A reader at `Plans` or `Storage` sees three values
 and no model names. The page's whole job is comparing those three
@@ -646,26 +647,7 @@ voice.
 
 **Command.** `$impeccable clarify`
 
-### 27. [P3] A click on the source card's own padding does not close it
-
-**Source.** 15 Nov, scan 2. Not raised by the other audits.
-
-**Measured.** The card has a custom close test, `if (ev.target === card)
-card.close()`. A click on the dialog's padding hits the dialog's inner
-box, not the element, so it does not dismiss. The card also has a close
-button and Escape, and it returns focus on close.
-
-**Why it matters.** Light dismiss is inconsistent. The guide's
-`closedby="any"` makes an outside click correct and removes part of the
-custom logic.
-
-**Fix.** Add `closedby="any"` in the emitter. Behind a feature test,
-ship the guide's pointer-position fallback, because Safari does not
-support it. Keep the close button, Escape and the focus return.
-
-**Command.** `$impeccable adapt`
-
-### 28. [P3] The photo lightbox keeps a custom outside-click test
+### 27. [P3] The photo lightbox keeps a custom outside-click test
 
 **Source.** 15 Nov, scan 3. Not raised by the other audits.
 
@@ -678,13 +660,14 @@ there to be read. The listener is custom, and the dialog has no
 can own. The rest has to stay, because a tap on the padding around the
 photo and the bar exemption are the behaviour ADR 8 fixed.
 
-**Fix.** Add `closedby="any"` with the same Safari fallback as task 27.
-Keep the click listener, or a tap on the padding around the photo stops
+**Fix.** Add `closedby="any"` with the guide's pointer-position
+fallback, because Safari does not support it. Keep the click listener,
+or a tap on the padding around the photo stops
 closing it and the `photo lightbox` check fails.
 
 **Command.** `$impeccable adapt`
 
-### 29. [P3] The phone first-paint check accepts a row at the fold
+### 28. [P3] The phone first-paint check accepts a row at the fold
 
 **Source.** 7 Nov, finding 3. Corroborated by the 7 November deep audit.
 
@@ -703,7 +686,7 @@ the bound data-driven.
 
 **Command.** `$impeccable polish`
 
-### 30. [P3] Route review is thinner than the root review
+### 29. [P3] Route review is thinner than the root review
 
 **Source.** 7 Nov, finding 7. Corroborated by the 7 November deep audit.
 
@@ -751,7 +734,7 @@ become an expected value.
 | 28 October design critique | 13 numbered, 3 minor | Tasks 1 to 4, 8, 14 to 18, 24. Task 8 declined, task 10 fixed, two minor notes fixed |
 | 7 November route critique | 7 | Tasks 1, 9, 11, 29, 30. Finding 4 not reproduced, finding 6 deliberate |
 | 11 November visual audit | 15 | The table above |
-| 15 November modern web scan | 3 | Tasks 13, 27, 28 |
+| 15 November modern web scan | 3 | Tasks 13, 27. Scan 2 closed |
 | 25 November visual and flow audit | 17 | Tasks 1, 5 to 12, 14, 19 to 26 |
 
 Every task above has one number. No earlier numbering is reused.
@@ -764,7 +747,7 @@ Every task above has one number. No earlier numbering is reused.
   rebuild code were read but not driven.
 - The print stylesheet. No page was printed to paper or PDF.
 - Firefox and Safari rendering. All measurements are Chromium, and the
-  browser-support figures in task 13 and tasks 27 to 28 come from the
+  browser-support figures in task 13 and task 27 come from the
   guides, not from a test on those engines.
 - A screen reader. Landmarks, names and focus order were checked in the
   DOM and in axe's previous runs, not with assistive technology.
