@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-23T22:27:50+00:00",
+  "updated": "2026-11-24T10:49:39+00:00",
   "rows": {
     "amazfit-helio": {
       "price": {
@@ -260,7 +260,7 @@
         },
         "currys_oura5": {
           "base": 399.0,
-          "checked": "2026-11-23",
+          "checked": "2026-11-24",
           "price": 299.0
         },
         "oura_store5": {
@@ -335,7 +335,7 @@
         },
         "currys_rc2": {
           "base": 259.0,
-          "checked": "2026-11-23",
+          "checked": "2026-11-24",
           "in_stock": true
         }
       }

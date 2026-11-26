@@ -225,10 +225,11 @@ MONEY = re.compile(
 CARD_PRICE = re.compile(
     r"£\s*(\d{1,3}(?:,\d{3})*(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?)"
 )
-# A bundle card names the same model with a quantity above one. The recorded
-# price is for one unit, so "4 Cameras" is a different product.
+# A bundle card names a quantity of the product itself with a count above one.
+# The recorded price is for one unit, so "4 Cameras" is a different product. A
+# bare multiplier is not a bundle: "3x optical zoom" is a feature of one camera.
 CARD_PACK = re.compile(
-    r"\b(\d+)[\s-]*(?:x|cameras?|packs?|units?|kits?)\b", re.IGNORECASE
+    r"\b(\d+)[\s-]*(?:x\s+)?(?:cameras?|packs?|units?|kits?)\b", re.IGNORECASE
 )
 CURRENCY = {
     "£": "GBP",
@@ -1030,7 +1031,14 @@ async def probe_site(
             ]
         finally:
             if context is not None:
-                await context.close()
+                try:
+                    await context.close()
+                except Exception:
+                    # A headed Firefox on Windows can refuse to remove a
+                    # context whose window is gone. That is a browser teardown
+                    # fault, not a reading, and it must not throw away the
+                    # page's observations from the return above.
+                    pass
 
 
 def needs_fallback(observations: Sequence[Observation]) -> bool:

@@ -310,6 +310,22 @@ class FixtureTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(card_price(bundle), 219.79)
         self.assertFalse(card_matches(rlc, Adapter(match="RLC-820A"), bundle))
 
+    async def test_a_zoom_feature_is_not_a_bundle(self) -> None:
+        page = await self.open_fixture("listing-zoom.html")
+        try:
+            cards = await read_listing_cards(page, (".product-card",))
+        finally:
+            await page.close()
+        self.assertEqual(len(cards), 2)
+        zoom, bundle = cards
+        self.assertIn("3x optical zoom", zoom)
+        rlc = make_want(
+            row_id="reo-rlc820a", source="reo_gb_home", model="RLC-820A"
+        )
+        self.assertTrue(card_matches(rlc, Adapter(match="RLC-820A"), zoom))
+        self.assertEqual(card_price(zoom), 69.99)
+        self.assertFalse(card_matches(rlc, Adapter(match="RLC-820A"), bundle))
+
     def test_a_blocked_page_retries_in_the_fallback_browser(self) -> None:
         blocked = Observation(want=make_want(), status=BLOCKED, detail="HTTP 403")
         read = Observation(
