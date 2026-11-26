@@ -23,9 +23,9 @@ The consolidation pass read the four earlier documents, checked each
 finding against the build at `a216d8e`, and kept one task per distinct
 problem. A finding that had been fixed, declined or not reproduced is in
 the closed table rather than in the numbered list. Findings measured on
-25 November keep their measurements. Findings that only the earlier documents
-carried were re-checked statically against the CSS, the script or the
-check source, and say so where no fresh browser measurement was taken.
+25 November keep their measurements. The tasks that the first
+consolidation checked only against the source, 2 to 4, 15 to 18 and 24,
+were measured in Chromium on 26 November.
 
 The detector could not read the linked stylesheet, because it resolved
 `/subfree-uk/assets/page.css` against the repository root twice. Its colour
@@ -132,7 +132,7 @@ attached to their cells.
 
 **Source.** 28 Oct, task 2. Not raised again by the later audits.
 
-**Measured.** The score cell prints `<b>6</b>/8` with no `a.src` anchor.
+**Measured.** The score cell prints `<b>5</b>/8` with no `a.src` anchor.
 `CLAIM_WHAT` has six keys, `rec`, `price`, `nosub`, `plan`, `history` and
 `ha`, and no score key. The breakdown appears only in the row's details
 panel, under `Costs & sources`.
@@ -150,21 +150,22 @@ together, as `AGENTS.md` requires.
 
 **Command.** `$impeccable clarify`
 
-### 3. [P2] The desktop short answer reads as three paragraphs, not a recommendation
+### 3. [P2] The desktop short answer reads as paragraphs, not a recommendation
 
-**Source.** 28 Oct, task 3. Not re-measured by the later audits.
+**Source.** 28 Oct, task 3. Not raised again by the later audits.
 
 **Screens.** `home-desktop-1440.png`.
 
-**Measured.** `aside.verdict` holds three `<p>` elements at 14px, each
-with a bold label and the product name bolded mid-sentence. In the 1440
-capture each is two lines of body text, with the name the same size as
-the sentence around it. The phone's `.vshort` version is three one-line
-spans, which is the denser shape.
+**Measured.** `aside.verdict` holds four `<p>` elements at 14px, three
+answers and the avoid line. At 1440 the answers run 2, 1 and 2 lines,
+and the avoid line runs 2. Each has a bold label, and the
+product name is a 14px link at weight 600, the same size as the sentence
+around it. The phone's `.vshort` is four one-line spans, which is the
+denser shape.
 
 **Why it matters.** The rail is the first thing a deciding reader reads,
 and at 1440 the product names look like text rather than the three
-answers. The phone version solves the same content in three lines.
+answers. The phone version solves the same content in four short lines.
 
 **Fix.** Give each line the same shape. A small caps label, the product
 as the first words at 16px, then one line of reason, and the avoid line
@@ -435,7 +436,7 @@ is deliberate and a blanket 16px would break the table's columns.
 
 ### 15. [P3] The source card is the narrowest column with the smallest date
 
-**Source.** 28 Oct, task 6. Not re-measured by the later audits.
+**Source.** 28 Oct, task 6. Not raised again by the later audits.
 
 **Measured.** `#card` is `max-width: min(92vw, 340px)`. Its date line is
 12px, against 14px body text, and its arithmetic lines wrap inside those
@@ -451,7 +452,7 @@ phone's edge-to-edge dock, and set `.card-date` to 13px.
 
 ### 16. [P3] Section headings are 13px uppercase with no step above the body
 
-**Source.** 28 Oct, task 7. Not re-measured by the later audits.
+**Source.** 28 Oct, task 7. Not raised again by the later audits.
 
 **Measured.** `section.method h2` is `700 13px` uppercase with 13px
 body text. "How we worked it out" and "Sources" therefore read as
@@ -471,12 +472,14 @@ eyebrow style for labels inside a section.
 **Source.** 28 Oct, task 11. Not raised again.
 
 **Measured.** The filters markup ships `open`, and `fitFilters()` closes
-the disclosure only at 520px and below. In the 1440 capture the open band
-is roughly 130px tall and shows seven controls before the first row.
+the disclosure only at 520px and below. At 1440 the open disclosure is
+76px tall and holds seven controls. Closing it lifts the first row from
+602px to 567px, 35px.
 
-**Why it matters.** A reader arriving with no filter in mind pays a
-screen band for controls they will not use. The active count in the
-summary would still say when a filter is on.
+**Why it matters.** A reader arriving with no filter in mind pays 35px
+and seven controls before the first row. The active count in the summary
+would still say when a filter is on. The gain is smaller than the October
+audit's 80px estimate, so this is the weakest task in the list.
 
 **Fix.** Close the disclosure by default at every width and put the
 active filter count in its summary.
@@ -597,13 +600,13 @@ these filters." Keep the current sentence when they differ.
 
 **Command.** `$impeccable clarify`
 
-### 24. [P3] The empty state sits in the middle of the page, away from the filters
+### 24. [P3] The empty state sits in the middle of the table, away from the filters
 
 **Source.** 28 Oct, minor observations. Not raised again.
 
 **Measured.** `.empty` is `margin: 0 auto` with centred text. At 1440 the
-message and its recovery buttons sit in the middle of the table's width,
-while the price handles that emptied it are at the left.
+message block is 526px wide and centred at x=720, which is the table's
+own centre, while the price handles that emptied it are at the left.
 
 **Why it matters.** The fix and its cause are a screen apart.
 
