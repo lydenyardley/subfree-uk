@@ -1,18 +1,31 @@
 # Visual, flow and detail audit, 25 November 2026
 
-**Date:** 25 November 2026
-**Reviewed commit:** `843ec5c` `chore(prices): apply the 23 November price
-watch readings`, 23 November 2026, plus the uncommitted price-watch changes
-in the tree at the time (the ledger, the watcher and its tests). The pages
-were served from a local build of that tree.
+**Date:** 25 November 2026. Consolidated 26 November 2026.
+**Reviewed commit:** `a216d8e`, with the pages last generated from `843ec5c`.
+`a216d8e` changed only the price watcher, two ledger entries and its tests,
+and the build regenerates the same pages.
 **Scope:** all six category pages, the 404 page and the legacy alias, at
 1440x900, 1280, 1200, 1101, 1000, 900, 821, 390x844 and 320x640.
+**Supersedes:** `2026-10-28-design-critique.md`,
+`2026-11-07-impeccable-route-critique.md`, `2026-11-11-visual-audit.md` and
+`2026-11-15-modern-web-scan.md`, all deleted on 26 November 2026. Every
+open finding from those four is a numbered task below, once. The
+`2026-11-07-deep-app-audit.md` remains, and it corroborates tasks 1, 11,
+29 and 30.
 **Method:** read-only. The local build was served under its real
 `/subfree-uk/` base path and inspected in Playwright Chromium at 1x on
 desktop and 2x on phones. Light and dark themes were both measured. No
 general sub-agent was available, so the design review and the detector
 evidence ran in one context. The Impeccable detector ran over all seven
 HTML files.
+
+The consolidation pass read the four earlier documents, checked each
+finding against the build at `a216d8e`, and kept one task per distinct
+problem. A finding that had been fixed, declined or not reproduced is in
+the closed table rather than in the numbered list. Findings measured on
+25 November keep their measurements. Findings that only the earlier documents
+carried were re-checked statically against the CSS, the script or the
+check source, and say so where no fresh browser measurement was taken.
 
 The detector could not read the linked stylesheet, because it resolved
 `/subfree-uk/assets/page.css` against the repository root twice. Its colour
@@ -22,7 +35,8 @@ detector.
 
 Screenshots are in `docs/audits/screenshots-2026-11-25/`. The repository's
 `.gitignore` excludes `*.png` and the root `screenshots/` folder, so the
-images and the harness stay local and only this document is versioned.
+images and the harness stay local and only this document is versioned. The
+older `screenshots-2026-11-11/` folder stays on disk, unversioned.
 
 ## Severity key
 
@@ -49,22 +63,54 @@ images and the harness stay local and only this document is versioned.
   the tray button, the theme toggle and its persistence across a reload,
   the category menu and its navigation, the source card on desktop and
   phone, and the photo lightbox.
+- The 404 page now loads the site stylesheet, so it is no longer rendered
+  in the browser's default serif.
 
-## Recommendations
+## Closed, declined or not reproduced
 
-Each heading carries `[carried over, task N]` when the 11 November audit
-already raised the same problem, or `[new]` when this pass measured it
-for the first time. Eleven are carried over and six are new.
+These were findings in one of the four earlier audits. They are recorded
+here so a later pass does not reopen them as new work.
 
-### 1. [P1] [new] The comparison loses its column names while it is still being read
+| Finding | Source | Status on 26 November |
+|---|---|---|
+| Move the comparison labels to 12px sentence case | 28 Oct, task 9 | Folded into task 14, which raises the same labels |
+| Reduce the coloured side rule to three verdicts | 28 Oct, task 8 | Declined in ADR 22. The rule is the verdict mark, not decoration |
+| Make the column handle visible before hover | 28 Oct, task 10 | Fixed. `.cmp-move .grip` is a bordered 26x18 pill painted at rest. Hover changes its fill only |
+| Say "no affiliate links" once | 28 Oct, minor | Fixed. `category records` fails a page that still claims there are no affiliate links |
+| Stop repeating the count three times | 28 Oct, minor | Fixed for the meta line. The dek and the count line still name it, which is the pair doing work |
+| The short-answer rail is clipped at 1440 | 7 Nov, finding 4 | Not reproduced. The rail ends inside the viewport and wraps, as `home-desktop-1440.png` shows |
+| Give the legacy redirect the site shell | 7 Nov, finding 6 | Deliberate. It is a 487-byte redirect, and `generated alias` holds it there |
+| Explain the row colours and badges | 11 Nov, task 6 | The badge text carries the meaning. Not re-raised |
+| Tone down white photo tiles in dark | 11 Nov, task 13 | Fixed. The photo filter dims every tile |
+| Say which column the bold figure comes from | 11 Nov, task 15 | Folded into task 14, which raises the 12px caption |
+| Detector `icon-tile-stack`, 6 findings | 25 Nov, detector | False positive. No `h2` has a 28 to 48px block as its previous sibling |
+| Detector `side-tab`, 6 findings | 25 Nov, detector | The 3px verdict rule. Declined in ADR 22 |
+| Detector `flat-type-hierarchy`, 6 findings | 25 Nov, detector | Compares 12px and 13px labels and ignores the 50px `h1`. Declined in ADR 22 |
+| Detector `aphoristic-cadence`, 3 findings | 25 Nov, detector | Factual disclosures in the row copy. Declined in ADR 22 |
+
+Declined and not reopened: stacking the comparison at phone width (ADR 7
+and 8, reopened by task 6 with new measurements), the Popover API for the
+source card (ADR 24), and `light-dark()` for images (too new for a public
+page, per the 15 November scan).
+
+## Tasks
+
+There are 30. Each has one number. The source line names the earlier
+documents that raised it, and the task that absorbs the duplicates.
+
+### 1. [P1] The comparison loses its column names while it is still being read
+
+**Source.** 28 Oct, task 1. 7 Nov, finding 1. 25 Nov, task 1. All three
+measured the same header.
 
 **Screens.** `compare-3-desktop.png`, `compare-3-mobile.png`.
 
 **Measured.** At 1440 the comparison panel is 979px tall and its table
 904px. After scrolling 700px into the panel the header's top is -642px
-and its bottom -511px, with `position: static`. The cost row is pinned at
-the top of the table, so the names leave before the first specification
-row.
+and its bottom -511px. The header is not sticky. The cost row is pinned
+at the top of the table, so the names leave before the first
+specification row. `.cmp-t thead th` is still `position: relative` in
+`build/page.css`.
 
 **Why it matters.** A reader at `Plans` or `Storage` sees three values
 and no model names. The page's whole job is comparing those three
@@ -81,7 +127,71 @@ attached to their cells.
 
 **Command.** `$impeccable adapt`
 
-### 2. [P2] [carried over, task 4] Five rows offer "Check price" where the sorted figure belongs
+### 2. [P1] The score is the only figure with no source card
+
+**Source.** 28 Oct, task 2. Not raised again by the later audits.
+
+**Measured.** The score cell prints `<b>6</b>/8` with no `a.src` anchor.
+`CLAIM_WHAT` has six keys, `rec`, `price`, `nosub`, `plan`, `history` and
+`ha`, and no score key. The breakdown appears only in the row's details
+panel, under `Costs & sources`.
+
+**Why it matters.** The score is the page's own judgement, and it is the
+one number a reader cannot open. Its method sits in the section below the
+table. A reader who wants to know why a product lost a point has to open
+the panel and hold the parts in their head. On a site whose promise is that every figure can be checked, the
+only unexplained figure is the one the page invented.
+
+**Fix.** Add a score claim, with the row's breakdown sentence and the
+method as its source, and let the score in the table open it. This is a
+new claim key, so the key, the source and the check assertion land
+together, as `AGENTS.md` requires.
+
+**Command.** `$impeccable clarify`
+
+### 3. [P2] The desktop short answer reads as three paragraphs, not a recommendation
+
+**Source.** 28 Oct, task 3. Not re-measured by the later audits.
+
+**Screens.** `home-desktop-1440.png`.
+
+**Measured.** `aside.verdict` holds three `<p>` elements at 14px, each
+with a bold label and the product name bolded mid-sentence. In the 1440
+capture each is two lines of body text, with the name the same size as
+the sentence around it. The phone's `.vshort` version is three one-line
+spans, which is the denser shape.
+
+**Why it matters.** The rail is the first thing a deciding reader reads,
+and at 1440 the product names look like text rather than the three
+answers. The phone version solves the same content in three lines.
+
+**Fix.** Give each line the same shape. A small caps label, the product
+as the first words at 16px, then one line of reason, and the avoid line
+naming the three products without a sentence around them. Match the
+phone's density.
+
+**Command.** `$impeccable typeset`
+
+### 4. [P2] Selection and verdict share one green
+
+**Source.** 28 Oct, task 4. Not raised again.
+
+**Measured.** `input[type=checkbox]` uses `accent-color: var(--acc)`.
+In light mode `--acc` is `#0f5c4d` and `--v-best` is `#17694a`; in dark
+mode they are `#62c2a8` and `#5fc896`. A ticked Reolink row therefore
+shows four greens, and none of them means the same thing.
+
+**Why it matters.** Selection is state. A verdict is a judgement. One
+colour for both makes a ticked row read as four verdicts.
+
+**Fix.** Make selection neutral, for example a tick in ink on a paper box
+with the accent only as a border, and keep green for verdicts.
+
+**Command.** `$impeccable polish`
+
+### 5. [P2] Five rows offer "Check price" where the sorted figure belongs
+
+**Source.** 11 Nov, task 4. 25 Nov, task 2.
 
 **Screens.** `home-desktop-1440.png`, `home-mobile-390.png`.
 
@@ -103,7 +213,9 @@ card, for example "Price not confirmed. Last checked 2 November."
 
 **Command.** `$impeccable clarify`
 
-### 3. [P2] [carried over, task 2] The phone comparison is still not side by side
+### 6. [P2] The phone comparison is still not side by side
+
+**Source.** 11 Nov, task 2. 25 Nov, task 3.
 
 **Screens.** `compare-3-mobile.png`, `compare-3-mobile-scrolled.png`.
 
@@ -126,67 +238,51 @@ width sentence beats a 120px column.
 **Command.** `$impeccable adapt`
 
 **Note.** ADR 7 and ADR 8 declined stacking this table. This reopens the
-decision with new measurements, not with a new structure. The table now
-carries three columns and 18 rows, and the measured panel is two screens
-tall.
+decision with new measurements, not with a new structure.
 
-### 4. [P2] [carried over, task 3] The phone list is 15,632px long with no way back to Filters or Sort
+### 7. [P2] The phone list is 15,632px long and the catch starts below the fold
+
+**Source.** 11 Nov, task 3. 28 Oct, task 12. 25 Nov, task 4.
 
 **Screens.** `home-mobile-390.png`, `home-mobile-rows.png`.
 
 **Measured.** The doorbell page is 15,632px at 390, 18.5 phone screens.
 Cards measure 464 to 576px across the six categories, and the five
 doorbell cards without a confirmed price are 478 to 543px. The first
-card starts at 616px. Once past the controls
-there is no Filters, Sort or count until the reader scrolls back to the
-top. The back-to-top button appears but does not filter or sort.
+card starts at 616px. The card order puts `Main catch` after the two
+3-year figures and `Free features`, so the sentence that decides between
+two similar products is below the fold in every card. Once past the
+controls there is no Filters, Sort or count until the reader scrolls
+back to the top.
 
 **Why it matters.** A reader who wants to narrow the list after seeing
 three cards has to scroll 10,000px or more back to the controls. On the
-page's main device this is the most common detour.
+main device this is the most common detour, and the deciding sentence is
+never on the first screen.
 
 **Fix.** Cut the card to the photo, name, verdict, records state, price,
 the two 3-year figures and a two-line catch, and move `Free features`
-and the rest of the catch into `Costs & sources`. Add a 44px sticky bar
-at the top of the list with `Filters`, `Sort` and the count, shown once
-the table starts and hidden when the comparison is open.
+and the rest of the catch into `Costs & sources`. Put one clamped catch
+line under the name. Add a 44px sticky bar at the top of the list with
+`Filters`, `Sort` and the count, shown once the table starts and hidden
+when the comparison is open.
 
 **Command.** `$impeccable distill`
 
-### 5. [P2] [new] A plan's source card claims a date on which the plan was not checked
+### 8. [P2] Back to top covers the catch column and a row button
 
-**Screens.** `source-card-plan-desktop.png`.
-
-**Measured.** The card for "TP-Link Tapo TD21, the 3-year cost with a
-plan" reads "Prices and plans checked 23 November 2026." The page's own
-meta line reads "Last checked 2 November 2026." The 23rd is the row's
-price-ledger read. The plan price behind the card was checked on the
-category date, 2 November.
-
-**Why it matters.** The source card is the page's evidence surface. On a
-site whose promise is that every figure can be checked, a card that
-moves the plan 21 days closer to now is the one kind of error the whole
-design exists to prevent.
-
-**Fix.** Give each claim its own date. Price claims use the row's ledger
-date. Plan and fact claims use the category's `checked_iso`. When the two
-differ, print both, as "Price checked 23 November. Plan checked 2
-November." The card already knows which claim it opened.
-
-**Command.** `$impeccable clarify`
-
-### 6. [P2] [carried over, task 11] Back to top covers the catch column and a row button
+**Source.** 28 Oct, task 5. 11 Nov, task 11. 25 Nov, task 6.
 
 **Screens.** `home-desktop-totop-overlap.png`.
 
 **Measured.** At 1440 and scrollY 2,200 the button occupies x 1,380 to
 1,424 and y 784 to 828. It intersects the Hikvision row's catch text
-("Discontinued by Hikvision...") and its `Costs & sources` button.
+("Discontinued by Hikvision...") and its `Costs & sources` button. At
+1280 the catch column is 256px, so the button covers a larger share.
+`.catch-t` still has no right gutter.
 
 **Why it matters.** The last words of the catch column are the ones the
-reader needs, and they are exactly where a fixed control lands. On a
-1280 screen the catch column is 256px, so the button covers a larger
-share.
+reader needs, and they are exactly where a fixed control lands.
 
 **Fix.** Reserve a 56px right gutter inside the catch column above 821px,
 or show the button only while the table is not underneath it. Moving the
@@ -195,7 +291,9 @@ change.
 
 **Command.** `$impeccable layout`
 
-### 7. [P2] [new] The printers page spends its first screen on advice
+### 9. [P2] The printers page spends its first screen on advice
+
+**Source.** 7 Nov, finding 2. 25 Nov, task 7.
 
 **Screens.** `printers-mobile-390.png`, `printers-mobile-320.png`.
 
@@ -215,7 +313,9 @@ already hold.
 
 **Command.** `$impeccable distill`
 
-### 8. [P2] [carried over, task 1] Six categories are still one small disclosure
+### 10. [P2] Six categories are still one small disclosure
+
+**Source.** 11 Nov, task 1. 25 Nov, task 8.
 
 **Screens.** `category-menu-desktop.png`, `category-menu-mobile.png`.
 
@@ -236,9 +336,9 @@ the row exists.
 
 **Command.** `$impeccable layout`
 
-**Note.** The disclosure has not changed since 11 November.
+### 11. [P2] The 404 recovery links are a ragged, seamless green block
 
-### 9. [P2] [carried over, task 7] The 404 recovery links are a ragged, seamless green block
+**Source.** 7 Nov, finding 5. 11 Nov, task 7. 25 Nov, task 9.
 
 **Screens.** `404-desktop-styled.png`, `404-mobile-styled.png`.
 
@@ -246,12 +346,11 @@ the row exists.
 y positions 333, 377, 421, 465, 509 and 553. The vertical step is exactly
 44px, so they share edges with no gap. At 390 four labels wrap to two
 lines and two do not. The page has no theme button and no category
-control.
+control. The description paragraph names all six categories in prose
+immediately before six buttons that say the same thing.
 
 **Why it matters.** The page is the one place a lost reader arrives, and
-it looks less finished than the pages it links to. The paragraph above
-the links also names all six categories in prose immediately before six
-buttons that say the same thing.
+it looks less finished than the pages it links to.
 
 **Fix.** Give every link one shared width, a 100% block, and 8px between
 them. Cut the paragraph to one sentence. Reuse the normal masthead, with
@@ -259,27 +358,150 @@ the theme and category controls, so the 404 belongs to the site.
 
 **Command.** `$impeccable layout`
 
-### 10. [P3] [carried over, task 5] Half the phone's visible text is 12px or 13px
+### 12. [P2] A plan's source card claims a date on which the plan was not checked
+
+**Source.** 25 Nov, task 5. Not raised by the earlier audits.
+
+**Screens.** `source-card-plan-desktop.png`.
+
+**Measured.** The card for "TP-Link Tapo TD21, the 3-year cost with a
+plan" reads "Prices and plans checked 23 November 2026." The page's own
+meta line reads "Last checked 2 November 2026." The 23rd is the row's
+price-ledger read. The plan price behind the card was checked on the
+category date, 2 November. The card sets its date from `d.checked ||
+CHECKED` for every claim.
+
+**Why it matters.** The source card is the page's evidence surface. On a
+site whose promise is that every figure can be checked, a card that
+moves the plan 21 days closer to now is the one kind of error the whole
+design exists to prevent.
+
+**Fix.** Give each claim its own date. Price claims use the row's ledger
+date. Plan and fact claims use the category's `checked_iso`. When the two
+differ, print both, as "Price checked 23 November. Plan checked 2
+November." The card already knows which claim it opened.
+
+**Command.** `$impeccable clarify`
+
+### 13. [P2] The theme toggle stops following the system after one tap
+
+**Source.** 15 Nov, scan 1. Not raised by the other audits.
+
+**Measured.** The click handler always writes `"light"` or `"dark"` to
+`localStorage` and never clears it. `<meta name="color-scheme">` stays
+`light dark` in every page and is never updated, so browser chrome can
+disagree with a pinned page. The restore script reads the stored value
+and sets `data-theme`.
+
+**Why it matters.** A visitor whose phone switches scheme at night stays
+pinned to the opposite theme after a single tap, and the guide's rule is
+that an override should exist only while it differs from the system.
+
+**Fix.** Store the override only when it differs from the current system
+preference, and remove it when the reader toggles back to what the
+system is showing now. On each change, set the meta content to `light`,
+`dark` or `light dark`, and keep the CSS `color-scheme` in sync. Keep the
+header button. `light-dark()` is optional and can wait, and must not be
+used for images.
+
+**Command.** `$impeccable adapt`
+
+### 14. [P3] Half the phone's visible text is 12px or 13px
+
+**Source.** 11 Nov, task 5. 28 Oct, task 9. 11 Nov, task 15. 25 Nov,
+task 10.
 
 **Screens.** `home-mobile-390.png`, `printers-mobile-390.png`.
 
 **Measured.** At 390, 250 of 487 visible text runs are 12px or 13px.
 Seven are 11px. On desktop the table body is 14px and the notes are
-12px. Contrast passes in both themes, so size is the issue and not
-colour.
+12px. The comparison's 18 row labels are `600 11px` uppercase, and the
+sort caption that names the bold figure is 12px. Contrast passes in both
+themes, so size is the issue and not colour.
 
 **Why it matters.** The audience includes people buying a doorbell for a
 parent. Labels and notes are the parts that explain the bold figures,
-and they are the smallest type on the page.
+and they are the smallest type on the page. Eighteen uppercase labels is
+the hardest scan in the comparison.
 
-**Fix.** Raise the uppercase labels from 12 to 13px and the secondary
-notes from 12.5 and 13 to 14px. Leave the data at 14 and 15px. The
-density is deliberate and a blanket 16px would break the table's
-columns.
+**Fix.** Raise the uppercase labels from 12 to 13px, the secondary notes
+from 12.5 and 13 to 14px, and the sort caption with them. Set the
+comparison's row labels to 12px sentence case and keep uppercase for the
+table's short column headers. Leave the data at 14 and 15px. The density
+is deliberate and a blanket 16px would break the table's columns.
 
 **Command.** `$impeccable typeset`
 
-### 11. [P3] [new] On a phone the brand and tagline read as one name
+### 15. [P3] The source card is the narrowest column with the smallest date
+
+**Source.** 28 Oct, task 6. Not re-measured by the later audits.
+
+**Measured.** `#card` is `max-width: min(92vw, 340px)`. Its date line is
+12px, against 14px body text, and its arithmetic lines wrap inside those
+340px. This was true at `a216d8e`.
+
+**Why it matters.** The card is the page's proof surface. It should not
+be the smallest type on the page.
+
+**Fix.** Raise the card's width to about 420px on a desktop, keep the
+phone's edge-to-edge dock, and set `.card-date` to 13px.
+
+**Command.** `$impeccable typeset`
+
+### 16. [P3] Section headings are 13px uppercase with no step above the body
+
+**Source.** 28 Oct, task 7. Not re-measured by the later audits.
+
+**Measured.** `section.method h2` is `700 13px` uppercase with 13px
+body text. "How we worked it out" and "Sources" therefore read as
+labels rather than as sections. This was true at `a216d8e`.
+
+**Why it matters.** The detector's `flat-type-hierarchy` finding was
+dismissed because it ignored the 50px `h1`, not because the section step
+is right.
+
+**Fix.** Use a serif section size for `section.method h2` and keep the
+eyebrow style for labels inside a section.
+
+**Command.** `$impeccable typeset`
+
+### 17. [P3] Filters are open by default on a desktop
+
+**Source.** 28 Oct, task 11. Not raised again.
+
+**Measured.** The filters markup ships `open`, and `fitFilters()` closes
+the disclosure only at 520px and below. In the 1440 capture the open band
+is roughly 130px tall and shows seven controls before the first row.
+
+**Why it matters.** A reader arriving with no filter in mind pays a
+screen band for controls they will not use. The active count in the
+summary would still say when a filter is on.
+
+**Fix.** Close the disclosure by default at every width and put the
+active filter count in its summary.
+
+**Command.** `$impeccable distill`
+
+### 18. [P3] "Differences only" means the opposite of what it says
+
+**Source.** 28 Oct, task 13. Not raised again.
+
+**Measured.** The control reads `Differences only` followed by
+`(2 identical)` when two rows match across the three columns. The script
+fills that count from matching rows, not from identical models.
+
+**Why it matters.** "Differences only (2 identical)" is read as two
+identical models. It counts rows that match, so the label says the
+opposite of what the control does.
+
+**Fix.** Rename it "Hide 2 matching rows" and update the comparison's own
+assertion in the same change.
+
+**Command.** `$impeccable clarify`
+
+### 19. [P3] On a phone the brand and tagline read as one name
+
+**Source.** 25 Nov, task 11.
 
 **Measured.** `.mast-short` is `display: inline` at 390 and starts at
 x=97 on the wordmark's baseline. It shares the 12px size, 600 weight and
@@ -296,11 +518,9 @@ be mistaken for the name.
 
 **Command.** `$impeccable typeset`
 
-**Note.** The 11 November audit noticed that the strapline changed
-between viewports. The inline setting and the shared type are new
-measurements.
+### 20. [P3] The phone's four short-answer rules merge into one bar
 
-### 12. [P3] [new] The phone's four short-answer rules merge into one bar
+**Source.** 25 Nov, task 12.
 
 **Screens.** `pet-mobile-390.png`, `baby-mobile-390.png`.
 
@@ -319,7 +539,9 @@ own mark.
 
 **Command.** `$impeccable polish`
 
-### 13. [P3] [carried over, task 10] Sources come before the specs in a phone's details panel
+### 21. [P3] Sources come before the specs in a phone's details panel
+
+**Source.** 11 Nov, task 10. 25 Nov, task 13.
 
 **Screens.** `details-open-mobile.png`.
 
@@ -337,7 +559,9 @@ already works and can stay.
 
 **Command.** `$impeccable layout`
 
-### 14. [P3] [carried over, task 12] "NO PHOTO" tiles still look like broken images
+### 22. [P3] "NO PHOTO" tiles still look like broken images
+
+**Source.** 11 Nov, task 12. 25 Nov, task 14.
 
 **Screens.** `cameras-desktop-1440.png`, `home-desktop-totop-overlap.png`.
 
@@ -349,12 +573,14 @@ photographs.
 cell is in the model column, where the reader is matching a product.
 
 **Fix.** Use a simple outline drawing of the product type with a caption
-" No official photo" in sentence case. Keep the tile's size and ground so
+"No official photo" in sentence case. Keep the tile's size and ground so
 the column's rhythm does not change.
 
 **Command.** `$impeccable polish`
 
-### 15. [P3] [carried over, task 8] The empty state says "between £20 and £20"
+### 23. [P3] The empty state says "between £20 and £20"
+
+**Source.** 11 Nov, task 8. 25 Nov, task 15.
 
 **Screens.** `empty-state-desktop.png`, `empty-state-mobile.png`.
 
@@ -370,7 +596,24 @@ these filters." Keep the current sentence when they differ.
 
 **Command.** `$impeccable clarify`
 
-### 16. [P3] [new] The MODEL header sits 61px left of the names it labels
+### 24. [P3] The empty state sits in the middle of the page, away from the filters
+
+**Source.** 28 Oct, minor observations. Not raised again.
+
+**Measured.** `.empty` is `margin: 0 auto` with centred text. At 1440 the
+message and its recovery buttons sit in the middle of the table's width,
+while the price handles that emptied it are at the left.
+
+**Why it matters.** The fix and its cause are a screen apart.
+
+**Fix.** Left-align the empty state with the table so the recovery action
+sits beside the controls that caused it.
+
+**Command.** `$impeccable layout`
+
+### 25. [P3] The MODEL header sits 61px left of the names it labels
+
+**Source.** 25 Nov, task 16.
 
 **Measured.** At 1440 the header cell starts at x=63 and its label at
 x=79, the photo starts at 79, and the product name starts at x=140. The
@@ -386,7 +629,9 @@ one edge.
 
 **Command.** `$impeccable layout`
 
-### 17. [P3] [carried over, task 9] The short-answer box has two names
+### 26. [P3] The short-answer box has two names
+
+**Source.** 11 Nov, task 9. 25 Nov, task 17.
 
 **Measured.** The home page heads it "Short answer: which to buy". The
 other five category pages head it "The short answer".
@@ -401,41 +646,115 @@ voice.
 
 **Command.** `$impeccable clarify`
 
+### 27. [P3] A click on the source card's own padding does not close it
+
+**Source.** 15 Nov, scan 2. Not raised by the other audits.
+
+**Measured.** The card has a custom close test, `if (ev.target === card)
+card.close()`. A click on the dialog's padding hits the dialog's inner
+box, not the element, so it does not dismiss. The card also has a close
+button and Escape, and it returns focus on close.
+
+**Why it matters.** Light dismiss is inconsistent. The guide's
+`closedby="any"` makes an outside click correct and removes part of the
+custom logic.
+
+**Fix.** Add `closedby="any"` in the emitter. Behind a feature test,
+ship the guide's pointer-position fallback, because Safari does not
+support it. Keep the close button, Escape and the focus return.
+
+**Command.** `$impeccable adapt`
+
+### 28. [P3] The photo lightbox keeps a custom outside-click test
+
+**Source.** 15 Nov, scan 3. Not raised by the other audits.
+
+**Measured.** The lightbox closes on its own background, on a tap
+anywhere off the photo, and on Escape. Its bar stays, because the name is
+there to be read. The listener is custom, and the dialog has no
+`closedby`.
+
+**Why it matters.** The backdrop click is the part a browser attribute
+can own. The rest has to stay, because a tap on the padding around the
+photo and the bar exemption are the behaviour ADR 8 fixed.
+
+**Fix.** Add `closedby="any"` with the same Safari fallback as task 27.
+Keep the click listener, or a tap on the padding around the photo stops
+closing it and the `photo lightbox` check fails.
+
+**Command.** `$impeccable adapt`
+
+### 29. [P3] The phone first-paint check accepts a row at the fold
+
+**Source.** 7 Nov, finding 3. Corroborated by the 7 November deep audit.
+
+**Measured.** `phone_first_paint()` passes when
+`phone["firstRowTop"] <= phone["viewport"]`. A row starting at y=843 in
+an 844px viewport passes, with almost none of the card visible.
+
+**Why it matters.** The check proves the row begins on screen, not that
+a visitor can engage with a result. A later copy change could push
+nearly the whole first product below the fold while the check stays
+green.
+
+**Fix.** Require a useful visible portion of the first card at a
+realistic phone height, measured after a fresh load at phone width. Keep
+the bound data-driven.
+
+**Command.** `$impeccable polish`
+
+### 30. [P3] Route review is thinner than the root review
+
+**Source.** 7 Nov, finding 7. Corroborated by the 7 November deep audit.
+
+**Measured.** `category page behaviour` opens each non-root route at
+1280px and checks the row count, one price sort, the comparison, a
+source card, assets and the console. It does not run the phone, axe,
+keyboard, details, share or print suite on the other five categories.
+
+**Why it matters.** A category-specific content shape can regress in an
+interaction state that only the doorbell route exercises, while the full
+suite stays green. This is a coverage gap, not an observed route
+failure.
+
+**Fix.** Parameterise the shared browser suite over representative
+category traits, or add small data-driven route checks for the states
+that differ. Reuse property-selected fixtures so a new row does not
+become an expected value.
+
+**Command.** `$impeccable polish`
+
 ## Status of the 11 November audit
 
-| Task | Status on 25 November |
+| 11 November task | Status on 26 November |
 |---|---|
-| 1. Show six categories at the top | Still open, R8 |
-| 2. Let a phone compare two at once | Still open, R3 |
-| 3. Cut the phone list's length | Still open and longer, R4 |
-| 4. Give "Check price" rows a figure | Still open, R2 |
-| 5. Raise the small type | Still open, R10 |
-| 6. Explain row colours and badges | Unchanged. The badge text carries the meaning, so not re-raised |
-| 7. Make the 404 match the site | Styled now, links and controls still open, R9 |
-| 8. Fix the empty-state sentence | Still open, R15 |
-| 9. One name for the short answer | Still open, R17 |
-| 10. Separate Sources from specs | Still open, R13 |
-| 11. Keep back to top off the content | Still open, and now also at 1440, R6 |
-| 12. Replace "No photo" tiles | Still open, R14 |
-| 13. Tone down white tiles in dark | Fixed. The photo filter dims every tile |
-| 14. Plain words in compare and details | Not re-measured in this pass |
-| 15. Say which column the bold figure comes from | The 12px caption remains, folded into R10 |
+| 1. Show six categories at the top | Open, task 10 |
+| 2. Let a phone compare two at once | Open, task 6 |
+| 3. Cut the phone list's length | Open and longer, task 7 |
+| 4. Give "Check price" rows a figure | Open, task 5 |
+| 5. Raise the small type | Open, task 14 |
+| 6. Explain row colours and badges | Badge text carries the meaning. Closed, not a task |
+| 7. Make the 404 match the site | Styled now, links and controls open, task 11 |
+| 8. Fix the empty-state sentence | Open, task 23 |
+| 9. One name for the short answer | Open, task 26 |
+| 10. Separate Sources from specs | Open, task 21 |
+| 11. Keep back to top off the content | Open, and now also at 1440, task 8 |
+| 12. Replace "No photo" tiles | Open, task 22 |
+| 13. Tone down white tiles in dark | Fixed. Closed |
+| 14. Plain words in compare and details | Not re-measured. See Not checked |
+| 15. Say which column the bold figure comes from | Folded into task 14 |
 
-## Deterministic detector
+## Where the earlier findings live
 
-The detector returned 21 findings across the six category pages and none
-on the 404.
-
-| Finding | Count | Verdict |
+| Earlier audit | Findings | Now |
 |---|---|---|
-| `icon-tile-stack` | 6 | False positive. No `h2` on any page has a 28 to 48px block as its previous sibling. Checked on all six pages |
-| `side-tab` | 6 | The 3px verdict rule on the compare cell. Declined in ADR 22 |
-| `flat-type-hierarchy` | 6 | Compares 12px and 13px labels and ignores the 50px `h1`. Declined in ADR 22 |
-| `aphoristic-cadence` | 3 | Factual disclosures in the row copy. Declined in ADR 22 |
+| 28 October design critique | 13 numbered, 3 minor | Tasks 1 to 4, 8, 14 to 18, 24. Task 8 declined, task 10 fixed, two minor notes fixed |
+| 7 November route critique | 7 | Tasks 1, 9, 11, 29, 30. Finding 4 not reproduced, finding 6 deliberate |
+| 11 November visual audit | 15 | The table above |
+| 15 November modern web scan | 3 | Tasks 13, 27, 28 |
+| 25 November visual and flow audit | 17 | Tasks 1, 5 to 12, 14, 19 to 26 |
 
-The stylesheet warning above means the detector's colour rules did not
-run. The direct sweep found no contrast failure, so the gap did not hide
-one.
+Every task above has one number. No earlier numbering is reused.
 
 ## Not checked
 
@@ -444,18 +763,24 @@ one.
 - Column dragging with a pointer. The keyboard alternative and the
   rebuild code were read but not driven.
 - The print stylesheet. No page was printed to paper or PDF.
-- Firefox and Safari rendering. All measurements are Chromium.
+- Firefox and Safari rendering. All measurements are Chromium, and the
+  browser-support figures in task 13 and tasks 27 to 28 come from the
+  guides, not from a test on those engines.
 - A screen reader. Landmarks, names and focus order were checked in the
   DOM and in axe's previous runs, not with assistive technology.
 - The live GitHub Pages origin. The local build was served under the
   same `/subfree-uk/` base path the live site uses.
 - Retailer pages behind the prices and Amazon links.
 - The reduced-motion state.
+- Plain wording in compare and details (11 November task 14). It was
+  not re-measured in this pass.
 
 ## If only three are taken
 
-1. R1, because the comparison stops working as a comparison on scroll.
-2. R2, because a missing figure at the bottom of a cost ranking reads as
-   the dearest product.
-3. R5, because the source card is the page's proof and it carries the
-   wrong date.
+1. Task 1, because the comparison stops working as a comparison on
+   scroll.
+2. Task 2, because the one figure the page invented is the one the
+   reader cannot open.
+3. Task 12, because the source card is the page's proof and it carries
+   the wrong date for a plan. Task 5 is the next one, because a missing
+   figure at the bottom of a cost ranking reads as the dearest product.
