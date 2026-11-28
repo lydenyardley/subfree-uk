@@ -222,6 +222,9 @@ the scheduled task cannot record a blind source as a clean run.
   `family()`, `cheapest()`, `lead_ids()`) and their columns, names and counts
   from the category record, so a new row or a new category does not mean editing
   an expected value. A check that names a product id or a count of rows is a bug.
+- The data and price properties, and the fix history they guard, are in
+  `docs/property-invariants.md`. Run them with
+  `python -m unittest build.tests.test_properties`.
 - The byte budget is a check too (`transfer budget`): the page, the stylesheet
   and the script are gzipped and measured against the ceilings in
   `docs/performance-budget.md`. Raising one is a design decision, not a fix.
