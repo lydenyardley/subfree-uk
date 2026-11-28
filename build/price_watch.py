@@ -828,7 +828,11 @@ def configuration_matches(want: Want, text: str) -> bool:
     if first and first not in haystack:
         return False
     size = re.search(r"\bsize\s+(\d+)\b", note, re.IGNORECASE)
-    return size is None or re.search(rf"\b{size.group(1)}\b", haystack) is not None
+    if size is None:
+        return True
+    # The size phrase, not the bare number: a page for size 2 with a £1
+    # delivery line must not satisfy an offer recorded for size 1.
+    return re.search(rf"\bsize\s+{size.group(1)}\b", haystack) is not None
 
 
 async def dismiss_google_consent(
