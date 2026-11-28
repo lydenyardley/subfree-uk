@@ -46,7 +46,7 @@ VERSION = 1
 
 DATE_TEXT = re.compile(
     r"\b\d{1,2} (?:January|February|March|April|May|June|July|August|"
-    r"September|October|November|December) \d{4}\b"
+    r"September|October|November|December) \d{1,4}\b"
 )
 MONTHS = (
     "January", "February", "March", "April", "May", "June",
