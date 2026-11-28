@@ -59,6 +59,8 @@ The whole suite, including the browser fixtures, is
 | P30 | A Check price CSV row prints no figure | Exhaustive | `test_a_check_price_csv_row_prints_no_figure` |
 | P31 | Every CSV is LF only, rectangular and one line per row | Exhaustive | `test_every_csv_is_lf_only_and_rectangular` |
 | P32 | One read is singular and more than one is plural | Direct | `test_one_read_is_singular_and_more_are_plural` |
+| P33 | An external link opens a new tab, keeps a paid rel and is left alone when it already names a target | Direct | `test_an_external_link_opens_a_new_tab`, `test_a_paid_rel_is_kept_and_noopener_is_added`, `test_an_internal_link_or_a_named_target_is_left_alone`, `test_the_link_transform_is_idempotent` |
+| P34 | A check date appears once in a note, whatever the note's original wording | Search | `test_a_note_keeps_one_check_date_however_often_it_is_stamped`, `test_a_note_without_a_date_gains_one`, `test_a_note_with_a_date_moves_it` |
 
 ## The counterexample
 
@@ -76,6 +78,11 @@ the case to `size=1, listed=2, price=1`.
 
 The matcher now requires the phrase `size 1`, not the number alone. P11 and
 P12 hold on both sides of the boundary.
+
+P34 found a second counterexample. `note_with_date` writes a year without
+padding, but the date pattern required four digits, so `1 January 999` was
+stamped a second time. The pattern now accepts one to four digits, which is
+the range the formatter can print.
 
 ## Finite proofs
 

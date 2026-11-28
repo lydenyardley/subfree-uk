@@ -27,7 +27,14 @@ sys.path.insert(0, str(ROOT))
 from hypothesis import given, settings, strategies as st
 
 import rows
-from ledger import Ledger, PriceEntry, RowEntry, Reading, apply_to_rows
+from ledger import (
+    Ledger,
+    PriceEntry,
+    RowEntry,
+    Reading,
+    apply_to_rows,
+    note_with_date,
+)
 from model import parse_lineup
 from price_watch import (
     Adapter,
@@ -363,6 +370,58 @@ class MatchingProperties(unittest.TestCase):
 
         self.assertEqual(
             parse_money(f"£{value:,.2f}"), (value, "GBP")
+        )
+
+
+class LinkAndDateProperties(unittest.TestCase):
+    def test_an_external_link_opens_a_new_tab(self) -> None:
+        out = builder.external_targets(
+            '<a href="https://example.test/x">x</a>'
+        )
+
+        self.assertIn('target="_blank"', out)
+        self.assertIn('rel="noopener noreferrer"', out)
+
+    def test_a_paid_rel_is_kept_and_noopener_is_added(self) -> None:
+        out = builder.external_targets(
+            '<a href="https://example.test/x" rel="sponsored nofollow">x</a>'
+        )
+
+        self.assertIn('rel="sponsored nofollow noopener"', out)
+        self.assertIn('target="_blank"', out)
+
+    def test_an_internal_link_or_a_named_target_is_left_alone(self) -> None:
+        internal = '<a href="/subfree-uk/cameras/">x</a>'
+        named = '<a href="https://example.test/x" target="_self">x</a>'
+
+        self.assertEqual(builder.external_targets(internal), internal)
+        self.assertEqual(builder.external_targets(named), named)
+
+    def test_the_link_transform_is_idempotent(self) -> None:
+        once = builder.external_targets(
+            '<a href="https://example.test/x">x</a>'
+        )
+
+        self.assertEqual(builder.external_targets(once), once)
+
+    @given(st.text(max_size=40), st.dates())
+    @FAST
+    def test_a_note_keeps_one_check_date_however_often_it_is_stamped(
+        self, note: str, day: date
+    ) -> None:
+        once = note_with_date(note, day.isoformat())
+
+        self.assertEqual(note_with_date(once, day.isoformat()), once)
+
+    def test_a_note_without_a_date_gains_one(self) -> None:
+        self.assertEqual(
+            note_with_date("Shop", DAY), "Shop, checked 26 November 2026"
+        )
+
+    def test_a_note_with_a_date_moves_it(self) -> None:
+        self.assertEqual(
+            note_with_date("Shop, checked 1 November 2026", DAY),
+            "Shop, checked 26 November 2026",
         )
 
 
