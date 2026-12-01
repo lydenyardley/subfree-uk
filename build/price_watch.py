@@ -79,27 +79,32 @@ COVERAGE_DAYS = 7
 REFUSALS_PATH = HERE / "price_refusals.json"
 ACCEPTABLE_STATUSES = FALLBACK_STATUSES | {DEAD}
 
-# The pages that list more than one product. A JSON-LD product must be matched
-# by name there; a single CSS price on the page could belong to a neighbour. A
-# product page with one recorded row is safe to read with CSS when it has no
-# JSON-LD.
+# The pages that list more than one product or variant, where the recorded row
+# is one of them. A JSON-LD product or a card must be matched there; one CSS
+# price on the page could belong to a neighbour. A product page with one
+# recorded row and one price is safe to read with CSS when it has no JSON-LD.
 LISTING_SOURCES = {
+    "reo_arguspt",
     "reo_store",
 }
 
 # The Blink Gen 2 last price is a review citation, not a live shop page.
 PRICE_WATCH_SKIP = {"cc_blink_gen2"}
 
-# Product cards on pages whose offers are not in JSON-LD. The card text holds
-# the product name and the current and crossed-out prices in that order.
+# The cards on pages without JSON-LD. The card text holds the name the row is
+# matched on and the current and crossed-out prices in that order. The Reolink
+# product page selects a two-camera bundle, and the single kit sits in the
+# vendor's secondary variation box beside it.
 LISTING_CSS: dict[str, tuple[str, ...]] = {
+    "reo_arguspt": ("[class*='reo-secondary-best-variation-box']",),
     "reo_store": ("[class*='product-details']",),
 }
 
-# Product names used only where one page holds several products. A single
-# product page needs no name match. These are the shortest strings that pick the
-# right product out of the page's JSON-LD.
+# The name a card or a JSON-LD product must carry to be the row's. A single
+# product page needs no name yet, while a page holding several products or
+# variants does. These are the shortest strings that pick the right one.
 ROW_MATCH: dict[str, dict[str, str]] = {
+    "reo_arguspt": {"reo-arguspt": "1 Camera (Wi-Fi 6, White)"},
     "reo_store": {
         "reo-wifi": "Reolink Video Doorbell WiFi",
         "reo-poe": "Reolink Video Doorbell PoE",

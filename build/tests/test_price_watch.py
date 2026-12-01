@@ -25,6 +25,7 @@ import price_watch
 from catalog import CATEGORIES
 from price_watch import (
     BLOCKED,
+    LISTING_CSS,
     READ,
     UNREADABLE,
     Adapter,
@@ -335,6 +336,19 @@ class FixtureTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn("4 Cameras", bundle)
         self.assertEqual(card_price(bundle), 219.79)
         self.assertFalse(card_matches(rlc, Adapter(match="RLC-820A"), bundle))
+
+    async def test_a_variant_card_is_read_by_its_label(self) -> None:
+        page = await self.open_fixture("variants.html")
+        try:
+            cards = await read_listing_cards(page, LISTING_CSS["reo_arguspt"])
+        finally:
+            await page.close()
+        self.assertEqual(len(cards), 1)
+        want = make_want(
+            row_id="reo-arguspt", source="reo_arguspt", model="Argus PT Ultra"
+        )
+        self.assertTrue(card_matches(want, adapter_for(want), cards[0]))
+        self.assertEqual(card_price(cards[0]), 111.99)
 
     def test_a_two_cam_kit_is_not_one_unit(self) -> None:
         argus = make_want(
