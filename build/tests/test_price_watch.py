@@ -310,6 +310,21 @@ class FixtureTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(card_price(bundle), 219.79)
         self.assertFalse(card_matches(rlc, Adapter(match="RLC-820A"), bundle))
 
+    def test_a_two_cam_kit_is_not_one_unit(self) -> None:
+        argus = make_want(
+            row_id="reo-arguspt", source="reo_gb_home", model="Argus PT Ultra"
+        )
+        adapter = Adapter(match="Argus PT Ultra 4K Color Night Vision")
+        kit = (
+            "£100.00 OFF Argus PT Ultra 4K Color Night Vision 2-Cam Kit (White) "
+            "with Home Hub £259.99"
+        )
+        single = (
+            "Argus PT Ultra 4K Color Night Vision 1 Camera (White) £119.99"
+        )
+        self.assertFalse(card_matches(argus, adapter, kit))
+        self.assertTrue(card_matches(argus, adapter, single))
+
     async def test_a_zoom_feature_is_not_a_bundle(self) -> None:
         page = await self.open_fixture("listing-zoom.html")
         try:

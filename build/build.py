@@ -216,13 +216,22 @@ def with_links(text, by_id):
     drift from the table."""
     def figure(m):
         row = by_id[m.group(2)]
-        # A "Check price" row has no price of its own to print, so no total either.
+        # A shop that stops selling a row hides its figure, and the table says
+        # "Check price". The sentence keeps its words and loses the figure.
         if row.get("price_check"):
-            raise ValueError(f"{m.group(0)} names a row with no shown price")
+            return HIDDEN_FIGURE
         key = {"p": "price", "c": "nosub3", "k": "keep3"}[m.group(1)]
         return f"£{round(row[key]):,}"
     text = ROW_FIG.sub(figure, text)
     return ROW_LINK.sub(lambda m: vlink([m.group(1)], m.group(2)), text)
+
+
+def shows_every_figure(text, by_id):
+    """Whether every figure the text prints has a price to print."""
+    return all(
+        not by_id[m.group(2)].get("price_check")
+        for m in ROW_FIG.finditer(text)
+    )
 
 
 # The first row with the headline verdict is the page's recommendation, so its
@@ -318,6 +327,11 @@ SAY_FIELDS = {
 # A row whose only seller is Amazon shows no figure: not its price, and not a
 # total built on that price.
 CHECK = "Check price"
+
+# What a price placeholder says when the shop hides the row's figure. It has to
+# read after "costs", "at" and a bare comma, because the short answer's own
+# sentences put it in all three places.
+HIDDEN_FIGURE = "the current shop price"
 
 
 def shown_money(r, key):
@@ -596,8 +610,27 @@ def build(cat):
     default_note = cat["sort"][0][2]
 
     # The short answer is the category's own: linked sentences, each naming
-    # the row it is about.
+    # the row it is about. Its lines are pinned by the phone audit, so a figure
+    # with no price is replaced in place. An aside item is not pinned, and half
+    # a sentence reads worse than no item, so one that priced such a row is left
+    # out; the build names every figure it hid.
     by_id = {r["id"]: r for r in rows}
+    apart = tuple(
+        item for item in cat["aside"] if shows_every_figure(item[2] + item[3], by_id)
+    )
+    hidden = sorted(
+        {
+            m.group(0)
+            for text in (
+                *cat["short"],
+                *(item[2] + item[3] for item in cat["aside"]),
+            )
+            for m in ROW_FIG.finditer(text)
+            if by_id[m.group(2)].get("price_check")
+        }
+    )
+    if hidden:
+        print(f"{cat['slug']}: no price to print for {', '.join(hidden)}")
     short_html = (
         f'<p class="vshort"><b class="vlab">{e(cat.get("short_head", "Short answer"))}</b>\n'
         + "".join(
@@ -610,7 +643,7 @@ def build(cat):
         f'<aside class="verdict">\n<h2>{e(cat.get("short_head", "Short answer"))}</h2>\n'
         + "".join(
             f'<p class="v-{tone}"><b>{e(head)}</b> {with_links(link + rest, by_id)}</p>\n'
-            for tone, head, link, rest in cat["aside"]
+            for tone, head, link, rest in apart
         )
         + "</aside>"
     )

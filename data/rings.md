@@ -4,24 +4,24 @@ Last checked 17 November 2026. 9 smart rings. As an Amazon Associate I earn from
 
 | Smart ring | Subscription? | Price | Score /8 | 3 yrs, no subscription | 3 yrs, with membership | Best for | Main catch |
 |---|---|---|---|---|---|---|---|
-| Amazfit Helio Ring | No subscription | [£99.90](https://uk.amazfit.com/products/amazfit-helio-ring) | 6 | £99.90 | — | The cheapest smart ring, with no subscription for the basics | Only three sizes, and Aura's advanced sleep coaching is a paid extra. |
+| Amazfit Helio Ring | No subscription | [£149.90](https://uk.amazfit.com/products/amazfit-helio-ring) | 6 | £149.90 | — | The cheapest smart ring, with no subscription for the basics | Only three sizes, and Aura's advanced sleep coaching is a paid extra. |
+| Ultrahuman Ring AIR | No subscription | [£197.00](https://www.argos.co.uk/product/4165068) | 6 | £197.00 | — | Home Assistant tinkerers: the data is free, and a HACS integration pulls it in | No SpO2 reading, and the Home Assistant route is a community cloud integration. |
 | Ultrahuman Ring PRO | No subscription | [£429.00](https://www.ultrahuman.com/gb/ring-pro/buy) | 6 | £429.00 | — | The most capable Ultrahuman: a 15-day ring and a charger that stores a year of data | AFib detection is a £49/year add-on, it costs £100 more than the Ring AIR, and Home Assistant support for the PRO is undocumented. |
 | Oura Ring 4 | Scores only without a plan | [£244.00](https://www.argos.co.uk/product/7727465) | 2 | £244.00 | £459.64 | The most detailed sleep and recovery data, if you will pay monthly | Without the £5.99 monthly membership, only three daily scores work. |
-| Oura Ring 5 | Scores only without a plan | [£299.00](https://www.currys.co.uk/products/oura-ring-5-silver-size-8-10304738.html) | 2 | £299.00 | £514.64 | The current Oura, if the newest sensors are worth the membership to you | Only three daily scores work without the £5.99 membership, it costs more than the Ring 4, and Oura's sizing differs from its other rings. |
-| Samsung Galaxy Ring | No subscription | [Check price](https://www.amazon.co.uk/dp/B0DNTFZLDZ?tag=subfreeuk-21) | 6 | Check price | — | Samsung phone owners: no subscription and the deepest Samsung Health integration | Android only, with no iPhone support, and no Home Assistant route. |
+| Oura Ring 5 | Scores only without a plan | [£399.00](https://www.argos.co.uk/product/8566340) | 2 | £399.00 | £614.64 | The current Oura, if the newest sensors are worth the membership to you | Only three daily scores work without the £5.99 membership, it costs more than the Ring 4, and Oura's sizing differs from its other rings. |
 | RingConn Gen 2 | No subscription | [Check price](https://www.amazon.co.uk/dp/B0DG2QKMFX?tag=subfreeuk-21) | 6 | Check price | — | The best value RingConn: 12 days, sleep-apnea insights and no subscription | No vibration alerts, no Home Assistant, and Gen 3 adds more sleep and vascular detail. |
 | RingConn Gen 2 Air | No subscription | [Check price](https://www.amazon.co.uk/dp/B0DWK4QQ7H?tag=subfreeuk-21) | 5 | Check price | — | A RingConn without the sleep-apnea, vascular or vibration extras | No sleep-apnea insights, no vibration, and no Home Assistant. |
-| Ultrahuman Ring AIR | No subscription | [Check price](https://www.amazon.co.uk/dp/B0H3B3GL17?tag=subfreeuk-21) | 6 | Check price | — | Home Assistant tinkerers: the data is free, and a HACS integration pulls it in | No SpO2 reading, and the Home Assistant route is a community cloud integration. |
 | RingConn Gen 3 | No subscription | [Check price](https://www.amazon.co.uk/dp/B0GVSGY854?tag=subfreeuk-21) | 6 | Check price | — | The best all-round ring: 14 days, no subscription and the deepest sleep data | No Home Assistant integration, and it costs £50 more than the Gen 2. |
+| Samsung Galaxy Ring | No subscription | [Check price](https://www.amazon.co.uk/dp/B0DNTFZLDZ?tag=subfreeuk-21) | 6 | Check price | — | Samsung phone owners: no subscription and the deepest Samsung Health integration | Android only, with no iPhone support, and no Home Assistant route. |
 
 ## Detail
 
 ### Oura Ring 5
 - **Best for:** The current Oura, if the newest sensors are worth the membership to you
 - **Main catch:** Only three daily scores work without the £5.99 membership, it costs more than the Ring 4, and Oura's sizing differs from its other rings.
-- **Price:** £299.00 (Currys, Silver, size 8)
-- **3-year cost, no subscription:** £299.00 (three daily scores only)
-- **3-year cost, with membership:** £299.00 + 36 × £5.99 (Oura Membership) = £514.64
+- **Price:** £399.00 (Argos, Silver, size 8)
+- **3-year cost, no subscription:** £399.00 (three daily scores only)
+- **3-year cost, with membership:** £399.00 + 36 × £5.99 (Oura Membership) = £614.64
 - **Where the data lives:** Oura's cloud. Oura lets you download your data from the Membership Hub even without a plan.
 - **Free:** live heart rate: No. 24/7 heart rate is part of the membership.; wellness alerts: No. Wellness alerts are part of the membership.; sleep and recovery insights: No. Only the three daily scores are free. Sleep stages, HRV, SpO2 and temperature need the membership.
 - **Data without a plan:** Three daily scores only. Sleep stages, HRV, SpO2 and trends need the membership.
@@ -47,8 +47,8 @@ Last checked 17 November 2026. 9 smart rings. As an Amazon Associate I earn from
 ### Ultrahuman Ring AIR
 - **Best for:** Home Assistant tinkerers: the data is free, and a HACS integration pulls it in
 - **Main catch:** No SpO2 reading, and the Home Assistant route is a community cloud integration.
-- **Price:** Check price (Amazon UK, as listed)
-- **3-year cost, no subscription:** Check price
+- **Price:** £197.00 (Argos, Aster Black, size 9)
+- **3-year cost, no subscription:** £197.00
 - **3-year cost, with membership:** No membership offered or needed
 - **Where the data lives:** Ultrahuman's cloud. The app holds the history and shows it on the phone.
 - **Free:** live heart rate: Yes, in the app.; wellness alerts: Yes, recovery and movement nudges.; sleep and recovery insights: Free: sleep stages, HRV, skin temperature, stress, recovery and cycle insights.
@@ -61,7 +61,7 @@ Last checked 17 November 2026. 9 smart rings. As an Amazon Associate I earn from
 ### Ultrahuman Ring PRO
 - **Best for:** The most capable Ultrahuman: a 15-day ring and a charger that stores a year of data
 - **Main catch:** AFib detection is a £49/year add-on, it costs £100 more than the Ring AIR, and Home Assistant support for the PRO is undocumented.
-- **Price:** £429.00 (Ultrahuman UK, Bionic Gold with sizing kit, checked 23 November 2026)
+- **Price:** £429.00 (Ultrahuman UK, Bionic Gold with sizing kit, checked 1 December 2026)
 - **3-year cost, no subscription:** £429.00
 - **3-year cost, with membership:** No membership offered or needed
 - **Where the data lives:** Ultrahuman's cloud, plus up to 250 days on the ring and a year in the PRO charger.
@@ -89,7 +89,7 @@ Last checked 17 November 2026. 9 smart rings. As an Amazon Associate I earn from
 ### RingConn Gen 2 Air
 - **Best for:** A RingConn without the sleep-apnea, vascular or vibration extras
 - **Main catch:** No sleep-apnea insights, no vibration, and no Home Assistant.
-- **Price:** Check price (Amazon UK, checked 23 November 2026)
+- **Price:** Check price (Amazon UK, checked 1 December 2026)
 - **3-year cost, no subscription:** Check price
 - **3-year cost, with membership:** No membership offered or needed
 - **Where the data lives:** RingConn's cloud. The app holds the history and shows it on the phone.
@@ -103,7 +103,7 @@ Last checked 17 November 2026. 9 smart rings. As an Amazon Associate I earn from
 ### RingConn Gen 3
 - **Best for:** The best all-round ring: 14 days, no subscription and the deepest sleep data
 - **Main catch:** No Home Assistant integration, and it costs £50 more than the Gen 2.
-- **Price:** Check price (Amazon UK, checked 23 November 2026)
+- **Price:** Check price (Amazon UK, checked 1 December 2026)
 - **3-year cost, no subscription:** Check price
 - **3-year cost, with membership:** No membership offered or needed
 - **Where the data lives:** RingConn's cloud. The app holds the history and shows it on the phone.
@@ -131,8 +131,8 @@ Last checked 17 November 2026. 9 smart rings. As an Amazon Associate I earn from
 ### Amazfit Helio Ring
 - **Best for:** The cheapest smart ring, with no subscription for the basics
 - **Main catch:** Only three sizes, and Aura's advanced sleep coaching is a paid extra.
-- **Price:** £99.90 (Amazfit UK sale price, RRP £269, checked 23 November 2026)
-- **3-year cost, no subscription:** £99.90
+- **Price:** £149.90 (Amazfit UK sale price, RRP £269, checked 1 December 2026)
+- **3-year cost, no subscription:** £149.90
 - **3-year cost, with membership:** No membership offered or needed
 - **Where the data lives:** Zepp's cloud. The phone app holds the history.
 - **Free:** live heart rate: Yes, in Zepp.; wellness alerts: Yes, through Zepp notifications.; sleep and recovery insights: Free: sleep stages, resting heart rate, HRV, SpO2, temperature, stress and readiness.

@@ -4,21 +4,21 @@ Last checked 17 November 2026. 19 cameras. As an Amazon Associate I earn from qu
 
 | Camera | Records free? | Price | Score /8 | 3 yrs, no plan | 3 yrs, with plan | Best for | Main catch |
 |---|---|---|---|---|---|---|---|
-| Aqara Camera G100 Select | Yes | [£36.98](https://www.aqara-shop.co.uk/product/aqara-camera-g100-select/) | 6 | £63.97 | — | A shed or a back door watched cheaply | The card is extra, the power adapter is not in the box, and the better detection needs a subscription. |
+| Aqara Camera G100 Select | Yes | [£41.99](https://www.aqara-shop.co.uk/product/aqara-camera-g100-select/) | 6 | £68.98 | — | A shed or a back door watched cheaply | The card is extra, the power adapter is not in the box, and the better detection needs a subscription. |
 | Blink Outdoor 4 | Only with extra kit | [£24.99](https://www.amazon.co.uk/blink-camera-outdoor-4/dp/B0DHLTMW3X?tag=subfreeuk-21) | 2 | £80.97 | £114.99 | The cheapest way into Amazon's cameras, if you catch a deal | Records nothing until you add a Sync Module 2 and a USB stick, and live view stops at 5 minutes. |
-| Aqara Camera E1 | Yes | [£55.99](https://www.aqara-shop.co.uk/product/aqara-camera-e1/) | 6 | £82.98 | — | The cheapest way to keep footage without a plan | The card and the power supply are both extra. |
 | Reolink RLC-820A | Yes | [£63.99](https://store.reolink.com/gb/) | 7 | £90.98 | — | A wired install on a budget: 4K for £64, with nothing held back | Needs a PoE switch or injector, an Ethernet run to the camera, and a card. |
+| Aqara Camera E1 | Yes | [£69.98](https://www.aqara-shop.co.uk/product/aqara-camera-e1/) | 6 | £96.97 | — | The cheapest way to keep footage without a plan | The card and the power supply are both extra. |
 | eufy Indoor Cam E30 | Yes | [£69.99](https://www.anker.com/uk/products/t8417221) | 6 | £96.98 | — | A room, a pet or a nanny cam: 4K and on-device AI | The card is extra, and the camera only joins 2.4 GHz Wi-Fi. |
 | Reolink E1 Outdoor Pro | Yes | [£90.99](https://store.reolink.com/gb/) | 7 | £117.98 | — | A wide garden: 355° pan, 3× optical zoom and no fees | Mains power at the camera, it is only IP65, and the card is extra. |
 | Reolink Argus PT Ultra | Yes | [£97.99](https://store.reolink.com/gb/) | 7 | £124.98 | — | A garden corner on a budget: 4K pan and tilt for £98, with nothing held back | The card is extra, and the 3W solar panel has to keep a pan-tilt head charged all year. |
 | TP-Link Tapo C660 KIT | Yes | [£99.99](https://uk.store.tapo.com/products/tapo-c660-kit-4k-clarity-solar-powered-pan-tilt-battery-security-camera-kit) | 5 | £126.98 | £207.63 | A sunny wall with no socket: 4K, solar and a card slot | Not on Home Assistant's supported Tapo camera list, and the card is extra. |
 | Aqara Camera Hub G3 | Yes | [£119.99](https://www.aqara-shop.co.uk/product/aqara-camera-hub-g3/) | 6 | £146.98 | — | A hallway that also needs a Zigbee hub | The card is extra, and HomeKit Secure Video records at 1080p. |
-| Reolink Argus 4 Pro | Yes | [£135.99](https://reolink.com/gb/product/argus-4-pro/) | 7 | £162.98 | — | A wide, dark driveway: 180° from one camera, with no fees | The card is extra, and the 180° panorama runs at 15fps rather than 25fps. |
 | Reolink Altas PT Ultra | Yes | [£139.99](https://reolink.com/gb/product/altas-pt-ultra/) | 7 | £166.98 | — | A gate or yard watched all day: 4K pan-tilt with 96 hours of continuous recording | The card is extra, and continuous recording empties the battery in about four days without sun. |
 | Aqara Camera Hub G350 Select | Yes | [£139.99](https://www.aqara-shop.co.uk/product/aqara-camera-hub-g350-select/) | 6 | £166.98 | — | A room with a lot to cover: 4K wide plus a 2.5K zoom lens on a 360° mount | Indoor only, and the card is extra. |
-| Aqara Camera Hub G5 Pro (Wi-Fi 32GB) | Yes | [£169.99](https://www.aqara-shop.co.uk/product/aqara-camera-hub-g5-pro-wi-fi-32gb/) | 7 | £169.99 | — | A local hub camera: 2.6K, 32 GB on board, and Zigbee, Thread and Matter built in | Only 2.6K, and the 32 GB cannot be expanded without a NAS. |
 | eufy SoloCam S340 | Yes | [£179.00](https://www.anker.com/uk/products/t81703w1) | 7 | £179.00 | — | A garden corner with sun: 360° pan and 8 GB on board | 8 GB is all you get without a HomeBase, and Home Assistant needs a community add-on. |
-| TP-Link Tapo C675D KIT | Yes | [£176.79](https://uk.store.tapo.com/products/tapo-c675d-kit-4k-solar-powered-dual-lens-pan-tilt-security-camera-kit) | 5 | £203.78 | £284.43 | Two views from one camera: a 169° wide lens and a 4K pan-tilt zoom | It has no RTSP or ONVIF, so Home Assistant cannot pull the stream, and the card is extra. |
+| Reolink Argus 4 Pro | Yes | [£169.99](https://reolink.com/gb/product/argus-4-pro/) | 7 | £196.98 | — | A wide, dark driveway: 180° from one camera, with no fees | The card is extra, and the 180° panorama runs at 15fps rather than 25fps. |
+| Aqara Camera Hub G5 Pro (Wi-Fi 32GB) | Yes | [£199.99](https://www.aqara-shop.co.uk/product/aqara-camera-hub-g5-pro-wi-fi-32gb/) | 7 | £199.99 | — | A local hub camera: 2.6K, 32 GB on board, and Zigbee, Thread and Matter built in | Only 2.6K, and the 32 GB cannot be expanded without a NAS. |
+| TP-Link Tapo C675D KIT | Yes | [£239.99](https://uk.store.tapo.com/products/tapo-c675d-kit-4k-solar-powered-dual-lens-pan-tilt-security-camera-kit) | 5 | £266.98 | £347.63 | Two views from one camera: a 169° wide lens and a 4K pan-tilt zoom | It has no RTSP or ONVIF, so Home Assistant cannot pull the stream, and the card is extra. |
 | Ring Outdoor Camera 4K Pro (plug-in) | No | [£119.99](https://en-uk.ring.com/products/stick-up-cam-pro-plug-in) | 2 | £119.99 | £299.63 | People already paying for Ring and Alexa | Saves no video at all without the £4.99-a-month plan. |
 | Blink Outdoor 2K+ | Only with extra kit | [Check price](https://www.amazon.co.uk/blink-outdoor-camera-2k-/dp/B0F964Q9Y8?tag=subfreeuk-21) | 2 | Check price | Check price | A 2K picture from Amazon's cameras, if you will add the module anyway | Records nothing until you add a Sync Module 2 and a USB stick, and Blink's two-year battery figure is at 1080p. |
 | Blink Mini 4K+ | Only with extra kit | [Check price](https://www.amazon.co.uk/dp/B0GWSJV4H5?tag=subfreeuk-21) | 2 | Check price | Check price | Blink's sharpest picture, for a socket near a window or door | Records nothing until you add a Sync Module 2 and a USB stick, outdoor use needs a separate adapter, and live view stops at 5 minutes. |
@@ -43,8 +43,8 @@ Last checked 17 November 2026. 19 cameras. As an Amazon Associate I earn from qu
 ### Reolink Argus 4 Pro
 - **Best for:** A wide, dark driveway: 180° from one camera, with no fees
 - **Main catch:** The card is extra, and the 180° panorama runs at 15fps rather than 25fps.
-- **Price:** £135.99 (Reolink UK: Argus 4 Pro, 1 camera with a Solar Panel 2, checked 23 November 2026)
-- **3-year cost, no plan:** £135.99 + £26.99 (SanDisk 64 GB microSD card) = £162.98
+- **Price:** £169.99 (Reolink UK: Argus 4 Pro, 1 camera with a Solar Panel 2, checked 1 December 2026)
+- **3-year cost, no plan:** £169.99 + £26.99 (SanDisk 64 GB microSD card) = £196.98
 - **3-year cost, with plan:** No plan needed: the free route keeps the recording
 - **Storage:** microSD (up to 512 GB) or a Reolink Home Hub; card not included
 - **Free:** live view yes; alerts yes; smart detection: Free: person, vehicle and animal detection on the device
@@ -71,7 +71,7 @@ Last checked 17 November 2026. 19 cameras. As an Amazon Associate I earn from qu
 ### Reolink Altas PT Ultra
 - **Best for:** A gate or yard watched all day: 4K pan-tilt with 96 hours of continuous recording
 - **Main catch:** The card is extra, and continuous recording empties the battery in about four days without sun.
-- **Price:** £139.99 (Reolink UK store, 1 camera with a Solar Panel 2, checked 23 November 2026)
+- **Price:** £139.99 (Reolink UK store, 1 camera with a Solar Panel 2, checked 1 December 2026)
 - **3-year cost, no plan:** £139.99 + £26.99 (SanDisk 64 GB microSD card) = £166.98
 - **3-year cost, with plan:** No plan needed: the free route keeps the recording
 - **Storage:** microSD (up to 512 GB) or a Reolink Home Hub; card not included
@@ -99,7 +99,7 @@ Last checked 17 November 2026. 19 cameras. As an Amazon Associate I earn from qu
 ### TP-Link Tapo C660 KIT
 - **Best for:** A sunny wall with no socket: 4K, solar and a card slot
 - **Main catch:** Not on Home Assistant's supported Tapo camera list, and the card is extra.
-- **Price:** £99.99 (Tapo UK sale price (RRP £179.99), checked 23 November 2026)
+- **Price:** £99.99 (Tapo UK sale price (RRP £179.99), checked 1 December 2026)
 - **3-year cost, no plan:** £99.99 + £26.99 (SanDisk 64 GB microSD card) = £126.98
 - **3-year cost, with plan:** £99.99 + 36 × £2.99 (Tapo Care) = £207.63
 - **Storage:** microSD (up to 512 GB) on the camera; card not included
@@ -113,9 +113,9 @@ Last checked 17 November 2026. 19 cameras. As an Amazon Associate I earn from qu
 ### TP-Link Tapo C675D KIT
 - **Best for:** Two views from one camera: a 169° wide lens and a 4K pan-tilt zoom
 - **Main catch:** It has no RTSP or ONVIF, so Home Assistant cannot pull the stream, and the card is extra.
-- **Price:** £176.79 (Tapo UK sale price (RRP £239.99), checked 23 November 2026)
-- **3-year cost, no plan:** £176.79 + £26.99 (SanDisk 64 GB microSD card) = £203.78
-- **3-year cost, with plan:** £176.79 + 36 × £2.99 (Tapo Care) = £284.43
+- **Price:** £239.99 (Tapo UK (RRP £239.99), checked 1 December 2026)
+- **3-year cost, no plan:** £239.99 + £26.99 (SanDisk 64 GB microSD card) = £266.98
+- **3-year cost, with plan:** £239.99 + 36 × £2.99 (Tapo Care) = £347.63
 - **Storage:** microSD (up to 512 GB) on the camera; card not included
 - **Free:** live view yes; alerts yes; smart detection: Free: person, pet and vehicle detection on the device
 - **History without plan:** Yes, event clips on the card; 24/7 capture with a card
@@ -127,7 +127,7 @@ Last checked 17 November 2026. 19 cameras. As an Amazon Associate I earn from qu
 ### eufy SoloCam S340
 - **Best for:** A garden corner with sun: 360° pan and 8 GB on board
 - **Main catch:** 8 GB is all you get without a HomeBase, and Home Assistant needs a community add-on.
-- **Price:** £179.00 (eufy UK list price; a £50 coupon was advertised, checked 23 November 2026)
+- **Price:** £179.00 (eufy UK list price; a £50 coupon was advertised, checked 1 December 2026)
 - **3-year cost, no plan:** £179.00
 - **3-year cost, with plan:** No plan needed: the free route keeps the recording
 - **Storage:** 8 GB built in, non-removable; a HomeBase S380 adds up to 16 TB
@@ -141,7 +141,7 @@ Last checked 17 November 2026. 19 cameras. As an Amazon Associate I earn from qu
 ### eufy Indoor Cam E30
 - **Best for:** A room, a pet or a nanny cam: 4K and on-device AI
 - **Main catch:** The card is extra, and the camera only joins 2.4 GHz Wi-Fi.
-- **Price:** £69.99 (eufy UK list price; an £18 coupon was advertised, checked 23 November 2026)
+- **Price:** £69.99 (eufy UK list price; an £18 coupon was advertised, checked 1 December 2026)
 - **3-year cost, no plan:** £69.99 + £26.99 (SanDisk 64 GB microSD card) = £96.98
 - **3-year cost, with plan:** No plan needed: the free route keeps the recording
 - **Storage:** microSD (sold separately) or a HomeBase S380
@@ -155,7 +155,7 @@ Last checked 17 November 2026. 19 cameras. As an Amazon Associate I earn from qu
 ### Aqara Camera Hub G3
 - **Best for:** A hallway that also needs a Zigbee hub
 - **Main catch:** The card is extra, and HomeKit Secure Video records at 1080p.
-- **Price:** £119.99 (Aqara UK Shop, checked 16 November 2026)
+- **Price:** £119.99 (Aqara UK Shop, checked 1 December 2026)
 - **3-year cost, no plan:** £119.99 + £26.99 (SanDisk 64 GB microSD card) = £146.98
 - **3-year cost, with plan:** No plan needed: the free route keeps the recording
 - **Storage:** microSD (up to 128 GB); HomeKit Secure Video needs iCloud+
@@ -169,8 +169,8 @@ Last checked 17 November 2026. 19 cameras. As an Amazon Associate I earn from qu
 ### Aqara Camera E1
 - **Best for:** The cheapest way to keep footage without a plan
 - **Main catch:** The card and the power supply are both extra.
-- **Price:** £55.99 (Aqara UK Shop sale price (RRP £69.98), checked 16 November 2026)
-- **3-year cost, no plan:** £55.99 + £26.99 (SanDisk 64 GB microSD card) = £82.98
+- **Price:** £69.98 (Aqara UK Shop (RRP £69.98), checked 1 December 2026)
+- **3-year cost, no plan:** £69.98 + £26.99 (SanDisk 64 GB microSD card) = £96.97
 - **3-year cost, with plan:** No plan needed: the free route keeps the recording
 - **Storage:** microSD (up to 512 GB), or SMB 3.0 NAS with a card inserted
 - **Free:** live view yes; alerts yes; smart detection: Free: on-device person detection and tracking
@@ -183,8 +183,8 @@ Last checked 17 November 2026. 19 cameras. As an Amazon Associate I earn from qu
 ### Aqara Camera G100 Select
 - **Best for:** A shed or a back door watched cheaply
 - **Main catch:** The card is extra, the power adapter is not in the box, and the better detection needs a subscription.
-- **Price:** £36.98 (Aqara UK Shop sale price (RRP £41.99), checked 16 November 2026)
-- **3-year cost, no plan:** £36.98 + £26.99 (SanDisk 64 GB microSD card) = £63.97
+- **Price:** £41.99 (Aqara UK Shop (RRP £41.99), checked 1 December 2026)
+- **3-year cost, no plan:** £41.99 + £26.99 (SanDisk 64 GB microSD card) = £68.98
 - **3-year cost, with plan:** No plan needed: the free route keeps the recording
 - **Storage:** microSD (up to 512 GB), or an SMB NAS
 - **Free:** live view yes; alerts yes; smart detection: Free: on-device motion and human detection
@@ -197,8 +197,8 @@ Last checked 17 November 2026. 19 cameras. As an Amazon Associate I earn from qu
 ### Aqara Camera Hub G5 Pro (Wi-Fi 32GB)
 - **Best for:** A local hub camera: 2.6K, 32 GB on board, and Zigbee, Thread and Matter built in
 - **Main catch:** Only 2.6K, and the 32 GB cannot be expanded without a NAS.
-- **Price:** £169.99 (Aqara UK Shop sale price (RRP £199.99), checked 16 November 2026)
-- **3-year cost, no plan:** £169.99
+- **Price:** £199.99 (Aqara UK Shop (RRP £199.99), checked 1 December 2026)
+- **3-year cost, no plan:** £199.99
 - **3-year cost, with plan:** No plan needed: the free route keeps the recording
 - **Storage:** 32 GB built in; no card slot, and a NAS can hold more
 - **Free:** live view yes; alerts yes; smart detection: Free: on-device face, person, vehicle, animal and package detection
@@ -211,7 +211,7 @@ Last checked 17 November 2026. 19 cameras. As an Amazon Associate I earn from qu
 ### Aqara Camera Hub G350 Select
 - **Best for:** A room with a lot to cover: 4K wide plus a 2.5K zoom lens on a 360° mount
 - **Main catch:** Indoor only, and the card is extra.
-- **Price:** £139.99 (Aqara UK Shop, in stock, checked 16 November 2026)
+- **Price:** £139.99 (Aqara UK Shop, in stock, checked 1 December 2026)
 - **3-year cost, no plan:** £139.99 + £26.99 (SanDisk 64 GB microSD card) = £166.98
 - **3-year cost, with plan:** No plan needed: the free route keeps the recording
 - **Storage:** microSD (up to 512 GB); card not included
@@ -225,7 +225,7 @@ Last checked 17 November 2026. 19 cameras. As an Amazon Associate I earn from qu
 ### Ring Outdoor Camera 4K Pro (plug-in)
 - **Best for:** People already paying for Ring and Alexa
 - **Main catch:** Saves no video at all without the £4.99-a-month plan.
-- **Price:** £119.99 (Ring UK, in stock, checked 23 November 2026)
+- **Price:** £119.99 (Ring UK, in stock, checked 1 December 2026)
 - **3-year cost, no plan:** £119.99 (but no recordings)
 - **3-year cost, with plan:** £119.99 + 36 × £4.99 (Ring Solo) = £299.63
 - **Storage:** None. Recording is cloud-only.
@@ -239,7 +239,7 @@ Last checked 17 November 2026. 19 cameras. As an Amazon Associate I earn from qu
 ### Ring Outdoor Camera Plus (plug-in)
 - **Best for:** Ring's live view and alerts for £40, if you never want the footage
 - **Main catch:** Saves no video at all without the £4.99-a-month plan, and the picture is 2K rather than 4K.
-- **Price:** Check price (Ring UK, sold out at the check, 23 November 2026)
+- **Price:** Check price (Ring UK, sold out at the check, 1 December 2026)
 - **3-year cost, no plan:** Check price (but no recordings)
 - **3-year cost, with plan:** Check price + 36 × £4.99 (Ring Solo)
 - **Storage:** None. Recording is cloud-only.
@@ -267,7 +267,7 @@ Last checked 17 November 2026. 19 cameras. As an Amazon Associate I earn from qu
 ### Blink Outdoor 2K+
 - **Best for:** A 2K picture from Amazon's cameras, if you will add the module anyway
 - **Main catch:** Records nothing until you add a Sync Module 2 and a USB stick, and Blink's two-year battery figure is at 1080p.
-- **Price:** Check price (Amazon UK, includes a Sync Module Core (which has no local storage), checked 23 November 2026)
+- **Price:** Check price (Amazon UK, includes a Sync Module Core (which has no local storage), checked 1 December 2026)
 - **3-year cost, no plan:** Check price + £55.98 (Sync Module 2 £39.99 + SanDisk 64 GB USB stick)
 - **3-year cost, with plan:** Check price + 36 × £2.50 (Blink Basic)
 - **Storage:** Through a Sync Module 2 and a USB stick (1–256 GB), both sold separately; neither the camera nor the Sync Module Core in the box holds a clip
@@ -281,7 +281,7 @@ Last checked 17 November 2026. 19 cameras. As an Amazon Associate I earn from qu
 ### Blink Mini 4K+
 - **Best for:** Blink's sharpest picture, for a socket near a window or door
 - **Main catch:** Records nothing until you add a Sync Module 2 and a USB stick, outdoor use needs a separate adapter, and live view stops at 5 minutes.
-- **Price:** Check price (Amazon UK, 1 camera, checked 23 November 2026)
+- **Price:** Check price (Amazon UK, 1 camera, checked 1 December 2026)
 - **3-year cost, no plan:** Check price + £55.98 (Sync Module 2 £39.99 + SanDisk 64 GB USB stick)
 - **3-year cost, with plan:** Check price + 36 × £2.50 (Blink Basic)
 - **Storage:** Only through a Sync Module 2 + USB stick (1–256 GB); the camera has no storage

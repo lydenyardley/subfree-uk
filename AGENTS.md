@@ -182,7 +182,9 @@ error fails the run.
 
 `build/price_watch.py --apply` is the local writer. It reads every source with
 Chromium and the Firefox fallback, re-reads every changed page, and writes only
-an unchanged second reading to `build/price_ledger.json`. Stock comes from
+an unchanged second reading to `build/price_ledger.json`. A second read that
+could not read the page is retried once, so a flaky shop does not freeze an old
+price into the ledger. Stock comes from
 JSON-LD when the page publishes it, and from the per-host scoped rules in
 `STOCK_BY_HOST` for Amazon, Argos and Currys. The second read must match both
 the price and the stock state. An out-of-stock product read is recorded with

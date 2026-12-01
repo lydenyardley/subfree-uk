@@ -11,7 +11,8 @@ product is read. A changed price, a bot wall, a dead page and a page whose
 price cannot be identified are all reported.
 
 With `--apply`, a clean read is written to `build/price_ledger.json`; a changed
-price is written only after a second read returns the same figure. The ledger
+price is written only after a second read returns the same figure. A second read
+that could not read the page is not a disagreement, so it is retried once. The ledger
 is applied over `rows.py` at build time, so the authored source and
 configuration stay hand-written and a stale ledger entry fails by name.
 
@@ -226,10 +227,11 @@ CARD_PRICE = re.compile(
     r"£\s*(\d{1,3}(?:,\d{3})*(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?)"
 )
 # A bundle card names a quantity of the product itself with a count above one.
-# The recorded price is for one unit, so "4 Cameras" is a different product. A
-# bare multiplier is not a bundle: "3x optical zoom" is a feature of one camera.
+# The recorded price is for one unit, so "4 Cameras" and "2-Cam Kit" are a
+# different product. A bare multiplier is not a bundle: "3x optical zoom" is a
+# feature of one camera.
 CARD_PACK = re.compile(
-    r"\b(\d+)[\s-]*(?:x\s+)?(?:cameras?|packs?|units?|kits?)\b", re.IGNORECASE
+    r"\b(\d+)[\s-]*(?:x\s+)?(?:cameras?|cams?|packs?|units?|kits?)\b", re.IGNORECASE
 )
 CURRENCY = {
     "£": "GBP",
@@ -1102,7 +1104,9 @@ async def confirm_changes(
     A second context catches a price drawn from a transient state, an A/B page
     or a selector that matched a neighbouring product. A page read only by the
     Firefox fallback is confirmed in Firefox; everything else is confirmed in
-    Chromium.
+    Chromium. A shop that serves no readable price on the second read has not
+    disagreed with the first, so that page is read once more rather than left
+    holding a price the shop stopped publishing.
     """
     if not changed:
         return set()
@@ -1110,9 +1114,11 @@ async def confirm_changes(
     confirmed: set[tuple[str, str, str]] = set()
     semaphore = asyncio.Semaphore(max(1, min(args.concurrency, 8)))
 
-    async def read_with(browser_type: Any, items: Sequence[Observation]) -> None:
+    async def read_with(
+        browser_type: Any, items: Sequence[Observation]
+    ) -> list[Observation]:
         if not items:
-            return
+            return []
         browser = await browser_type.launch(headless=not args.headed)
         try:
             groups = group_by_source([item.want for item in items])
@@ -1122,15 +1128,24 @@ async def confirm_changes(
                     for source, site_wants in groups
                 )
             )
-            for again in (item for group in results for item in group):
+            seen = [item for group in results for item in group]
+            for again in seen:
                 key = observation_key(again)
                 first = primary.get(key)
                 if first is not None and same_reading(first, again):
                     confirmed.add(key)
+            return seen
         finally:
             await browser.close()
 
-    await read_with(playwright.chromium, changed)
+    seen = await read_with(playwright.chromium, changed)
+    unread = {
+        observation_key(item) for item in seen if item.status != READ
+    } - confirmed
+    await read_with(
+        playwright.chromium,
+        [item for item in changed if observation_key(item) in unread],
+    )
     firefox = [
         item
         for item in changed
