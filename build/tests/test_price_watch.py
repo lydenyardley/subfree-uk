@@ -11,6 +11,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from unittest import mock
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -18,10 +19,12 @@ sys.path.insert(0, str(ROOT))
 
 from playwright.async_api import async_playwright
 
+import price_watch
 from catalog import CATEGORIES
 from price_watch import (
     BLOCKED,
     READ,
+    UNREADABLE,
     Adapter,
     Observation,
     Product,
@@ -32,6 +35,7 @@ from price_watch import (
     card_price,
     choose_product,
     configuration_matches,
+    confirm_changes,
     fallback_is_better,
     first_price,
     mark_fallback,
@@ -50,6 +54,26 @@ from price_watch import (
 )
 
 FIXTURES = HERE / "fixtures"
+
+
+class _Browser:
+    async def close(self) -> None:
+        return None
+
+
+class _BrowserType:
+    def __init__(self) -> None:
+        self.launches = 0
+
+    async def launch(self, headless: bool = True) -> _Browser:
+        self.launches += 1
+        return _Browser()
+
+
+class _Playwright:
+    def __init__(self) -> None:
+        self.chromium = _BrowserType()
+        self.firefox = _BrowserType()
 
 
 def make_want(**overrides: Any) -> Want:
@@ -439,6 +463,69 @@ class FixtureTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn("out of stock", text)
         self.assertIn("£0.00", text)
         self.assertEqual(stock_label(gone), "out of stock")
+
+
+class ConfirmRetryTests(unittest.IsolatedAsyncioTestCase):
+    """A page that will not load is not a second opinion on the price."""
+
+    async def confirm(self, reads: list[list[Observation]]) -> tuple[set, int]:
+        first = Observation(
+            want=make_want(),
+            status=READ,
+            observed=239.99,
+            method="JSON-LD",
+            available=True,
+        )
+        calls: list[int] = []
+
+        async def probe(browser: Any, source: str, site_wants: Any, semaphore: Any, timeout: int) -> list[Observation]:
+            calls.append(1)
+            return reads[len(calls) - 1] if len(calls) <= len(reads) else []
+
+        with mock.patch.object(price_watch, "probe_site", probe):
+            confirmed = await confirm_changes(_Playwright(), [first], parse_args([]))
+        return confirmed, len(calls)
+
+    def blind(self) -> Observation:
+        return Observation(
+            want=make_want(), status=UNREADABLE, detail="no readable price"
+        )
+
+    async def test_a_second_read_that_fails_is_retried(self) -> None:
+        again = Observation(
+            want=make_want(),
+            status=READ,
+            observed=239.99,
+            method="CSS",
+            available=True,
+        )
+
+        confirmed, calls = await self.confirm([[self.blind()], [again]])
+
+        self.assertEqual(calls, 2)
+        self.assertEqual(confirmed, {("epson-et-2951", "epson_et2951", "price")})
+
+    async def test_a_second_read_that_disagrees_is_not_retried(self) -> None:
+        other = Observation(
+            want=make_want(),
+            status=READ,
+            observed=249.99,
+            method="CSS",
+            available=True,
+        )
+
+        confirmed, calls = await self.confirm([[other]])
+
+        self.assertEqual(calls, 1)
+        self.assertEqual(confirmed, set())
+
+    async def test_a_retry_that_fails_again_confirms_nothing(self) -> None:
+        confirmed, calls = await self.confirm(
+            [[self.blind()], [self.blind()]]
+        )
+
+        self.assertEqual(calls, 2)
+        self.assertEqual(confirmed, set())
 
 
 if __name__ == "__main__":

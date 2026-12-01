@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-01T15:59:36+00:00",
+  "updated": "2026-12-01T16:13:24+00:00",
   "rows": {
     "amazfit-helio": {
       "price": {
@@ -597,6 +597,88 @@
         "base": 44.99,
         "checked": "2026-12-01",
         "in_stock": true
+      }
+    }
+  },
+  "failures": {
+    "blink-out4": {
+      "price": {
+        "status": "unreadable",
+        "detail": "no readable price in JSON-LD or CSS",
+        "checked": "2026-12-01"
+      }
+    },
+    "oura-4": {
+      "offers": {
+        "argos_oura4": {
+          "status": "blocked",
+          "detail": "HTTP 403",
+          "checked": "2026-12-01"
+        }
+      }
+    },
+    "oura-5": {
+      "offers": {
+        "argos_oura5": {
+          "status": "blocked",
+          "detail": "HTTP 403",
+          "checked": "2026-12-01"
+        }
+      }
+    },
+    "rc-2": {
+      "offers": {
+        "argos_rc2": {
+          "status": "blocked",
+          "detail": "HTTP 403",
+          "checked": "2026-12-01"
+        }
+      }
+    },
+    "reo-arguspt": {
+      "price": {
+        "status": "unreadable",
+        "detail": "no matching listing card",
+        "checked": "2026-12-01"
+      }
+    },
+    "reo-batt": {
+      "price": {
+        "status": "blocked",
+        "detail": "HTTP 403",
+        "checked": "2026-12-01"
+      }
+    },
+    "reo-e1out": {
+      "price": {
+        "status": "unreadable",
+        "detail": "no matching listing card",
+        "checked": "2026-12-01"
+      }
+    },
+    "reo-rlc820a": {
+      "price": {
+        "status": "unreadable",
+        "detail": "no matching listing card",
+        "checked": "2026-12-01"
+      }
+    },
+    "samsung-ring": {
+      "offers": {
+        "currys_samsung": {
+          "status": "unreadable",
+          "detail": "no readable price in JSON-LD or CSS",
+          "checked": "2026-12-01"
+        }
+      }
+    },
+    "ultra-air": {
+      "offers": {
+        "argos_ultra": {
+          "status": "blocked",
+          "detail": "HTTP 403",
+          "checked": "2026-12-01"
+        }
       }
     }
   }

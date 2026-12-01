@@ -660,5 +660,44 @@ class DatasetInvariants(unittest.TestCase):
                 self.assertEqual(len(line), width, cat["slug"])
 
 
+class HiddenPriceTests(unittest.TestCase):
+    """A shop that hides a figure must not stop the page being built."""
+
+    def row(self, price_check: bool) -> dict[str, dict[str, object]]:
+        return {
+            "r": {
+                "id": "r",
+                "price": 10.0,
+                "nosub3": 12.0,
+                "keep3": 13.0,
+                "price_check": price_check,
+            }
+        }
+
+    def test_a_hidden_figure_reads_as_words(self) -> None:
+        text = builder.with_links(
+            "Costs {p:r}, or {k:r} over 3 years.", self.row(True)
+        )
+
+        self.assertEqual(text, "Costs the current shop price, or the current shop price over 3 years.")
+        self.assertNotIn("£", text)
+
+    def test_a_shown_figure_still_prints(self) -> None:
+        text = builder.with_links(
+            "Costs {p:r}, or {k:r} over 3 years.", self.row(False)
+        )
+
+        self.assertEqual(text, "Costs £10, or £13 over 3 years.")
+
+    def test_a_hidden_figure_marks_its_unit(self) -> None:
+        self.assertFalse(
+            builder.shows_every_figure("Costs {p:r}.", self.row(True))
+        )
+        self.assertTrue(
+            builder.shows_every_figure("Costs {p:r}.", self.row(False))
+        )
+        self.assertTrue(builder.shows_every_figure("No figure.", self.row(True)))
+
+
 if __name__ == "__main__":
     unittest.main()

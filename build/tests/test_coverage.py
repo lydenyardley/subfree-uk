@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT))
 
-from ledger import Ledger, PriceEntry, RowEntry
+from ledger import Failure, Ledger, PriceEntry, RowEntry, RowFailures
 from price_watch import Want, coverage, coverage_lines, parse_args
 
 
@@ -51,6 +51,92 @@ def sample_ledger(
         },
         updated="",
     )
+
+
+def ledger_with_failure(
+    status: str = "blocked",
+    detail: str = "HTTP 403",
+    checked: str = "2026-11-16",
+    read: str = "2026-11-01",
+) -> Ledger:
+    return Ledger(
+        rows={"oura-4": RowEntry(price=PriceEntry(100.0, None, read))},
+        updated="",
+        failures={
+            "oura-4": RowFailures(price=Failure(status, detail, checked))
+        },
+    )
+
+
+class FailuresTests(unittest.TestCase):
+    """A page that refused a read is not a price nobody checked."""
+
+    def test_a_recent_refusal_is_unreadable_not_stale(self) -> None:
+        day = date(2026, 11, 16)
+        cov = coverage(wanted()[:1], ledger_with_failure(), day)
+
+        self.assertEqual(cov.unreadable_count, 1)
+        self.assertEqual(cov.stale_count, 0)
+        self.assertEqual(cov.missing_count, 0)
+        self.assertFalse(cov.healthy)
+        self.assertEqual(
+            cov.summary(),
+            "0 of 1 wanted prices and offers were checked within 7 days (0%). "
+            "1 unreadable source.",
+        )
+
+    def test_a_refusal_older_than_the_window_is_stale(self) -> None:
+        day = date(2026, 11, 16)
+        cov = coverage(
+            wanted()[:1],
+            ledger_with_failure(checked="2026-11-01"),
+            day,
+        )
+
+        self.assertEqual(cov.unreadable_count, 0)
+        self.assertEqual(cov.stale_count, 1)
+        self.assertEqual(cov.summary().split(". ")[-1], "1 stale price.")
+
+    def test_a_refusal_on_a_never_read_offer_is_not_missing(self) -> None:
+        day = date(2026, 11, 16)
+        ledger = Ledger(
+            rows={
+                "oura-4": RowEntry(offers={"argos": PriceEntry(100.0, None, "2026-11-16")})
+            },
+            updated="",
+            failures={
+                "oura-4": RowFailures(
+                    offers={"missing": Failure("blocked", "HTTP 403", "2026-11-16")}
+                )
+            },
+        )
+
+        cov = coverage(wanted()[2:], ledger, day)
+
+        self.assertEqual(cov.unreadable_count, 1)
+        self.assertEqual(cov.missing_count, 0)
+        self.assertEqual(cov.entries[0].attempted, "2026-11-16")
+
+    def test_a_fresh_read_outranks_an_old_refusal(self) -> None:
+        day = date(2026, 11, 16)
+        cov = coverage(
+            wanted()[:1],
+            ledger_with_failure(checked="2026-11-09", read="2026-11-16"),
+            day,
+        )
+
+        self.assertTrue(cov.healthy)
+        self.assertEqual(cov.unreadable_count, 0)
+        self.assertEqual(cov.entries[0].blind, "")
+        self.assertEqual(cov.entries[0].attempted, "2026-11-09")
+
+    def test_the_report_names_the_refusal_and_its_day(self) -> None:
+        day = date(2026, 11, 16)
+        cov = coverage(wanted()[:1], ledger_with_failure(), day)
+        text = "\n".join(coverage_lines(cov))
+
+        self.assertIn("| Status |", text)
+        self.assertIn("blocked (2026-11-16), HTTP 403", text)
 
 
 class CoverageTests(unittest.TestCase):

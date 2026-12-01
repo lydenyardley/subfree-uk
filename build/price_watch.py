@@ -22,7 +22,9 @@ the next run compares the live page with what the page now publishes.
 
 With `--coverage`, it compares every wanted price and offer with its ledger
 check date. The weekly report and local refresh both use that check, so a run
-that read only part of the list cannot pass as healthy.
+that read only part of the list cannot pass as healthy. A figure whose page was
+attempted and refused is reported as an unreadable source, with the day of that
+attempt, rather than as a price nobody has checked.
 
     python build/price_watch.py
     python build/price_watch.py --category printers
@@ -54,7 +56,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 from catalog import CATEGORIES
-from ledger import Ledger, Reading, write as write_ledger
+from ledger import BlindReading, Ledger, Reading, write as write_ledger
 
 import rows
 
@@ -324,12 +326,20 @@ class Observation:
 
 @dataclass(frozen=True)
 class CoverageEntry:
-    """One wanted figure and the day its ledger entry was last checked."""
+    """One wanted figure, its last check, and its last failed read."""
 
     want: Want
     checked: str | None
     age: int | None
     fresh: bool
+    blind: str = ""
+    blind_detail: str = ""
+    attempted: str = ""
+
+    @property
+    def unreadable(self) -> bool:
+        """Whether the last attempt was recent and the page refused it."""
+        return bool(self.blind)
 
 
 @dataclass(frozen=True)
@@ -348,15 +358,22 @@ class Coverage:
         return sum(entry.fresh for entry in self.entries)
 
     @property
+    def unreadable_count(self) -> int:
+        return sum(entry.unreadable for entry in self.entries)
+
+    @property
     def stale_count(self) -> int:
         return sum(
-            entry.checked is not None and not entry.fresh
+            entry.checked is not None and not entry.fresh and not entry.unreadable
             for entry in self.entries
         )
 
     @property
     def missing_count(self) -> int:
-        return sum(entry.checked is None for entry in self.entries)
+        return sum(
+            entry.checked is None and not entry.unreadable
+            for entry in self.entries
+        )
 
     @property
     def healthy(self) -> bool:
@@ -370,8 +387,15 @@ class Coverage:
             f"{self.fresh_count} of {self.total} wanted prices and offers "
             f"were checked within {self.days} days ({percent}%)."
         )
-        if not self.healthy:
-            text += f" {self.stale_count} stale and {self.missing_count} missing."
+        parts = []
+        if self.unreadable_count:
+            parts.append(plural(self.unreadable_count, "unreadable source"))
+        if self.stale_count:
+            parts.append(plural(self.stale_count, "stale price", "stale prices"))
+        if self.missing_count:
+            parts.append(plural(self.missing_count, "missing price", "missing prices"))
+        if parts:
+            text += " " + joined(parts) + "."
         return text
 
 
@@ -381,6 +405,13 @@ def money(value: float) -> str:
 
 def plural(count: int, one: str, many: str | None = None) -> str:
     return f"{count} {one if count == 1 else (many or one + 's')}"
+
+
+def joined(parts: Sequence[str]) -> str:
+    """Join parts as one English list, as in "a", "b" and "c"."""
+    if len(parts) == 1:
+        return parts[0]
+    return ", ".join(parts[:-1]) + " and " + parts[-1]
 
 
 def difference(value: float) -> str:
@@ -607,13 +638,22 @@ def adapter_for(want: Want) -> Adapter:
     )
 
 
+def days_since(checked: str | None, today: date) -> int | None:
+    if not checked:
+        return None
+    try:
+        return (today - date.fromisoformat(checked)).days
+    except ValueError:
+        return None
+
+
 def coverage(
     wanted: Sequence[Want],
     ledger: Ledger,
     day: date | None = None,
     max_age: int = COVERAGE_DAYS,
 ) -> Coverage:
-    """Every wanted figure's ledger check date, without reading a vendor page."""
+    """Every wanted figure's last check and last failed read, without a browser."""
     today = day or date.today()
     entries = []
     for want in wanted:
@@ -626,21 +666,39 @@ def coverage(
                 else record.price
             )
         checked = observed.checked if observed is not None else None
-        age = None
-        if checked:
-            try:
-                age = (today - date.fromisoformat(checked)).days
-            except ValueError:
-                age = None
+        age = days_since(checked, today)
+        fresh = age is not None and 0 <= age <= max_age
+        failure = ledger.failure_for(want.row_id, want.kind, want.source)
+        attempted = failure.checked if failure is not None else ""
+        blind = ""
+        blind_detail = ""
+        if not fresh and failure is not None:
+            attempt_age = days_since(failure.checked, today)
+            if attempt_age is not None and 0 <= attempt_age <= max_age:
+                blind = failure.status
+                blind_detail = failure.detail
         entries.append(
             CoverageEntry(
                 want=want,
                 checked=checked,
                 age=age,
-                fresh=age is not None and 0 <= age <= max_age,
+                fresh=fresh,
+                blind=blind,
+                blind_detail=blind_detail,
+                attempted=attempted,
             )
         )
     return Coverage(entries=tuple(entries), days=max_age)
+
+
+def status_text(entry: CoverageEntry) -> str:
+    """Why a wanted figure is not fresh, in the words the report uses."""
+    if entry.unreadable:
+        text = f"{entry.blind} ({entry.attempted})"
+        return f"{text}, {entry.blind_detail}" if entry.blind_detail else text
+    if entry.checked is None:
+        return "never read"
+    return "stale"
 
 
 def coverage_lines(cov: Coverage) -> list[str]:
@@ -648,16 +706,16 @@ def coverage_lines(cov: Coverage) -> list[str]:
     names = {str(cat["slug"]): str(cat["nouns"]).title() for cat in CATEGORIES}
     order = {str(cat["slug"]): index for index, cat in enumerate(CATEGORIES)}
     lines = ["### Ledger coverage", "", cov.summary(), ""]
-    stale = [entry for entry in cov.entries if not entry.fresh]
-    if not stale:
+    unverified = [entry for entry in cov.entries if not entry.fresh]
+    if not unverified:
         lines.append("Every wanted price and offer has a recent ledger check.")
         return lines
     lines += [
-        "| Category | Item | Source | Last checked | Age |",
-        "| --- | --- | --- | --- | --- |",
+        "| Category | Item | Source | Last checked | Age | Status |",
+        "| --- | --- | --- | --- | --- | --- |",
     ]
     for entry in sorted(
-        stale,
+        unverified,
         key=lambda item: (
             order.get(item.want.category, 99),
             item.want.brand,
@@ -671,7 +729,8 @@ def coverage_lines(cov: Coverage) -> list[str]:
             f"| {escape(names.get(entry.want.category, entry.want.category))} | "
             f"{escape(entry.want.label)} | "
             f"[{escape(entry.want.source_name)}]({entry.want.url}) | "
-            f"{escape(entry.checked or 'never')} | {age} |"
+            f"{escape(entry.checked or 'never')} | {age} | "
+            f"{escape(status_text(entry))} |"
         )
     return lines
 
@@ -1415,8 +1474,20 @@ async def run(args: argparse.Namespace) -> int:
     out_of_stock = 0
     if args.apply:
         readings: list[Reading] = []
+        blind: list[BlindReading] = []
         for item in observations:
-            if item.status != READ or item.observed is None:
+            if item.status != READ:
+                blind.append(
+                    BlindReading(
+                        row_id=item.want.row_id,
+                        kind=item.want.kind,
+                        source=item.want.source,
+                        status=item.status,
+                        detail=item.detail,
+                    )
+                )
+                continue
+            if item.observed is None:
                 continue
             if item.available is False:
                 out_of_stock += 1
@@ -1434,7 +1505,7 @@ async def run(args: argparse.Namespace) -> int:
                 )
             )
         updated, written = rows.PRICE_LEDGER.record(
-            readings, started.date().isoformat()
+            readings, started.date().isoformat(), blind
         )
         if written:
             write_ledger(

@@ -29,6 +29,22 @@ The file is written by `price_watch.py --apply`, not by hand. Its shape is:
 date is still recorded. A row whose price is out of stock keeps its price and
 sets `in_stock: false`, so the page can show `Check price`. A row with offers
 has no row price, because its offers are the price.
+
+A page the probe could not read is recorded apart from those readings, so a
+figure the shop blocks is not mistaken for one nobody checked:
+
+    "failures": {
+      "oura-ring-4": {
+        "offers": {
+          "argos_oura4": {"status": "blocked", "detail": "HTTP 403",
+                          "checked": "2026-11-16"}
+        }
+      }
+    }
+
+A failure says the figure was attempted and the page refused, and `checked` is
+the day of that attempt. It never changes a price: coverage reads it to tell an
+unreadable source from a stale one.
 """
 
 from __future__ import annotations
@@ -36,7 +52,7 @@ from __future__ import annotations
 import json
 import os
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 from typing import Any, Iterable, Mapping
@@ -92,11 +108,56 @@ class RowEntry:
 
 
 @dataclass(frozen=True)
+class Failure:
+    """The last attempt to read one figure that the page would not give."""
+
+    status: str
+    detail: str
+    checked: str
+
+    def to_json(self) -> dict[str, Any]:
+        return {
+            "status": self.status,
+            "detail": self.detail,
+            "checked": self.checked,
+        }
+
+
+@dataclass(frozen=True)
+class RowFailures:
+    """The failed reads for one row, shaped like its price entry."""
+
+    price: Failure | None = None
+    offers: Mapping[str, Failure] | None = None
+
+    def to_json(self) -> dict[str, Any]:
+        out: dict[str, Any] = {}
+        if self.price is not None:
+            out["price"] = self.price.to_json()
+        if self.offers:
+            out["offers"] = {
+                source: failure.to_json()
+                for source, failure in sorted(self.offers.items())
+            }
+        return out
+
+
+@dataclass(frozen=True)
 class Ledger:
     """The whole observed record, plus the day any entry last moved."""
 
     rows: Mapping[str, RowEntry]
     updated: str
+    failures: Mapping[str, RowFailures] = field(default_factory=dict)
+
+    def failure_for(self, row_id: str, kind: str, source: str = "") -> Failure | None:
+        """The last failed read for one wanted figure, if there was one."""
+        entry = self.failures.get(row_id)
+        if entry is None:
+            return None
+        if kind == "offer":
+            return (entry.offers or {}).get(source)
+        return entry.price
 
     def base_for(self, row_id: str, kind: str, source: str = "") -> float | None:
         entry = self.rows.get(row_id)
@@ -121,15 +182,25 @@ class Ledger:
         return entry.price.in_stock if entry and entry.price else None
 
     def record(
-        self, readings: Iterable["Reading"], checked: str
+        self,
+        readings: Iterable["Reading"],
+        checked: str,
+        blind: Iterable["BlindReading"] = (),
     ) -> tuple["Ledger", int]:
-        """Apply confirmed readings, preserving entries no page was read for."""
+        """Apply confirmed readings and failed reads, keeping what was not seen."""
         rows = {
             row_id: RowEntry(
                 price=entry.price,
                 offers=dict(entry.offers or {}) or None,
             )
             for row_id, entry in self.rows.items()
+        }
+        failures = {
+            row_id: RowFailures(
+                price=entry.price,
+                offers=dict(entry.offers or {}) or None,
+            )
+            for row_id, entry in self.failures.items()
         }
         written = 0
         for reading in readings:
@@ -155,7 +226,24 @@ class Ledger:
                 rows[reading.row_id] = RowEntry(price=price, offers=entry.offers)
             if before != price:
                 written += 1
-        return Ledger(rows=rows, updated=self.updated), written
+        for attempt in blind:
+            failure = Failure(attempt.status, attempt.detail, checked)
+            seen = failures.get(attempt.row_id, RowFailures())
+            if attempt.kind == "offer":
+                blind_offers = dict(seen.offers or {})
+                before_failure = blind_offers.get(attempt.source)
+                blind_offers[attempt.source] = failure
+                failures[attempt.row_id] = RowFailures(
+                    price=seen.price, offers=blind_offers
+                )
+            else:
+                before_failure = seen.price
+                failures[attempt.row_id] = RowFailures(
+                    price=failure, offers=seen.offers
+                )
+            if before_failure != failure:
+                written += 1
+        return Ledger(rows=rows, updated=self.updated, failures=failures), written
 
 
 @dataclass(frozen=True)
@@ -168,6 +256,17 @@ class Reading:
     base: float
     price: float
     in_stock: bool | None = None
+
+
+@dataclass(frozen=True)
+class BlindReading:
+    """One wanted figure whose page was attempted and could not be read."""
+
+    row_id: str
+    kind: str
+    source: str
+    status: str
+    detail: str
 
 
 def day_text(value: str) -> str:
@@ -222,6 +321,27 @@ def _entry(raw: object, where: str) -> tuple[PriceEntry | None, list[str]]:
     ), []
 
 
+def _failure(raw: object, where: str) -> tuple[Failure | None, list[str]]:
+    if not isinstance(raw, Mapping):
+        return None, [f"{where} is not an object"]
+    status = raw.get("status")
+    if not isinstance(status, str) or not status:
+        return None, [f"{where} has no status"]
+    detail = raw.get("detail")
+    if detail is not None and not isinstance(detail, str):
+        return None, [f"{where} detail is not a string"]
+    checked = raw.get("checked")
+    if not isinstance(checked, str):
+        return None, [f"{where} has no check date"]
+    try:
+        day = date.fromisoformat(checked)
+    except ValueError:
+        return None, [f"{where} check date {checked!r} is not an ISO date"]
+    if day > date.today():
+        return None, [f"{where} check date {checked} is in the future"]
+    return Failure(status=status, detail=str(detail or ""), checked=checked), []
+
+
 def load(path: Path = LEDGER_PATH) -> tuple[Ledger, list[str]]:
     """Read the ledger once, naming every malformed entry."""
     if not path.exists():
@@ -274,10 +394,51 @@ def load(path: Path = LEDGER_PATH) -> tuple[Ledger, list[str]]:
             )
         if price is not None or offers:
             rows[row_id] = RowEntry(price=price, offers=offers or None)
+    failures: dict[str, RowFailures] = {}
+    failures_raw = raw.get("failures")
+    if failures_raw is not None and not isinstance(failures_raw, Mapping):
+        problems.append("price ledger: failures is not an object")
+        failures_raw = {}
+    for row_id, value in (failures_raw or {}).items():
+        if not isinstance(row_id, str) or not row_id:
+            problems.append("price ledger: a failure row id is not a string")
+            continue
+        if not isinstance(value, Mapping):
+            problems.append(f"price ledger: {row_id} failures is not an object")
+            continue
+        blind: Failure | None = None
+        if "price" in value:
+            blind, blind_problems = _failure(
+                value.get("price"), f"{row_id} price failure"
+            )
+            problems.extend(blind_problems)
+        blind_offers: dict[str, Failure] = {}
+        blind_raw = value.get("offers")
+        if blind_raw is not None:
+            if not isinstance(blind_raw, Mapping):
+                problems.append(
+                    f"price ledger: {row_id} failure offers is not an object"
+                )
+            else:
+                for source, offer in blind_raw.items():
+                    if not isinstance(source, str) or not source:
+                        problems.append(
+                            f"price ledger: {row_id} has no failure offer source"
+                        )
+                        continue
+                    failed, offer_problems = _failure(
+                        offer, f"{row_id} offer {source} failure"
+                    )
+                    problems.extend(offer_problems)
+                    if failed is not None:
+                        blind_offers[source] = failed
+        if blind is not None or blind_offers:
+            failures[row_id] = RowFailures(price=blind, offers=blind_offers or None)
     updated = raw.get("updated")
     return Ledger(
         rows=rows,
         updated=updated if isinstance(updated, str) else "",
+        failures=failures,
     ), problems
 
 
@@ -355,7 +516,7 @@ def apply_to_rows(
 
 def write(ledger: Ledger, path: Path = LEDGER_PATH, updated: str = "") -> None:
     """Replace the ledger atomically, so a crash cannot leave half a file."""
-    data = {
+    data: dict[str, Any] = {
         "version": VERSION,
         "updated": updated or ledger.updated,
         "rows": {
@@ -363,6 +524,11 @@ def write(ledger: Ledger, path: Path = LEDGER_PATH, updated: str = "") -> None:
             for row_id, entry in sorted(ledger.rows.items())
         },
     }
+    if ledger.failures:
+        data["failures"] = {
+            row_id: entry.to_json()
+            for row_id, entry in sorted(ledger.failures.items())
+        }
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(
