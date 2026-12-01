@@ -216,8 +216,8 @@ class FixtureTests(unittest.IsolatedAsyncioTestCase):
         )
 
     def test_listing_rows_get_their_own_product_match(self) -> None:
-        want = next(item for item in wants() if item.row_id == "reo-rlc820a")
-        self.assertEqual(adapter_for(want).match, "RLC-820A")
+        want = next(item for item in wants() if item.row_id == "reo-wifi")
+        self.assertEqual(adapter_for(want).match, "Reolink Video Doorbell WiFi")
         weenect = next(item for item in wants() if item.row_id == "weenect-xt")
         self.assertEqual(adapter_for(weenect).match, "GPS dog tracker")
 
@@ -306,7 +306,7 @@ class FixtureTests(unittest.IsolatedAsyncioTestCase):
             await page.close()
         self.assertEqual(len(cards), 4)
         rlc = make_want(
-            row_id="reo-rlc820a", source="reo_gb_home", model="RLC-820A"
+            row_id="reo-rlc820a", source="reo_store", model="RLC-820A"
         )
         self.assertEqual(
             [
@@ -338,7 +338,7 @@ class FixtureTests(unittest.IsolatedAsyncioTestCase):
 
     def test_a_two_cam_kit_is_not_one_unit(self) -> None:
         argus = make_want(
-            row_id="reo-arguspt", source="reo_gb_home", model="Argus PT Ultra"
+            row_id="reo-arguspt", source="reo_store", model="Argus PT Ultra"
         )
         adapter = Adapter(match="Argus PT Ultra 4K Color Night Vision")
         kit = (
@@ -361,7 +361,7 @@ class FixtureTests(unittest.IsolatedAsyncioTestCase):
         zoom, bundle = cards
         self.assertIn("3x optical zoom", zoom)
         rlc = make_want(
-            row_id="reo-rlc820a", source="reo_gb_home", model="RLC-820A"
+            row_id="reo-rlc820a", source="reo_store", model="RLC-820A"
         )
         self.assertTrue(card_matches(rlc, Adapter(match="RLC-820A"), zoom))
         self.assertEqual(card_price(zoom), 69.99)

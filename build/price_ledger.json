@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-01T16:13:24+00:00",
+  "updated": "2026-12-01T17:16:06+00:00",
   "rows": {
     "amazfit-helio": {
       "price": {
@@ -253,7 +253,8 @@
       "offers": {
         "amz_oura4": {
           "base": 244.0,
-          "checked": "2026-11-23",
+          "checked": "2026-12-01",
+          "price": 199.0,
           "in_stock": true
         },
         "argos_oura4": {
@@ -400,8 +401,9 @@
     },
     "reo-e1out": {
       "price": {
-        "base": 90.99,
-        "checked": "2026-11-23"
+        "base": 129.99,
+        "checked": "2026-12-01",
+        "in_stock": true
       }
     },
     "reo-poe": {
@@ -412,8 +414,9 @@
     },
     "reo-rlc820a": {
       "price": {
-        "base": 63.99,
-        "checked": "2026-11-16"
+        "base": 79.99,
+        "checked": "2026-12-01",
+        "in_stock": true
       }
     },
     "reo-wifi": {
@@ -493,12 +496,6 @@
           "checked": "2026-12-01",
           "price": 355.91,
           "in_stock": true
-        },
-        "currys_samsung": {
-          "base": 150.97,
-          "checked": "2026-11-16",
-          "price": 120.97,
-          "in_stock": false
         }
       }
     },
@@ -604,7 +601,7 @@
     "blink-out4": {
       "price": {
         "status": "unreadable",
-        "detail": "no readable price in JSON-LD or CSS",
+        "detail": "out of stock: the page shows no price",
         "checked": "2026-12-01"
       }
     },
@@ -638,7 +635,7 @@
     "reo-arguspt": {
       "price": {
         "status": "unreadable",
-        "detail": "no matching listing card",
+        "detail": "no readable price in JSON-LD or CSS",
         "checked": "2026-12-01"
       }
     },
@@ -647,29 +644,6 @@
         "status": "blocked",
         "detail": "HTTP 403",
         "checked": "2026-12-01"
-      }
-    },
-    "reo-e1out": {
-      "price": {
-        "status": "unreadable",
-        "detail": "no matching listing card",
-        "checked": "2026-12-01"
-      }
-    },
-    "reo-rlc820a": {
-      "price": {
-        "status": "unreadable",
-        "detail": "no matching listing card",
-        "checked": "2026-12-01"
-      }
-    },
-    "samsung-ring": {
-      "offers": {
-        "currys_samsung": {
-          "status": "unreadable",
-          "detail": "no readable price in JSON-LD or CSS",
-          "checked": "2026-12-01"
-        }
       }
     },
     "ultra-air": {

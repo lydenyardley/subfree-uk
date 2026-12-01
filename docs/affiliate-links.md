@@ -36,13 +36,13 @@ operating agreement change; re-check each one before signing up.
   in a static page is a terms problem, not just a freshness problem.
 - **Rings now list offers.** Each ring row carries the shops that sell it and
   the page shows one of them, chosen by the rule below. RingConn Gen 2 moved to
-  Argos at £159, which is £100 under the Amazon listing, and the Galaxy Ring to
-  Currys at £150.97, £82 under it. The rows with no second GBP-priced shop still
-  show an Amazon price: Oura Ring 4 and Ultrahuman Ring AIR (both tied on price,
-  so Amazon's higher pay rank keeps it), and RingConn Gen 2 Air and Gen 3, which
-  no UK retailer stocks in GBP at all. The rule reduces Amazon's share of the
-  table; it does not remove it, and only a GBP price at another shop or the
-  Product Advertising API does.
+  Argos at £159, which is £100 under the Amazon listing. Amazon may win the
+  link but never the printed figure, so a row whose only fresh shop is Amazon
+  shows "Check price" instead: the Galaxy Ring since its Currys clearance
+  ended, Oura Ring 4 and RingConn Gen 2 while Argos refuses the probe, and
+  RingConn Gen 2 Air and Gen 3, which no UK retailer stocks in GBP at all. The
+  rule reduces Amazon's share of the table; it does not remove it, and only a
+  GBP price at another shop or the Product Advertising API does.
 - The claim is changed, not quietly kept. The old "No affiliate links" line is
 gone from the intro, the footers and the Markdown, and the replacement names
 the paid links.

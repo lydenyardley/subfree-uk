@@ -84,7 +84,6 @@ ACCEPTABLE_STATUSES = FALLBACK_STATUSES | {DEAD}
 # product page with one recorded row is safe to read with CSS when it has no
 # JSON-LD.
 LISTING_SOURCES = {
-    "reo_gb_home",
     "reo_store",
 }
 
@@ -94,7 +93,6 @@ PRICE_WATCH_SKIP = {"cc_blink_gen2"}
 # Product cards on pages whose offers are not in JSON-LD. The card text holds
 # the product name and the current and crossed-out prices in that order.
 LISTING_CSS: dict[str, tuple[str, ...]] = {
-    "reo_gb_home": (".product-card",),
     "reo_store": ("[class*='product-details']",),
 }
 
@@ -102,11 +100,6 @@ LISTING_CSS: dict[str, tuple[str, ...]] = {
 # product page needs no name match. These are the shortest strings that pick the
 # right product out of the page's JSON-LD.
 ROW_MATCH: dict[str, dict[str, str]] = {
-    "reo_gb_home": {
-        "reo-rlc820a": "RLC-820A",
-        "reo-e1out": "E1 Outdoor Pro",
-        "reo-arguspt": "Argus PT Ultra 4K Color Night Vision",
-    },
     "reo_store": {
         "reo-wifi": "Reolink Video Doorbell WiFi",
         "reo-poe": "Reolink Video Doorbell PoE",
@@ -1170,12 +1163,14 @@ async def probe_site(
                 values = await read_css(page, adapter.css)
                 price = first_price(values)
                 if price is None:
+                    detail = why if products else "no readable price in JSON-LD or CSS"
+                    # A page can print "currently unavailable" and no price at
+                    # all. Without this the report blames the selectors for a
+                    # product that is simply not on sale.
+                    if not products and await read_stock(page, adapter.stock) is False:
+                        detail = "out of stock: the page shows no price"
                     observations.append(
-                        Observation(
-                            want=want,
-                            status=UNREADABLE,
-                            detail=why if products else "no readable price in JSON-LD or CSS",
-                        )
+                        Observation(want=want, status=UNREADABLE, detail=detail)
                     )
                     continue
                 number, currency = price

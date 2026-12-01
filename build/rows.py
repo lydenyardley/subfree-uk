@@ -118,9 +118,8 @@ S = {
  "ha_eufy": ("Home Assistant: eufy (ha-eufy-sdk)", "https://github.com/mega-yfue/ha-eufy-sdk"),
  "ha_arlo": ("Home Assistant: Aarlo (community)", "https://github.com/twrecked/hass-aarlo"),
  "hik_4gon": ("4Gon: Hikvision doorbell (discontinued)", "https://www.4gon.co.uk/hikvision-24v-dc-wifi-video-doorbell-dskb6003wip-p-8309.html"),
- # Cameras: the UK store's own page carries the price the sums use, and the
- # vendor product page carries the recording, storage and detection facts.
- "reo_gb_home": ("Reolink UK store", "https://store.reolink.com/gb/"),
+ # Cameras: the vendor's own UK product page is where the price comes from,
+ # and it carries the recording, storage and detection facts as well.
  "reo_argus": ("Reolink UK: Argus 4 Pro", "https://reolink.com/gb/product/argus-4-pro/"),
  "reo_rlc820a": ("Reolink UK: RLC-820A", "https://reolink.com/gb/product/rlc-820a/"),
  "reo_e1out": ("Reolink UK: E1 Outdoor Pro", "https://reolink.com/gb/product/e1-outdoor-pro/"),
@@ -140,7 +139,7 @@ S = {
  "blink_mini4k_specs": ("Blink: Mini 4K+ FAQ", "https://support.blinkforhome.com/en_GB/mini-4k-plus-faq/faq-mini-4k-plus"),
  "ring_outpro": ("Ring UK: Outdoor Camera 4K Pro (plug-in)", "https://en-uk.ring.com/products/stick-up-cam-pro-plug-in"),
  "ring_plus": ("Ring UK: Outdoor Camera Plus (plug-in)", "https://en-uk.ring.com/products/outdoor-cam-plus-plugin"),
- "amz_blink_cam": ("Amazon UK: Blink Outdoor 4", "https://www.amazon.co.uk/blink-camera-outdoor-4/dp/B0DHLTMW3X"),
+ "amz_blink_cam": ("Amazon UK: Blink Outdoor 4", "https://www.amazon.co.uk/dp/B0DHLTMW3X"),
  "amz_sm2": ("Amazon UK: Blink Sync Module 2", "https://www.amazon.co.uk/dp/B08BJ9ZCZC"),
  "blink_storage": ("Blink: local storage options", "https://support.blinkforhome.com/en_GB/blink-storage-options"),
  # Blink sells through Amazon rather than a UK shop of its own, so the 2K+'s
@@ -186,7 +185,6 @@ S = {
  "argos_ultra": ("Argos: Ultrahuman Ring AIR", "https://www.argos.co.uk/product/4165068"),
  "argos_rc2": ("Argos: RingConn Gen 2", "https://www.argos.co.uk/product/7614640"),
  "currys_rc2": ("Currys: RingConn Gen 2", "https://www.currys.co.uk/products/ringconn-gen-2-smart-ring-matte-black-size-7-10278293.html"),
- "currys_samsung": ("Currys: Samsung Galaxy Ring", "https://www.currys.co.uk/products/samsung-galaxy-ring-titanium-gold-size-14-10277185.html"),
  "oura_store5": ("Oura: Ring 5", "https://ouraring.com/store/rings/oura-ring-5/silver"),
  "argos_oura5": ("Argos: Oura Ring 5", "https://www.argos.co.uk/product/8566340"),
  "currys_oura5": ("Currys: Oura Ring 5", "https://www.currys.co.uk/products/oura-ring-5-silver-size-8-10304738.html"),
@@ -319,7 +317,7 @@ def awin_live(merchant):
 
 # Source key -> Awin advertiser id. Only approved programmes are tagged.
 AWIN_LINKS = {
-    "currys_rc2": 1599, "currys_samsung": 1599, "currys_oura5": 1599,
+    "currys_rc2": 1599, "currys_oura5": 1599,
 }
 AWIN_MERCHANTS = {k: m for k, m in AWIN_LINKS.items() if awin_live(m)}
 
@@ -1002,10 +1000,10 @@ dict(cat="doorbells", id="hik", brand="Hikvision", model="DS-KB6003-WIP", rec="y
 # the row. A camera's no-plan sum buys a card where the camera has no storage of
 # its own; the Blink's sum buys the kit it needs before it records at all.
 dict(cat="cameras", id="reo-rlc820a", brand="Reolink", model="RLC-820A", rec="yes", power=["poe"], ha=2,
- price=63.99, price_note="Reolink UK store, checked 16 November 2026", price_src="reo_gb_home", checked_iso="2026-11-16",
+ price=79.99, price_note="Reolink UK: RLC-820A, checked 1 December 2026", price_src="reo_rlc820a", checked_iso="2026-12-01",
  extra=CARD, extra_note="+ SanDisk 64 GB microSD card", extra_src="sandisk_card", free_records=True,
  sub=None, sub_name="No plan needed",
- best="A wired install on a budget: 4K for £64, with nothing held back",
+ best="A wired install on a budget: 4K for £80, with nothing held back",
  catch="Needs a PoE switch or injector, an Ethernet run to the camera, and a card.",
  storage="microSD (up to 512 GB), a Reolink NVR, or FTP; card not included", live="Yes", alerts="Yes",
  ai="Free: person, vehicle and animal detection on the device",
@@ -1014,7 +1012,7 @@ dict(cat="cameras", id="reo-rlc820a", brand="Reolink", model="RLC-820A", rec="ye
  ha_text="Official, fully local integration; the camera works with no internet connection.",
  wifi="Wired Ethernet",
  score=dict(rec=2,live=1,alerts=1,ai=1,storage=0,ha=2),
- src=["reo_gb_home","reo_rlc820a","ha_reo","sandisk_card"],
+ src=["reo_rlc820a","ha_reo","sandisk_card"],
  rec_src="reo_rlc820a", history_src="reo_rlc820a", ha_src="ha_reo", plan_src="reo_rlc820a", unverified=""),
 dict(cat="cameras", id="reo-argus4", brand="Reolink", model="Argus 4 Pro", rec="yes", power=["battery"], ha=2,
  power_note="The battery lasts up to three months on its own.",
@@ -1033,7 +1031,7 @@ dict(cat="cameras", id="reo-argus4", brand="Reolink", model="Argus 4 Pro", rec="
  src=["reo_argus","ha_reo","sandisk_card"],
  rec_src="reo_argus", history_src="reo_argus", ha_src="ha_reo", plan_src="reo_argus", unverified=""),
 dict(cat="cameras", id="reo-e1out", brand="Reolink", model="E1 Outdoor Pro", rec="yes", power=["wired"], ha=2,
- price=90.99, price_note="Reolink UK store, checked 16 November 2026", price_src="reo_gb_home", checked_iso="2026-11-16",
+ price=129.99, price_note="Reolink UK: E1 Outdoor Pro, checked 1 December 2026", price_src="reo_e1out", checked_iso="2026-12-01",
  extra=CARD, extra_note="+ SanDisk 64 GB microSD card", extra_src="sandisk_card", free_records=True,
  sub=None, sub_name="No plan needed",
  best="A wide garden: 355° pan, 3× optical zoom and no fees",
@@ -1045,7 +1043,7 @@ dict(cat="cameras", id="reo-e1out", brand="Reolink", model="E1 Outdoor Pro", rec
  ha_text="Official, fully local integration; RTSP, ONVIF and RTMP are exposed for other local apps.",
  wifi="Dual-band 2.4/5 GHz (Wi-Fi 6)",
  score=dict(rec=2,live=1,alerts=1,ai=1,storage=0,ha=2),
- src=["reo_gb_home","reo_e1out","ha_reo","sandisk_card"],
+ src=["reo_e1out","ha_reo","sandisk_card"],
  rec_src="reo_e1out", history_src="reo_e1out", ha_src="ha_reo", plan_src="reo_e1out", unverified=""),
 dict(cat="cameras", id="reo-altas", brand="Reolink", model="Altas PT Ultra", rec="yes", power=["battery"], ha=2,
  power_note="The battery lasts up to 500 days in PIR mode, or 96 hours recording continuously.",
@@ -1066,7 +1064,7 @@ dict(cat="cameras", id="reo-altas", brand="Reolink", model="Altas PT Ultra", rec
  rec_src="reo_altas", history_src="reo_altas", ha_src="ha_reo", plan_src="reo_altas", unverified=""),
 dict(cat="cameras", id="reo-arguspt", brand="Reolink", model="Argus PT Ultra", rec="yes", power=["battery"], ha=2,
  power_note="The 3W solar panel in the box keeps it charged on 20 minutes of sun a day.",
- price=97.99, price_note="Reolink UK store, 1 camera with a Solar Panel (was £139.99), checked 16 November 2026", price_src="reo_gb_home", checked_iso="2026-11-16",
+ price=97.99, price_note="Reolink UK: Argus PT Ultra, 1 camera with a solar panel (was £139.99), checked 16 November 2026", price_src="reo_arguspt", checked_iso="2026-11-16",
  extra=CARD, extra_note="+ SanDisk 64 GB microSD card", extra_src="sandisk_card", free_records=True,
  sub=None, sub_name="No plan needed",
  best="A garden corner on a budget: 4K pan and tilt for £98, with nothing held back",
@@ -1079,7 +1077,7 @@ dict(cat="cameras", id="reo-arguspt", brand="Reolink", model="Argus PT Ultra", r
  ha_text="Official, fully local integration. Battery cameras wake on a PIR event, so some entities update on a schedule.",
  wifi="Dual-band 2.4/5 GHz (Wi-Fi 6)",
  score=dict(rec=2,live=1,alerts=1,ai=1,storage=0,ha=2),
- src=["reo_gb_home","reo_arguspt","ha_reo","sandisk_card"],
+ src=["reo_arguspt","ha_reo","sandisk_card"],
  rec_src="reo_arguspt", history_src="reo_arguspt", ha_src="ha_reo", plan_src="reo_arguspt", unverified=""),
 dict(cat="cameras", id="tapo-c660", brand="TP-Link Tapo", model="C660 KIT", rec="yes", power=["battery"], ha=0,
  power_note="It can also charge over USB-C.",
@@ -1467,8 +1465,6 @@ dict(cat="rings", id="rc-3", brand="RingConn", model="Gen 3", rec="yes", power=[
  nosub_say="No subscription. The ring and its data are the whole cost.", unverified=""),
 dict(cat="rings", id="samsung-ring", brand="Samsung", model="Galaxy Ring", rec="yes", power=["seven"], ha=0,
  offers=[
-  dict(shop="Currys", src="currys_samsung", price=150.97, pay=PAY_RETAIL,
-        note="Titanium Gold, size 14; every other size is £399"),
   dict(shop="Amazon UK", src="amz_samsung", price=399.00, pay=PAY_AMAZON,
         note="Titanium Black, size 7"),
  ],
@@ -1485,7 +1481,7 @@ dict(cat="rings", id="samsung-ring", brand="Samsung", model="Galaxy Ring", rec="
  ha_text="No official or community Home Assistant integration was found. The data stays in Samsung Health.",
  wifi="Android 11+ only; not iPhone",
  score=dict(rec=2,sleep=1,hr=1,spo2=1,extra=1,ha=0),
- src=["amz_samsung","currys_samsung","samsung_support","ha_index"],
+ src=["amz_samsung","samsung_support","ha_index"],
  rec_src="amz_samsung", history_src="samsung_support", ha_src="ha_index", plan_src="amz_samsung",
  nosub_say="No subscription. The ring and its data are the whole cost.", unverified=""),
 dict(cat="rings", id="amazfit-helio", brand="Amazfit", model="Helio Ring", rec="yes", power=["four"], ha=0,
