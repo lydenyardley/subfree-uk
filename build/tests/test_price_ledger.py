@@ -13,6 +13,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(ROOT))
 
 from ledger import (
+    BlindReading,
     Ledger,
     PriceEntry,
     Reading,
@@ -282,6 +283,75 @@ class FileTests(unittest.TestCase):
             }), encoding="utf-8")
             _, problems = load(path)
         self.assertIn("in the future", problems[0])
+
+
+class FailureFileTests(unittest.TestCase):
+    def test_an_offer_failure_survives_a_write_and_reload(self) -> None:
+        recorded, written = Ledger(rows={}, updated="").record(
+            [],
+            "2026-12-01",
+            [BlindReading("oura-ring-4", "offer", "argos_oura4", "blocked", "HTTP 403")],
+        )
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "price_ledger.json"
+            write(recorded, path, updated="2026-12-01T16:00:00+00:00")
+            loaded, problems = load(path)
+        self.assertEqual(written, 1)
+        self.assertEqual(problems, [])
+        failure = loaded.failure_for("oura-ring-4", "offer", "argos_oura4")
+        assert failure is not None
+        self.assertEqual(
+            (failure.status, failure.detail, failure.checked),
+            ("blocked", "HTTP 403", "2026-12-01"),
+        )
+        self.assertEqual(loaded.rows, {})
+
+    def test_a_price_failure_leaves_the_price_alone(self) -> None:
+        ledger, _ = Ledger(rows={}, updated="").record(
+            [Reading("epson-et-2951", "price", "epson_et2951", 319.99, 299.99)],
+            "2026-11-30",
+        )
+        failed, written = ledger.record(
+            [],
+            "2026-12-01",
+            [BlindReading("epson-et-2951", "price", "epson_et2951", "blocked", "HTTP 403")],
+        )
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "price_ledger.json"
+            write(failed, path, updated="2026-12-01T16:00:00+00:00")
+            loaded, problems = load(path)
+        self.assertEqual(written, 1)
+        self.assertEqual(problems, [])
+        self.assertEqual(
+            loaded.rows["epson-et-2951"].price,
+            PriceEntry(319.99, 299.99, "2026-11-30"),
+        )
+        failure = loaded.failure_for("epson-et-2951", "price")
+        assert failure is not None
+        self.assertEqual(failure.status, "blocked")
+
+    def test_a_malformed_failure_is_named_not_loaded(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "price_ledger.json"
+            path.write_text(json.dumps({
+                "version": 1,
+                "rows": {"epson-et-2951": {
+                    "price": {"base": 319.99, "checked": "2026-11-16"},
+                }},
+                "failures": {"epson-et-2951": {"price": {
+                    "status": "blocked", "detail": "HTTP 403", "checked": "soon",
+                }}},
+            }), encoding="utf-8")
+            loaded, problems = load(path)
+        self.assertEqual(loaded.failures, {})
+        self.assertEqual(
+            problems,
+            ["epson-et-2951 price failure check date 'soon' is not an ISO date"],
+        )
+        self.assertEqual(
+            loaded.rows["epson-et-2951"].price,
+            PriceEntry(319.99, None, "2026-11-16"),
+        )
 
 
 if __name__ == "__main__":

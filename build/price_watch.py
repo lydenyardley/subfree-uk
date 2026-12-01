@@ -23,8 +23,9 @@ the next run compares the live page with what the page now publishes.
 With `--coverage`, it compares every wanted price and offer with its ledger
 check date. The weekly report and local refresh both use that check, so a run
 that read only part of the list cannot pass as healthy. A figure whose page was
-attempted and refused is reported as an unreadable source, with the day of that
-attempt, rather than as a price nobody has checked.
+attempted and failed is reported with the day of that attempt, rather than as a
+price nobody has checked. Only a refusal by the shop is forgiven, because the
+shop made that call rather than the pipeline.
 
     python build/price_watch.py
     python build/price_watch.py --category printers
@@ -34,9 +35,10 @@ attempt, rather than as a price nobody has checked.
     xvfb-run -a python build/price_watch.py --headed
 
 Exit status is 0 when a report was produced, even when prices changed or pages
-were unreadable. `--coverage` exits 1 when any wanted entry is missing or
-older than `COVERAGE_DAYS`. A browser that cannot start, or a crash while
-assembling the report, exits non-zero.
+were unreadable. `--coverage` exits 1 when an entry is stale, missing, or was
+reached and still gave no price. A shop that refuses the page is reported and
+does not fail the run, as an external link check treats a 403. A browser that
+cannot start, or a crash while assembling the report, exits non-zero.
 """
 
 from __future__ import annotations
@@ -337,9 +339,19 @@ class CoverageEntry:
     attempted: str = ""
 
     @property
-    def unreadable(self) -> bool:
-        """Whether the last attempt was recent and the page refused it."""
+    def failed(self) -> bool:
+        """Whether the latest attempt inside the window produced no price."""
         return bool(self.blind)
+
+    @property
+    def refused(self) -> bool:
+        """Whether the shop itself refused the page, as it may refuse a link."""
+        return self.blind == BLOCKED
+
+    @property
+    def unreadable(self) -> bool:
+        """Whether a page we reached could not be turned into a price."""
+        return self.failed and not self.refused
 
 
 @dataclass(frozen=True)
@@ -358,26 +370,31 @@ class Coverage:
         return sum(entry.fresh for entry in self.entries)
 
     @property
+    def refused_count(self) -> int:
+        return sum(entry.refused for entry in self.entries)
+
+    @property
     def unreadable_count(self) -> int:
         return sum(entry.unreadable for entry in self.entries)
 
     @property
     def stale_count(self) -> int:
         return sum(
-            entry.checked is not None and not entry.fresh and not entry.unreadable
+            entry.checked is not None and not entry.fresh and not entry.failed
             for entry in self.entries
         )
 
     @property
     def missing_count(self) -> int:
         return sum(
-            entry.checked is None and not entry.unreadable
+            entry.checked is None and not entry.failed
             for entry in self.entries
         )
 
     @property
     def healthy(self) -> bool:
-        return all(entry.fresh for entry in self.entries)
+        """Whether every price is verified or its shop refused the page."""
+        return all(entry.fresh or entry.refused for entry in self.entries)
 
     def summary(self) -> str:
         if not self.total:
@@ -388,8 +405,22 @@ class Coverage:
             f"were checked within {self.days} days ({percent}%)."
         )
         parts = []
+        if self.refused_count:
+            parts.append(
+                plural(
+                    self.refused_count,
+                    "source refused by the shop",
+                    "sources refused by the shop",
+                )
+            )
         if self.unreadable_count:
-            parts.append(plural(self.unreadable_count, "unreadable source"))
+            parts.append(
+                plural(
+                    self.unreadable_count,
+                    "source could not be read",
+                    "sources could not be read",
+                )
+            )
         if self.stale_count:
             parts.append(plural(self.stale_count, "stale price", "stale prices"))
         if self.missing_count:
@@ -693,7 +724,7 @@ def coverage(
 
 def status_text(entry: CoverageEntry) -> str:
     """Why a wanted figure is not fresh, in the words the report uses."""
-    if entry.unreadable:
+    if entry.failed:
         text = f"{entry.blind} ({entry.attempted})"
         return f"{text}, {entry.blind_detail}" if entry.blind_detail else text
     if entry.checked is None:

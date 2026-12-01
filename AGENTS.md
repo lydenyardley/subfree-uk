@@ -194,13 +194,14 @@ only as the last-price citation is not probed. Unconfirmed changes stay out.
 A page the probe could not read is written to the ledger's `failures` map with
 its status, its detail and the day of the attempt, and never changes a price.
 `--coverage` compares every wanted
-price and offer with its own ledger check date and exits 1 when any entry is
-unreadable, stale or missing. It reports the three apart: a figure the shop
-blocked today is not a price nobody has checked.
+price and offer with its own ledger check date. It exits 1 when an entry is
+stale, missing, or was reached and gave no price. A shop that refuses the page
+is reported with its status and the day and does not fail the run, the same way
+the external link check treats a 403.
 `build/price_refresh.py` runs that probe, checks coverage,
 rebuilds, runs the full audit, then commits and pushes only from a clean tree.
 A partial coverage run commits and pushes the valid readings, then exits 10 so
-the scheduled task cannot record a blind source as a clean run.
+the scheduled task cannot record an unchecked price as a clean run.
 `build/install_price_task.ps1` registers it as a weekly Windows task.
 
 ## Change checks

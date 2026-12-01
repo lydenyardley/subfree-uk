@@ -69,21 +69,48 @@ def ledger_with_failure(
 
 
 class FailuresTests(unittest.TestCase):
-    """A page that refused a read is not a price nobody checked."""
+    """A shop that refuses a page is reported. Any other failure still fails."""
 
-    def test_a_recent_refusal_is_unreadable_not_stale(self) -> None:
+    def test_a_refusal_is_reported_and_passes(self) -> None:
         day = date(2026, 11, 16)
         cov = coverage(wanted()[:1], ledger_with_failure(), day)
 
-        self.assertEqual(cov.unreadable_count, 1)
+        self.assertEqual(cov.refused_count, 1)
+        self.assertEqual(cov.unreadable_count, 0)
         self.assertEqual(cov.stale_count, 0)
         self.assertEqual(cov.missing_count, 0)
-        self.assertFalse(cov.healthy)
+        self.assertTrue(cov.healthy)
         self.assertEqual(
             cov.summary(),
             "0 of 1 wanted prices and offers were checked within 7 days (0%). "
-            "1 unreadable source.",
+            "1 source refused by the shop.",
         )
+
+    def test_a_page_we_reached_but_could_not_read_fails(self) -> None:
+        day = date(2026, 11, 16)
+        cov = coverage(
+            wanted()[:1],
+            ledger_with_failure(status="unreadable", detail="no price in JSON-LD"),
+            day,
+        )
+
+        self.assertEqual(cov.unreadable_count, 1)
+        self.assertEqual(cov.refused_count, 0)
+        self.assertFalse(cov.healthy)
+        self.assertEqual(
+            cov.summary().split(". ")[-1], "1 source could not be read."
+        )
+
+    def test_a_page_that_never_loaded_fails(self) -> None:
+        day = date(2026, 11, 16)
+        cov = coverage(
+            wanted()[:1],
+            ledger_with_failure(status="error", detail="Timeout 30000ms"),
+            day,
+        )
+
+        self.assertEqual(cov.unreadable_count, 1)
+        self.assertFalse(cov.healthy)
 
     def test_a_refusal_older_than_the_window_is_stale(self) -> None:
         day = date(2026, 11, 16)
@@ -93,8 +120,9 @@ class FailuresTests(unittest.TestCase):
             day,
         )
 
-        self.assertEqual(cov.unreadable_count, 0)
+        self.assertEqual(cov.refused_count, 0)
         self.assertEqual(cov.stale_count, 1)
+        self.assertFalse(cov.healthy)
         self.assertEqual(cov.summary().split(". ")[-1], "1 stale price.")
 
     def test_a_refusal_on_a_never_read_offer_is_not_missing(self) -> None:
@@ -113,8 +141,9 @@ class FailuresTests(unittest.TestCase):
 
         cov = coverage(wanted()[2:], ledger, day)
 
-        self.assertEqual(cov.unreadable_count, 1)
+        self.assertEqual(cov.refused_count, 1)
         self.assertEqual(cov.missing_count, 0)
+        self.assertTrue(cov.healthy)
         self.assertEqual(cov.entries[0].attempted, "2026-11-16")
 
     def test_a_fresh_read_outranks_an_old_refusal(self) -> None:

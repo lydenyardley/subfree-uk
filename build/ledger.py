@@ -42,9 +42,9 @@ figure the shop blocks is not mistaken for one nobody checked:
       }
     }
 
-A failure says the figure was attempted and the page refused, and `checked` is
-the day of that attempt. It never changes a price: coverage reads it to tell an
-unreadable source from a stale one.
+A failure says the figure was attempted and gave no price, with the status the
+probe returned, and `checked` is the day of that attempt. It never changes a
+price: coverage reads it to tell an unreadable source from a stale one.
 """
 
 from __future__ import annotations

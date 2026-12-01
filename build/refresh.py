@@ -12,8 +12,10 @@ list the pages behind every figure, so the job arrives as links rather than as
 archaeology.
 
 Exit status is 1 when any category is a week or more past its checked date, or
-when any wanted price or offer is missing from the ledger or older than the
-coverage window. That is the run that opens the issue.
+when any wanted price or offer is missing from the ledger, older than the
+coverage window, or on a page that was reached and gave no price. A shop that
+refuses the page is listed and does not fail the run. That is the run that
+opens the issue.
 
     python build/refresh.py
     python build/refresh.py --list          # one page per line, for a diff
@@ -68,13 +70,16 @@ def main():
     if flat:
         print(
             f"coverage\t{cov.fresh_count}/{cov.total}\t"
-            f"{cov.stale_count} stale\t{cov.missing_count} missing"
+            f"{cov.stale_count} stale\t{cov.missing_count} missing\t"
+            f"{cov.refused_count} refused\t{cov.unreadable_count} unreadable"
         )
         for entry in cov.entries:
             if entry.fresh:
                 continue
             age = "-" if entry.age is None else f"{entry.age}d"
-            state = "missing" if entry.checked is None else "stale"
+            state = entry.blind or (
+                "missing" if entry.checked is None else "stale"
+            )
             print(
                 f"{state}\t{entry.want.category}\t{entry.want.label}\t"
                 f"{entry.checked or '-'}\t{age}"
