@@ -24,9 +24,9 @@ With `--coverage`, it compares every wanted price and offer with its ledger
 check date. The weekly report and local refresh both use that check, so a run
 that read only part of the list cannot pass as healthy. A figure whose page was
 attempted and failed is reported with the day of that attempt, rather than as a
-price nobody has checked. A refusal by the shop fails the run the first time it
-is seen and is only reported after that, because the shop made that call and a
-second week of the same wall is not news.
+price nobody has checked. A refusal by the shop keeps failing until a person
+accepts it in `price_refusals.json`, because a wall worth living with and one
+worth working around look the same to the probe.
 
     python build/price_watch.py
     python build/price_watch.py --category printers
@@ -37,10 +37,10 @@ second week of the same wall is not news.
 
 Exit status is 0 when a report was produced, even when prices changed or pages
 were unreadable. `--coverage` exits 1 when an entry is stale, missing, or was
-reached and still gave no price. A shop that refuses the page fails the run the
-first time and passes after that, as an external link check treats a 403 it has
-already listed. A browser that cannot start, or a crash while assembling the
-report, exits non-zero.
+reached and still gave no price. A shop that refuses the page fails until that
+refusal is accepted in `price_refusals.json` and passes after that, as an
+external link check treats a 403 it has already listed. A browser that cannot
+start, or a crash while assembling the report, exits non-zero.
 """
 
 from __future__ import annotations
@@ -76,6 +76,8 @@ FALLBACK_STATUSES = {BLOCKED, UNREADABLE, AMBIGUOUS, ERROR}
 # A weekly probe that misses a source leaves that entry's ledger date behind.
 # Seven days is one missed run, not a tolerance for an old price.
 COVERAGE_DAYS = 7
+REFUSALS_PATH = HERE / "price_refusals.json"
+ACCEPTABLE_STATUSES = FALLBACK_STATUSES | {DEAD}
 
 # The pages that list more than one product. A JSON-LD product must be matched
 # by name there; a single CSS price on the page could belong to a neighbour. A
@@ -329,6 +331,60 @@ class Observation:
 
 
 @dataclass(frozen=True)
+class Acceptance:
+    """A refusal a person has accepted, so coverage reports it without failing."""
+
+    row_id: str
+    kind: str
+    source: str
+    status: str
+    note: str
+
+
+def acceptances(path: Path = REFUSALS_PATH) -> tuple[Acceptance, ...]:
+    """The refusals a person has accepted, naming a malformed entry."""
+    if not path.exists():
+        return ()
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as error:
+        raise ValueError(f"{path.name} is not readable JSON: {error}") from error
+    entries = raw.get("accepted") if isinstance(raw, Mapping) else None
+    if not isinstance(entries, list):
+        raise ValueError(f"{path.name} has no accepted list")
+    out = []
+    for number, entry in enumerate(entries, start=1):
+        if not isinstance(entry, Mapping):
+            raise ValueError(f"{path.name} entry {number} is not an object")
+        fields: dict[str, str] = {}
+        for name in ("row", "kind", "source", "status", "note"):
+            value = entry.get(name)
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(f"{path.name} entry {number} has no {name}")
+            fields[name] = value.strip()
+        if fields["kind"] not in ("price", "offer"):
+            raise ValueError(
+                f"{path.name} entry {number} kind {fields['kind']!r} "
+                "is not price or offer"
+            )
+        if fields["status"] not in ACCEPTABLE_STATUSES:
+            raise ValueError(
+                f"{path.name} entry {number} status {fields['status']!r} "
+                "cannot be accepted"
+            )
+        out.append(
+            Acceptance(
+                row_id=fields["row"],
+                kind=fields["kind"],
+                source=fields["source"],
+                status=fields["status"],
+                note=fields["note"],
+            )
+        )
+    return tuple(out)
+
+
+@dataclass(frozen=True)
 class CoverageEntry:
     """One wanted figure, its last check, and its last failed read."""
 
@@ -337,6 +393,7 @@ class CoverageEntry:
     age: int | None
     fresh: bool
     failure: Failure | None = None
+    accepted: bool = False
 
     @property
     def failed(self) -> bool:
@@ -354,9 +411,9 @@ class CoverageEntry:
         return self.failed and not self.refused
 
     @property
-    def new_refusal(self) -> bool:
-        """Whether this attempt is the first to meet the refusal."""
-        return self.refused and self.failure is not None and self.failure.new
+    def unaccepted(self) -> bool:
+        """Whether the shop refused and nobody has accepted that refusal."""
+        return self.refused and not self.accepted
 
 
 @dataclass(frozen=True)
@@ -375,12 +432,12 @@ class Coverage:
         return sum(entry.fresh for entry in self.entries)
 
     @property
-    def refused_count(self) -> int:
-        return sum(entry.refused for entry in self.entries)
+    def unaccepted_count(self) -> int:
+        return sum(entry.unaccepted for entry in self.entries)
 
     @property
-    def new_refusal_count(self) -> int:
-        return sum(entry.new_refusal for entry in self.entries)
+    def accepted_count(self) -> int:
+        return sum(entry.refused and entry.accepted for entry in self.entries)
 
     @property
     def unreadable_count(self) -> int:
@@ -404,7 +461,7 @@ class Coverage:
     def healthy(self) -> bool:
         """Whether every price is verified, or refused by a shop we already met."""
         return all(
-            entry.fresh or (entry.refused and not entry.new_refusal)
+            entry.fresh or (entry.refused and entry.accepted)
             for entry in self.entries
         )
 
@@ -417,13 +474,18 @@ class Coverage:
             f"were checked within {self.days} days ({percent}%)."
         )
         parts = []
-        if self.new_refusal_count:
+        if self.unaccepted_count:
             parts.append(
-                plural(self.new_refusal_count, "new refusal", "new refusals")
+                plural(
+                    self.unaccepted_count,
+                    "unaccepted refusal",
+                    "unaccepted refusals",
+                )
             )
-        known = self.refused_count - self.new_refusal_count
-        if known:
-            parts.append(plural(known, "known refusal", "known refusals"))
+        if self.accepted_count:
+            parts.append(
+                plural(self.accepted_count, "accepted refusal", "accepted refusals")
+            )
         if self.unreadable_count:
             parts.append(
                 plural(
@@ -694,9 +756,11 @@ def coverage(
     ledger: Ledger,
     day: date | None = None,
     max_age: int = COVERAGE_DAYS,
+    accepted: Iterable[Acceptance] = (),
 ) -> Coverage:
     """Every wanted figure's last check and last failed read, without a browser."""
     today = day or date.today()
+    keys = {(item.row_id, item.kind, item.source, item.status) for item in accepted}
     entries = []
     for want in wanted:
         record = ledger.rows.get(want.row_id)
@@ -716,9 +780,18 @@ def coverage(
         )
         if fresh or attempt_age is None or not 0 <= attempt_age <= max_age:
             failure = None
+        accepted_here = (
+            failure is not None
+            and (want.row_id, want.kind, want.source, failure.status) in keys
+        )
         entries.append(
             CoverageEntry(
-                want=want, checked=checked, age=age, fresh=fresh, failure=failure
+                want=want,
+                checked=checked,
+                age=age,
+                fresh=fresh,
+                failure=failure,
+                accepted=accepted_here,
             )
         )
     return Coverage(entries=tuple(entries), days=max_age)
@@ -730,7 +803,9 @@ def status_text(entry: CoverageEntry) -> str:
         text = f"{entry.failure.status} ({entry.failure.checked})"
         if entry.failure.detail:
             text = f"{text}, {entry.failure.detail}"
-        return f"{text}, new" if entry.failure.new else text
+        if entry.refused:
+            text = f"{text}, {'accepted' if entry.accepted else 'unaccepted'}"
+        return text
     if entry.checked is None:
         return "never read"
     return "stale"
@@ -1421,7 +1496,7 @@ async def run(args: argparse.Namespace) -> int:
                 file=sys.stderr,
             )
             return 2
-        cov = coverage(wants(), rows.PRICE_LEDGER)
+        cov = coverage(wants(), rows.PRICE_LEDGER, accepted=acceptances())
         print("\n".join(coverage_lines(cov)))
         return 0 if cov.healthy else 1
 

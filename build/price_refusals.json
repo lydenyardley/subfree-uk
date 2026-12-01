@@ -1,0 +1,39 @@
+{
+  "accepted": [
+    {
+      "row": "reo-batt",
+      "kind": "price",
+      "source": "argos_reo_batt",
+      "status": "blocked",
+      "note": "Argos answers the probe with HTTP 403 in both browsers."
+    },
+    {
+      "row": "oura-5",
+      "kind": "offer",
+      "source": "argos_oura5",
+      "status": "blocked",
+      "note": "Argos answers the probe with HTTP 403 in both browsers."
+    },
+    {
+      "row": "oura-4",
+      "kind": "offer",
+      "source": "argos_oura4",
+      "status": "blocked",
+      "note": "Argos answers the probe with HTTP 403 in both browsers."
+    },
+    {
+      "row": "ultra-air",
+      "kind": "offer",
+      "source": "argos_ultra",
+      "status": "blocked",
+      "note": "Argos answers the probe with HTTP 403 in both browsers."
+    },
+    {
+      "row": "rc-2",
+      "kind": "offer",
+      "source": "argos_rc2",
+      "status": "blocked",
+      "note": "Argos answers the probe with HTTP 403 in both browsers."
+    }
+  ]
+}

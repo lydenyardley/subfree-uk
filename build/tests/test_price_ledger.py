@@ -304,7 +304,6 @@ class FailureFileTests(unittest.TestCase):
             (failure.status, failure.detail, failure.checked),
             ("blocked", "HTTP 403", "2026-12-01"),
         )
-        self.assertTrue(failure.new)
         self.assertEqual(loaded.rows, {})
 
     def test_a_price_failure_leaves_the_price_alone(self) -> None:
@@ -331,28 +330,19 @@ class FailureFileTests(unittest.TestCase):
         assert failure is not None
         self.assertEqual(failure.status, "blocked")
 
-    def test_a_reading_clears_the_failure_so_the_next_one_is_new(self) -> None:
+    def test_a_reading_clears_the_failure(self) -> None:
         blind, _ = Ledger(rows={}, updated="").record(
             [],
             "2026-12-01",
             [BlindReading("epson-et-2951", "price", "epson_et2951", "blocked", "HTTP 403")],
         )
+        self.assertIsNotNone(blind.failure_for("epson-et-2951", "price"))
         read, written = blind.record(
             [Reading("epson-et-2951", "price", "epson_et2951", 319.99, 299.99)],
             "2026-12-08",
         )
         self.assertEqual(written, 2)
         self.assertIsNone(read.failure_for("epson-et-2951", "price"))
-
-        again, _ = read.record(
-            [],
-            "2026-12-15",
-            [BlindReading("epson-et-2951", "price", "epson_et2951", "blocked", "HTTP 403")],
-        )
-        failure = again.failure_for("epson-et-2951", "price")
-        assert failure is not None
-        self.assertTrue(failure.new)
-        self.assertEqual(failure.checked, "2026-12-15")
 
     def test_an_offer_read_clears_only_that_offers_failure(self) -> None:
         failed, _ = Ledger(rows={}, updated="").record(
@@ -371,7 +361,7 @@ class FailureFileTests(unittest.TestCase):
         self.assertIsNotNone(read.failure_for("oura-ring-4", "price"))
         self.assertEqual(written, 2)
 
-    def test_a_second_attempt_keeps_the_refusal_but_marks_it_known(self) -> None:
+    def test_a_second_attempt_keeps_the_refusal_and_moves_its_date(self) -> None:
         first, _ = Ledger(rows={}, updated="").record(
             [],
             "2026-12-01",
@@ -384,26 +374,9 @@ class FailureFileTests(unittest.TestCase):
         )
         failure = again.failure_for("oura-ring-4", "offer", "argos_oura4")
         assert failure is not None
-        self.assertFalse(failure.new)
+        self.assertEqual(failure.status, "blocked")
         self.assertEqual(failure.checked, "2026-12-08")
         self.assertEqual(written, 1)
-
-    def test_a_non_boolean_new_flag_is_refused(self) -> None:
-        with tempfile.TemporaryDirectory() as folder:
-            path = Path(folder) / "price_ledger.json"
-            path.write_text(json.dumps({
-                "version": 1,
-                "rows": {},
-                "failures": {"epson-et-2951": {"price": {
-                    "status": "blocked", "detail": "HTTP 403",
-                    "checked": "2026-12-01", "new": "yes",
-                }}},
-            }), encoding="utf-8")
-            loaded, problems = load(path)
-        self.assertEqual(loaded.failures, {})
-        self.assertEqual(
-            problems, ["epson-et-2951 price failure new flag is not a boolean"]
-        )
 
     def test_a_malformed_failure_is_named_not_loaded(self) -> None:
         with tempfile.TemporaryDirectory() as folder:

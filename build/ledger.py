@@ -37,7 +37,7 @@ figure the shop blocks is not mistaken for one nobody checked:
       "oura-ring-4": {
         "offers": {
           "argos_oura4": {"status": "blocked", "detail": "HTTP 403",
-                          "checked": "2026-11-16", "new": true}
+                          "checked": "2026-11-16"}
         }
       }
     }
@@ -45,8 +45,8 @@ figure the shop blocks is not mistaken for one nobody checked:
 A failure says the figure was attempted and gave no price, with the status the
 probe returned, and `checked` is the day of that attempt. It never changes a
 price: coverage reads it to tell an unreadable source from a stale one.
-`new` marks the first attempt that met the failure, and a read that succeeds
-drops the record, so a refusal after a good read counts as new again.
+A read that succeeds drops the record, so the failure map only ever names a
+figure the latest attempt really failed.
 """
 
 from __future__ import annotations
@@ -111,26 +111,18 @@ class RowEntry:
 
 @dataclass(frozen=True)
 class Failure:
-    """The last attempt to read one figure that the page would not give.
-
-    `new` marks the first attempt that met the failure, so coverage can fail
-    the run where a shop starts refusing rather than the ones already known.
-    """
+    """The last attempt to read one figure that the page would not give."""
 
     status: str
     detail: str
     checked: str
-    new: bool = False
 
     def to_json(self) -> dict[str, Any]:
-        out: dict[str, Any] = {
+        return {
             "status": self.status,
             "detail": self.detail,
             "checked": self.checked,
         }
-        if self.new:
-            out["new"] = True
-        return out
 
 
 @dataclass(frozen=True)
@@ -248,9 +240,7 @@ class Ledger:
                 if attempt.kind == "offer"
                 else seen.price
             )
-            failure = Failure(
-                attempt.status, attempt.detail, checked, new=before_failure is None
-            )
+            failure = Failure(attempt.status, attempt.detail, checked)
             if attempt.kind == "offer":
                 blind_offers = dict(seen.offers or {})
                 blind_offers[attempt.source] = failure
@@ -383,12 +373,7 @@ def _failure(raw: object, where: str) -> tuple[Failure | None, list[str]]:
         return None, [f"{where} check date {checked!r} is not an ISO date"]
     if day > date.today():
         return None, [f"{where} check date {checked} is in the future"]
-    new = raw.get("new", False)
-    if not isinstance(new, bool):
-        return None, [f"{where} new flag is not a boolean"]
-    return Failure(
-        status=status, detail=str(detail or ""), checked=checked, new=new
-    ), []
+    return Failure(status=status, detail=str(detail or ""), checked=checked), []
 
 
 def load(path: Path = LEDGER_PATH) -> tuple[Ledger, list[str]]:

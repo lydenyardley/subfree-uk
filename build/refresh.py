@@ -14,8 +14,9 @@ archaeology.
 Exit status is 1 when any category is a week or more past its checked date, or
 when any wanted price or offer is missing from the ledger, older than the
 coverage window, or on a page that was reached and gave no price. A shop that
-starts refusing the page fails one run, and is listed without failing it after
-that. That is the run that opens the issue.
+refuses the page fails until the refusal is accepted in `price_refusals.json`,
+and is listed without failing it after that. That is the run that opens the
+issue.
 
     python build/refresh.py
     python build/refresh.py --list          # one page per line, for a diff
@@ -27,7 +28,7 @@ from datetime import date, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from catalog import CATEGORIES
-from price_watch import coverage, coverage_lines, wants
+from price_watch import acceptances, coverage, coverage_lines, wants
 
 import rows
 
@@ -53,7 +54,7 @@ def pages(cat):
 def main():
     flat = "--list" in sys.argv[1:]
     late = []
-    cov = coverage(wants(), rows.PRICE_LEDGER)
+    cov = coverage(wants(), rows.PRICE_LEDGER, accepted=acceptances())
     if rows.PRICE_LEDGER.updated:
         seen = datetime.fromisoformat(rows.PRICE_LEDGER.updated).date()
         ledger_age = (date.today() - seen).days
@@ -71,7 +72,7 @@ def main():
         print(
             f"coverage\t{cov.fresh_count}/{cov.total}\t"
             f"{cov.stale_count} stale\t{cov.missing_count} missing\t"
-            f"{cov.refused_count} refused\t{cov.new_refusal_count} new\t"
+            f"{cov.unaccepted_count} unaccepted\t{cov.accepted_count} accepted\t"
             f"{cov.unreadable_count} unreadable"
         )
         for entry in cov.entries:

@@ -12,7 +12,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(ROOT))
 
 from ledger import Failure, Ledger, PriceEntry, RowEntry, RowFailures
-from price_watch import Want, coverage, coverage_lines, parse_args
+from price_watch import Acceptance, Want, coverage, coverage_lines, parse_args
 
 
 def want(row_id: str, kind: str, source: str, shop: str = "") -> Want:
@@ -58,26 +58,36 @@ def ledger_with_failure(
     detail: str = "HTTP 403",
     checked: str = "2026-11-16",
     read: str = "2026-11-01",
-    new: bool = False,
 ) -> Ledger:
     return Ledger(
         rows={"oura-4": RowEntry(price=PriceEntry(100.0, None, read))},
         updated="",
         failures={
-            "oura-4": RowFailures(price=Failure(status, detail, checked, new))
+            "oura-4": RowFailures(price=Failure(status, detail, checked))
         },
     )
 
 
+def acceptance(
+    status: str = "blocked",
+    row_id: str = "oura-4",
+    kind: str = "price",
+    source: str = "direct",
+) -> Acceptance:
+    return Acceptance(row_id, kind, source, status, "the shop answers the probe")
+
+
 class FailuresTests(unittest.TestCase):
-    """A shop that refuses a page is reported. Any other failure still fails."""
+    """A refusal needs a person's acceptance. Any other failure always fails."""
 
-    def test_a_refusal_is_reported_and_passes(self) -> None:
+    def test_an_accepted_refusal_is_reported_and_passes(self) -> None:
         day = date(2026, 11, 16)
-        cov = coverage(wanted()[:1], ledger_with_failure(), day)
+        cov = coverage(
+            wanted()[:1], ledger_with_failure(), day, accepted=(acceptance(),)
+        )
 
-        self.assertEqual(cov.refused_count, 1)
-        self.assertEqual(cov.new_refusal_count, 0)
+        self.assertEqual(cov.accepted_count, 1)
+        self.assertEqual(cov.unaccepted_count, 0)
         self.assertEqual(cov.unreadable_count, 0)
         self.assertEqual(cov.stale_count, 0)
         self.assertEqual(cov.missing_count, 0)
@@ -85,24 +95,49 @@ class FailuresTests(unittest.TestCase):
         self.assertEqual(
             cov.summary(),
             "0 of 1 wanted prices and offers were checked within 7 days (0%). "
-            "1 known refusal.",
+            "1 accepted refusal.",
         )
 
-    def test_a_new_refusal_fails_the_run(self) -> None:
+    def test_an_unaccepted_refusal_fails_the_run(self) -> None:
         day = date(2026, 11, 16)
-        cov = coverage(wanted()[:1], ledger_with_failure(new=True), day)
+        cov = coverage(wanted()[:1], ledger_with_failure(), day)
 
-        self.assertEqual(cov.refused_count, 1)
-        self.assertEqual(cov.new_refusal_count, 1)
+        self.assertEqual(cov.unaccepted_count, 1)
         self.assertFalse(cov.healthy)
         self.assertEqual(
             cov.summary(),
             "0 of 1 wanted prices and offers were checked within 7 days (0%). "
-            "1 new refusal.",
+            "1 unaccepted refusal.",
         )
         self.assertIn(
-            "blocked (2026-11-16), HTTP 403, new", "\n".join(coverage_lines(cov))
+            "blocked (2026-11-16), HTTP 403, unaccepted",
+            "\n".join(coverage_lines(cov)),
         )
+
+    def test_a_changed_status_is_a_new_refusal(self) -> None:
+        day = date(2026, 11, 16)
+        cov = coverage(
+            wanted()[:1],
+            ledger_with_failure(status="blocked"),
+            day,
+            accepted=(acceptance(status="unreadable"),),
+        )
+
+        self.assertEqual(cov.accepted_count, 0)
+        self.assertEqual(cov.unaccepted_count, 1)
+        self.assertFalse(cov.healthy)
+
+    def test_an_acceptance_covers_one_source_only(self) -> None:
+        day = date(2026, 11, 16)
+        cov = coverage(
+            wanted()[:1],
+            ledger_with_failure(),
+            day,
+            accepted=(acceptance(source="argos"),),
+        )
+
+        self.assertEqual(cov.unaccepted_count, 1)
+        self.assertFalse(cov.healthy)
 
     def test_a_page_we_reached_but_could_not_read_fails(self) -> None:
         day = date(2026, 11, 16)
@@ -113,7 +148,7 @@ class FailuresTests(unittest.TestCase):
         )
 
         self.assertEqual(cov.unreadable_count, 1)
-        self.assertEqual(cov.refused_count, 0)
+        self.assertEqual(cov.accepted_count, 0)
         self.assertFalse(cov.healthy)
         self.assertEqual(
             cov.summary().split(". ")[-1], "1 source could not be read."
@@ -138,7 +173,7 @@ class FailuresTests(unittest.TestCase):
             day,
         )
 
-        self.assertEqual(cov.refused_count, 0)
+        self.assertEqual(cov.unaccepted_count, 0)
         self.assertEqual(cov.stale_count, 1)
         self.assertFalse(cov.healthy)
         self.assertEqual(cov.summary().split(". ")[-1], "1 stale price.")
@@ -157,9 +192,15 @@ class FailuresTests(unittest.TestCase):
             },
         )
 
-        cov = coverage(wanted()[2:], ledger, day)
+        cov = coverage(
+            wanted()[2:],
+            ledger,
+            day,
+            accepted=(acceptance(row_id="oura-4", kind="offer", source="missing"),),
+        )
 
-        self.assertEqual(cov.refused_count, 1)
+        self.assertEqual(cov.accepted_count, 1)
+        self.assertEqual(cov.unaccepted_count, 0)
         self.assertEqual(cov.missing_count, 0)
         self.assertTrue(cov.healthy)
         assert cov.entries[0].failure is not None
