@@ -74,7 +74,7 @@ def acceptance(
     kind: str = "price",
     source: str = "direct",
 ) -> Acceptance:
-    return Acceptance(row_id, kind, source, status, "the shop answers the probe")
+    return Acceptance(row_id, kind, source, status)
 
 
 class FailuresTests(unittest.TestCase):
@@ -127,7 +127,7 @@ class FailuresTests(unittest.TestCase):
         self.assertEqual(cov.unaccepted_count, 1)
         self.assertFalse(cov.healthy)
 
-    def test_an_acceptance_covers_one_source_only(self) -> None:
+    def test_an_acceptance_for_another_source_is_named(self) -> None:
         day = date(2026, 11, 16)
         cov = coverage(
             wanted()[:1],
@@ -138,6 +138,24 @@ class FailuresTests(unittest.TestCase):
 
         self.assertEqual(cov.unaccepted_count, 1)
         self.assertFalse(cov.healthy)
+        self.assertEqual([item.source for item in cov.orphans], ["argos"])
+        self.assertIn(
+            "- `oura-4` price `argos` (blocked)", "\n".join(coverage_lines(cov))
+        )
+
+    def test_an_orphan_is_named_on_a_fresh_ledger(self) -> None:
+        day = date(2026, 11, 16)
+        cov = coverage(
+            wanted()[:2],
+            sample_ledger(offer_checked="2026-11-16"),
+            day,
+            accepted=(acceptance(row_id="gone"),),
+        )
+
+        self.assertTrue(cov.healthy)
+        text = "\n".join(coverage_lines(cov))
+        self.assertIn("Acceptances that name no wanted figure:", text)
+        self.assertIn("- `gone` price `direct` (blocked)", text)
 
     def test_a_page_we_reached_but_could_not_read_fails(self) -> None:
         day = date(2026, 11, 16)

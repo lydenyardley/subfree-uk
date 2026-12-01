@@ -338,7 +338,6 @@ class Acceptance:
     kind: str
     source: str
     status: str
-    note: str
 
 
 def acceptances(path: Path = REFUSALS_PATH) -> tuple[Acceptance, ...]:
@@ -357,7 +356,7 @@ def acceptances(path: Path = REFUSALS_PATH) -> tuple[Acceptance, ...]:
         if not isinstance(entry, Mapping):
             raise ValueError(f"{path.name} entry {number} is not an object")
         fields: dict[str, str] = {}
-        for name in ("row", "kind", "source", "status", "note"):
+        for name in ("row", "kind", "source", "status"):
             value = entry.get(name)
             if not isinstance(value, str) or not value.strip():
                 raise ValueError(f"{path.name} entry {number} has no {name}")
@@ -378,7 +377,6 @@ def acceptances(path: Path = REFUSALS_PATH) -> tuple[Acceptance, ...]:
                 kind=fields["kind"],
                 source=fields["source"],
                 status=fields["status"],
-                note=fields["note"],
             )
         )
     return tuple(out)
@@ -422,6 +420,7 @@ class Coverage:
 
     entries: tuple[CoverageEntry, ...]
     days: int
+    orphans: tuple[Acceptance, ...] = ()
 
     @property
     def total(self) -> int:
@@ -760,7 +759,14 @@ def coverage(
 ) -> Coverage:
     """Every wanted figure's last check and last failed read, without a browser."""
     today = day or date.today()
+    accepted = tuple(accepted)
     keys = {(item.row_id, item.kind, item.source, item.status) for item in accepted}
+    wanted_keys = {(item.row_id, item.kind, item.source) for item in wanted}
+    orphans = tuple(
+        item
+        for item in accepted
+        if (item.row_id, item.kind, item.source) not in wanted_keys
+    )
     entries = []
     for want in wanted:
         record = ledger.rows.get(want.row_id)
@@ -794,7 +800,7 @@ def coverage(
                 accepted=accepted_here,
             )
         )
-    return Coverage(entries=tuple(entries), days=max_age)
+    return Coverage(entries=tuple(entries), days=max_age, orphans=orphans)
 
 
 def status_text(entry: CoverageEntry) -> str:
@@ -817,31 +823,39 @@ def coverage_lines(cov: Coverage) -> list[str]:
     order = {str(cat["slug"]): index for index, cat in enumerate(CATEGORIES)}
     lines = ["### Ledger coverage", "", cov.summary(), ""]
     unverified = [entry for entry in cov.entries if not entry.fresh]
-    if not unverified:
+    if unverified:
+        lines += [
+            "| Category | Item | Source | Last checked | Age | Status |",
+            "| --- | --- | --- | --- | --- | --- |",
+        ]
+        for entry in sorted(
+            unverified,
+            key=lambda item: (
+                order.get(item.want.category, 99),
+                item.want.brand,
+                item.want.model,
+                item.want.kind,
+                item.want.shop,
+            ),
+        ):
+            age = "-" if entry.age is None else f"{entry.age}d"
+            lines.append(
+                f"| {escape(names.get(entry.want.category, entry.want.category))} | "
+                f"{escape(entry.want.label)} | "
+                f"[{escape(entry.want.source_name)}]({entry.want.url}) | "
+                f"{escape(entry.checked or 'never')} | {age} | "
+                f"{escape(status_text(entry))} |"
+            )
+    else:
         lines.append("Every wanted price and offer has a recent ledger check.")
-        return lines
-    lines += [
-        "| Category | Item | Source | Last checked | Age | Status |",
-        "| --- | --- | --- | --- | --- | --- |",
-    ]
-    for entry in sorted(
-        unverified,
-        key=lambda item: (
-            order.get(item.want.category, 99),
-            item.want.brand,
-            item.want.model,
-            item.want.kind,
-            item.want.shop,
-        ),
-    ):
-        age = "-" if entry.age is None else f"{entry.age}d"
-        lines.append(
-            f"| {escape(names.get(entry.want.category, entry.want.category))} | "
-            f"{escape(entry.want.label)} | "
-            f"[{escape(entry.want.source_name)}]({entry.want.url}) | "
-            f"{escape(entry.checked or 'never')} | {age} | "
-            f"{escape(status_text(entry))} |"
-        )
+    if cov.orphans:
+        lines += ["", "Acceptances that name no wanted figure:", ""]
+        for item in sorted(
+            cov.orphans, key=lambda entry: (entry.row_id, entry.kind, entry.source)
+        ):
+            lines.append(
+                f"- `{item.row_id}` {item.kind} `{item.source}` ({item.status})"
+            )
     return lines
 
 

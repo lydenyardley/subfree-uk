@@ -545,37 +545,18 @@ class AcceptanceTests(unittest.TestCase):
                 "kind": "offer",
                 "source": "argos_oura4",
                 "status": "blocked",
-                "note": "Argos answers with a 403.",
             }]})
             got = price_watch.acceptances(path)
 
         self.assertEqual(
             got,
-            (price_watch.Acceptance(
-                "oura-4", "offer", "argos_oura4", "blocked",
-                "Argos answers with a 403.",
-            ),),
+            (price_watch.Acceptance("oura-4", "offer", "argos_oura4", "blocked"),),
         )
 
     def test_no_file_accepts_nothing(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "price_refusals.json"
             self.assertEqual(price_watch.acceptances(path), ())
-
-    def test_an_entry_without_a_reason_is_named(self) -> None:
-        with tempfile.TemporaryDirectory() as folder:
-            path = self.written(folder, {"accepted": [{
-                "row": "oura-4",
-                "kind": "offer",
-                "source": "argos_oura4",
-                "status": "blocked",
-            }]})
-            with self.assertRaises(ValueError) as caught:
-                price_watch.acceptances(path)
-
-        self.assertEqual(
-            str(caught.exception), "price_refusals.json entry 1 has no note"
-        )
 
     def test_a_read_cannot_be_accepted(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
@@ -584,7 +565,6 @@ class AcceptanceTests(unittest.TestCase):
                 "kind": "offer",
                 "source": "argos_oura4",
                 "status": "read",
-                "note": "Nothing was refused.",
             }]})
             with self.assertRaises(ValueError) as caught:
                 price_watch.acceptances(path)

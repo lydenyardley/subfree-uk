@@ -197,11 +197,12 @@ its status, its detail and the day of the attempt, and never changes a price.
 price and offer with its own ledger check date. It exits 1 when an entry is
 stale, missing, or was reached and gave no price. A shop that refuses the page
 also fails, until a person accepts that refusal in `build/price_refusals.json`
-with the row, the kind, the source, the status and the reason. An accepted
-refusal is reported with its status and the day and passes, the same way the
-external link check treats a 403 it has already listed. An acceptance covers
-one status, so a page that stops being `unreadable` and starts being `blocked`
-is a new refusal and fails again.
+with the row, the kind, the source and the status. An accepted refusal is
+reported with its status and the day and passes, the same way the external link
+check treats a 403 it has already listed. An acceptance covers one status, so a
+page that stops being `unreadable` and starts being `blocked` is a new refusal
+and fails again. An acceptance that names no wanted figure is listed under the
+table, so a typo shows instead of leaving the run red with no cause.
 `build/price_refresh.py` runs that probe, checks coverage,
 rebuilds, runs the full audit, then commits and pushes only from a clean tree.
 A partial coverage run commits and pushes the valid readings, then exits 10 so
