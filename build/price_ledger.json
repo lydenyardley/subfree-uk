@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-01T17:35:30+00:00",
+  "updated": "2026-12-01T18:04:00+00:00",
   "rows": {
     "amazfit-helio": {
       "price": {
@@ -109,10 +109,8 @@
     },
     "blink-out4": {
       "price": {
-        "base": 69.99,
-        "checked": "2026-11-23",
-        "price": 24.99,
-        "in_stock": true
+        "base": 64.99,
+        "checked": "2026-12-01"
       }
     },
     "brother-dcp-j1200w": {
@@ -596,13 +594,6 @@
     }
   },
   "failures": {
-    "blink-out4": {
-      "price": {
-        "status": "unreadable",
-        "detail": "out of stock: the page shows no price",
-        "checked": "2026-12-01"
-      }
-    },
     "oura-4": {
       "offers": {
         "argos_oura4": {

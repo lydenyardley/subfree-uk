@@ -5,10 +5,10 @@ Last checked 17 November 2026. 19 cameras. As an Amazon Associate I earn from qu
 | Camera | Records free? | Price | Score /8 | 3 yrs, no plan | 3 yrs, with plan | Best for | Main catch |
 |---|---|---|---|---|---|---|---|
 | Aqara Camera G100 Select | Yes | [£41.99](https://www.aqara-shop.co.uk/product/aqara-camera-g100-select/) | 6 | £68.98 | — | A shed or a back door watched cheaply | The card is extra, the power adapter is not in the box, and the better detection needs a subscription. |
-| Blink Outdoor 4 | Only with extra kit | [£24.99](https://www.amazon.co.uk/dp/B0DHLTMW3X?tag=subfreeuk-21) | 2 | £80.97 | £114.99 | The cheapest way into Amazon's cameras, if you catch a deal | Records nothing until you add a Sync Module 2 and a USB stick, and live view stops at 5 minutes. |
 | Aqara Camera E1 | Yes | [£69.98](https://www.aqara-shop.co.uk/product/aqara-camera-e1/) | 6 | £96.97 | — | The cheapest way to keep footage without a plan | The card and the power supply are both extra. |
 | eufy Indoor Cam E30 | Yes | [£69.99](https://www.anker.com/uk/products/t8417221) | 6 | £96.98 | — | A room, a pet or a nanny cam: 4K and on-device AI | The card is extra, and the camera only joins 2.4 GHz Wi-Fi. |
 | Reolink RLC-820A | Yes | [£79.99](https://reolink.com/gb/product/rlc-820a/) | 7 | £106.98 | — | A wired install on a budget: 4K for £80, with nothing held back | Needs a PoE switch or injector, an Ethernet run to the camera, and a card. |
+| Blink Outdoor 4 | Only with extra kit | [£64.99](https://www.mysmarthomeshop.co.uk/products/new-blink-camera-outdoor-4-newest-model-wireless-hd-smart-security-camera-two-year-battery-life-enhanced-motion-detection-works-with-alexa-1-camera-system-with-sync-module-core-incl-ip65) | 2 | £120.97 | £154.99 | The cheapest way into Amazon's cameras, if you catch a deal | Records nothing until you add a Sync Module 2 and a USB stick, and live view stops at 5 minutes. |
 | TP-Link Tapo C660 KIT | Yes | [£99.99](https://uk.store.tapo.com/products/tapo-c660-kit-4k-clarity-solar-powered-pan-tilt-battery-security-camera-kit) | 5 | £126.98 | £207.63 | A sunny wall with no socket: 4K, solar and a card slot | Not on Home Assistant's supported Tapo camera list, and the card is extra. |
 | Reolink Argus PT Ultra | Yes | [£111.99](https://reolink.com/gb/product/argus-pt-ultra/) | 7 | £138.98 | — | A garden corner on a budget: 4K pan and tilt for £112, with nothing held back | The card is extra, and the 3W solar panel has to keep a pan-tilt head charged all year. |
 | Aqara Camera Hub G3 | Yes | [£119.99](https://www.aqara-shop.co.uk/product/aqara-camera-hub-g3/) | 6 | £146.98 | — | A hallway that also needs a Zigbee hub | The card is extra, and HomeKit Secure Video records at 1080p. |
@@ -253,16 +253,16 @@ Last checked 17 November 2026. 19 cameras. As an Amazon Associate I earn from qu
 ### Blink Outdoor 4
 - **Best for:** The cheapest way into Amazon's cameras, if you catch a deal
 - **Main catch:** Records nothing until you add a Sync Module 2 and a USB stick, and live view stops at 5 minutes.
-- **Price:** £24.99 (Amazon UK, includes a Sync Module Core (which has no local storage), checked 23 November 2026)
-- **3-year cost, no plan:** £24.99 + £55.98 (Sync Module 2 £39.99 + SanDisk 64 GB USB stick) = £80.97
-- **3-year cost, with plan:** £24.99 + 36 × £2.50 (Blink Basic) = £114.99
+- **Price:** £64.99 (MY Smart Home Shop, 1 camera with a Sync Module Core (which has no local storage), checked 1 December 2026)
+- **3-year cost, no plan:** £64.99 + £55.98 (Sync Module 2 £39.99 + SanDisk 64 GB USB stick) = £120.97
+- **3-year cost, with plan:** £64.99 + 36 × £2.50 (Blink Basic) = £154.99
 - **Storage:** Only through a Sync Module 2 + USB stick (1–256 GB); the camera has no storage
 - **Free:** live view capped at 5 minutes; alerts yes; smart detection: Paid (person and vehicle detection)
 - **History without plan:** None without a Sync Module 2
 - **Paywalled:** Cloud clips, person/vehicle detection, 90-minute live view, AI descriptions
 - **Plans:** Blink Basic £2.50/month (£24.99/year); Plus £8/month; Basic AI £5.49/month
 - **Home Assistant:** Official integration, but it goes through Blink's cloud and has no live view.
-- **Sources:** [Amazon UK: Blink Outdoor 4](https://www.amazon.co.uk/dp/B0DHLTMW3X?tag=subfreeuk-21) · [Amazon UK: Blink Sync Module 2](https://www.amazon.co.uk/dp/B08BJ9ZCZC) · [Blink: local storage options](https://support.blinkforhome.com/en_GB/blink-storage-options) · [Blink UK plans](https://blinkforhome.com/plans-uk) · [Blink Sync Module 2 FAQ](https://support.blinkforhome.com/en_GB/faq-sm2/faq-sync-module-2) · [Home Assistant: Blink](https://www.home-assistant.io/integrations/blink/) · [Argos: SanDisk Cruzer Blade 64 GB](https://www.argos.co.uk/product/3395891)
+- **Sources:** [MY Smart Home Shop: Blink Outdoor 4](https://www.mysmarthomeshop.co.uk/products/new-blink-camera-outdoor-4-newest-model-wireless-hd-smart-security-camera-two-year-battery-life-enhanced-motion-detection-works-with-alexa-1-camera-system-with-sync-module-core-incl-ip65) · [Amazon UK: Blink Sync Module 2](https://www.amazon.co.uk/dp/B08BJ9ZCZC) · [Blink: local storage options](https://support.blinkforhome.com/en_GB/blink-storage-options) · [Blink UK plans](https://blinkforhome.com/plans-uk) · [Blink Sync Module 2 FAQ](https://support.blinkforhome.com/en_GB/faq-sm2/faq-sync-module-2) · [Home Assistant: Blink](https://www.home-assistant.io/integrations/blink/) · [Argos: SanDisk Cruzer Blade 64 GB](https://www.argos.co.uk/product/3395891)
 
 ### Blink Outdoor 2K+
 - **Best for:** A 2K picture from Amazon's cameras, if you will add the module anyway
