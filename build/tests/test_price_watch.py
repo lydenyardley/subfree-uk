@@ -6,6 +6,7 @@ probe uses. They are local files, so the suite never requests a vendor page.
 
 from __future__ import annotations
 
+import asyncio
 import json
 import sys
 import tempfile
@@ -44,6 +45,7 @@ from price_watch import (
     needs_fallback,
     parse_args,
     parse_money,
+    probe_site,
     products_from_jsonld,
     read_css,
     read_jsonld,
@@ -357,6 +359,31 @@ class FixtureTests(unittest.IsolatedAsyncioTestCase):
                 ]
                 self.assertEqual(len(hits), 1)
                 self.assertEqual(card_price(hits[0]), price)
+
+    async def test_a_jsonld_kit_price_does_not_replace_the_variant_card(self) -> None:
+        page = await self.open_fixture("variants-single.html")
+        try:
+            products = await read_jsonld(page)
+        finally:
+            await page.close()
+        self.assertEqual(
+            [(product.name, product.price) for product in products],
+            [("Altas PT Ultra", 319.99)],
+        )
+        want = make_want(
+            row_id="reo-altas",
+            source="reo_altas",
+            model="Altas PT Ultra",
+            expected=139.99,
+            url=(FIXTURES / "variants-single.html").as_uri(),
+        )
+        observations = await probe_site(
+            self.browser, "reo_altas", [want], asyncio.Semaphore(1), 20000
+        )
+        self.assertEqual(len(observations), 1)
+        self.assertEqual(observations[0].status, READ)
+        self.assertEqual(observations[0].observed, 139.99)
+        self.assertEqual(observations[0].method, "variant card")
 
     def test_a_two_cam_kit_is_not_one_unit(self) -> None:
         argus = make_want(

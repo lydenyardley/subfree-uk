@@ -368,16 +368,14 @@
     "reo-altas": {
       "price": {
         "base": 139.99,
-        "checked": "2026-12-01",
-        "in_stock": true
+        "checked": "2026-12-01"
       }
     },
     "reo-argus4": {
       "price": {
         "base": 135.99,
         "checked": "2026-12-01",
-        "price": 169.99,
-        "in_stock": true
+        "price": 169.99
       }
     },
     "reo-arguspt": {

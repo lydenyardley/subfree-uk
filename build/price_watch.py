@@ -91,6 +91,7 @@ LISTING_SOURCES = {
 # renders that kit as the current selection, puts the other in a box beside it,
 # and repeats the choice in its JSON-LD, so the price has to come from the card
 # that names the row. All three Reolink camera rows come from this template.
+# The cards carry no stock line, so these rows record no stock state.
 VARIANT_SOURCES = {
     "reo_argus",
     "reo_arguspt",
