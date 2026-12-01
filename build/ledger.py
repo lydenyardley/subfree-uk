@@ -37,7 +37,7 @@ figure the shop blocks is not mistaken for one nobody checked:
       "oura-ring-4": {
         "offers": {
           "argos_oura4": {"status": "blocked", "detail": "HTTP 403",
-                          "checked": "2026-11-16"}
+                          "checked": "2026-11-16", "new": true}
         }
       }
     }
@@ -45,6 +45,8 @@ figure the shop blocks is not mistaken for one nobody checked:
 A failure says the figure was attempted and gave no price, with the status the
 probe returned, and `checked` is the day of that attempt. It never changes a
 price: coverage reads it to tell an unreadable source from a stale one.
+`new` marks the first attempt that met the failure, and a read that succeeds
+drops the record, so a refusal after a good read counts as new again.
 """
 
 from __future__ import annotations
@@ -109,18 +111,26 @@ class RowEntry:
 
 @dataclass(frozen=True)
 class Failure:
-    """The last attempt to read one figure that the page would not give."""
+    """The last attempt to read one figure that the page would not give.
+
+    `new` marks the first attempt that met the failure, so coverage can fail
+    the run where a shop starts refusing rather than the ones already known.
+    """
 
     status: str
     detail: str
     checked: str
+    new: bool = False
 
     def to_json(self) -> dict[str, Any]:
-        return {
+        out: dict[str, Any] = {
             "status": self.status,
             "detail": self.detail,
             "checked": self.checked,
         }
+        if self.new:
+            out["new"] = True
+        return out
 
 
 @dataclass(frozen=True)
@@ -226,18 +236,28 @@ class Ledger:
                 rows[reading.row_id] = RowEntry(price=price, offers=entry.offers)
             if before != price:
                 written += 1
+            failures, cleared = without_failure(
+                failures, reading.row_id, reading.kind, reading.source
+            )
+            if cleared:
+                written += 1
         for attempt in blind:
-            failure = Failure(attempt.status, attempt.detail, checked)
             seen = failures.get(attempt.row_id, RowFailures())
+            before_failure = (
+                (seen.offers or {}).get(attempt.source)
+                if attempt.kind == "offer"
+                else seen.price
+            )
+            failure = Failure(
+                attempt.status, attempt.detail, checked, new=before_failure is None
+            )
             if attempt.kind == "offer":
                 blind_offers = dict(seen.offers or {})
-                before_failure = blind_offers.get(attempt.source)
                 blind_offers[attempt.source] = failure
                 failures[attempt.row_id] = RowFailures(
                     price=seen.price, offers=blind_offers
                 )
             else:
-                before_failure = seen.price
                 failures[attempt.row_id] = RowFailures(
                     price=failure, offers=seen.offers
                 )
@@ -267,6 +287,30 @@ class BlindReading:
     source: str
     status: str
     detail: str
+
+
+def without_failure(
+    failures: Mapping[str, RowFailures], row_id: str, kind: str, source: str
+) -> tuple[dict[str, RowFailures], bool]:
+    """The failure map with one figure's record dropped, and whether it had one."""
+    out = dict(failures)
+    entry = out.get(row_id)
+    if entry is None:
+        return out, False
+    price = entry.price
+    offers = dict(entry.offers or {})
+    if kind == "offer":
+        found = offers.pop(source, None) is not None
+    else:
+        found = price is not None
+        price = None
+    if not found:
+        return out, False
+    if price is not None or offers:
+        out[row_id] = RowFailures(price=price, offers=offers or None)
+    else:
+        del out[row_id]
+    return out, True
 
 
 def day_text(value: str) -> str:
@@ -339,7 +383,12 @@ def _failure(raw: object, where: str) -> tuple[Failure | None, list[str]]:
         return None, [f"{where} check date {checked!r} is not an ISO date"]
     if day > date.today():
         return None, [f"{where} check date {checked} is in the future"]
-    return Failure(status=status, detail=str(detail or ""), checked=checked), []
+    new = raw.get("new", False)
+    if not isinstance(new, bool):
+        return None, [f"{where} new flag is not a boolean"]
+    return Failure(
+        status=status, detail=str(detail or ""), checked=checked, new=new
+    ), []
 
 
 def load(path: Path = LEDGER_PATH) -> tuple[Ledger, list[str]]:

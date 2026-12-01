@@ -15,7 +15,8 @@ The scheduled task calls this with no arguments. It pulls with `--ff-only`
 first, commits only when the tree changed, and pushes the commit on success.
 A partial ledger coverage exits 10 after the successful part is committed and
 pushed, so an unchecked price cannot make the run look healthy. A shop that
-refuses the page is named in the coverage block and does not fail the run.
+refuses the page fails the run once and is named in the coverage block after
+that.
 """
 
 from __future__ import annotations

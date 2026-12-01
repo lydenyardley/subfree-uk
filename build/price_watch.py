@@ -24,8 +24,9 @@ With `--coverage`, it compares every wanted price and offer with its ledger
 check date. The weekly report and local refresh both use that check, so a run
 that read only part of the list cannot pass as healthy. A figure whose page was
 attempted and failed is reported with the day of that attempt, rather than as a
-price nobody has checked. Only a refusal by the shop is forgiven, because the
-shop made that call rather than the pipeline.
+price nobody has checked. A refusal by the shop fails the run the first time it
+is seen and is only reported after that, because the shop made that call and a
+second week of the same wall is not news.
 
     python build/price_watch.py
     python build/price_watch.py --category printers
@@ -36,9 +37,10 @@ shop made that call rather than the pipeline.
 
 Exit status is 0 when a report was produced, even when prices changed or pages
 were unreadable. `--coverage` exits 1 when an entry is stale, missing, or was
-reached and still gave no price. A shop that refuses the page is reported and
-does not fail the run, as an external link check treats a 403. A browser that
-cannot start, or a crash while assembling the report, exits non-zero.
+reached and still gave no price. A shop that refuses the page fails the run the
+first time and passes after that, as an external link check treats a 403 it has
+already listed. A browser that cannot start, or a crash while assembling the
+report, exits non-zero.
 """
 
 from __future__ import annotations
@@ -58,7 +60,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 from catalog import CATEGORIES
-from ledger import BlindReading, Ledger, Reading, write as write_ledger
+from ledger import BlindReading, Failure, Ledger, Reading, write as write_ledger
 
 import rows
 
@@ -334,24 +336,27 @@ class CoverageEntry:
     checked: str | None
     age: int | None
     fresh: bool
-    blind: str = ""
-    blind_detail: str = ""
-    attempted: str = ""
+    failure: Failure | None = None
 
     @property
     def failed(self) -> bool:
         """Whether the latest attempt inside the window produced no price."""
-        return bool(self.blind)
+        return self.failure is not None
 
     @property
     def refused(self) -> bool:
         """Whether the shop itself refused the page, as it may refuse a link."""
-        return self.blind == BLOCKED
+        return self.failure is not None and self.failure.status == BLOCKED
 
     @property
     def unreadable(self) -> bool:
         """Whether a page we reached could not be turned into a price."""
         return self.failed and not self.refused
+
+    @property
+    def new_refusal(self) -> bool:
+        """Whether this attempt is the first to meet the refusal."""
+        return self.refused and self.failure is not None and self.failure.new
 
 
 @dataclass(frozen=True)
@@ -374,6 +379,10 @@ class Coverage:
         return sum(entry.refused for entry in self.entries)
 
     @property
+    def new_refusal_count(self) -> int:
+        return sum(entry.new_refusal for entry in self.entries)
+
+    @property
     def unreadable_count(self) -> int:
         return sum(entry.unreadable for entry in self.entries)
 
@@ -393,8 +402,11 @@ class Coverage:
 
     @property
     def healthy(self) -> bool:
-        """Whether every price is verified or its shop refused the page."""
-        return all(entry.fresh or entry.refused for entry in self.entries)
+        """Whether every price is verified, or refused by a shop we already met."""
+        return all(
+            entry.fresh or (entry.refused and not entry.new_refusal)
+            for entry in self.entries
+        )
 
     def summary(self) -> str:
         if not self.total:
@@ -405,14 +417,13 @@ class Coverage:
             f"were checked within {self.days} days ({percent}%)."
         )
         parts = []
-        if self.refused_count:
+        if self.new_refusal_count:
             parts.append(
-                plural(
-                    self.refused_count,
-                    "source refused by the shop",
-                    "sources refused by the shop",
-                )
+                plural(self.new_refusal_count, "new refusal", "new refusals")
             )
+        known = self.refused_count - self.new_refusal_count
+        if known:
+            parts.append(plural(known, "known refusal", "known refusals"))
         if self.unreadable_count:
             parts.append(
                 plural(
@@ -700,23 +711,14 @@ def coverage(
         age = days_since(checked, today)
         fresh = age is not None and 0 <= age <= max_age
         failure = ledger.failure_for(want.row_id, want.kind, want.source)
-        attempted = failure.checked if failure is not None else ""
-        blind = ""
-        blind_detail = ""
-        if not fresh and failure is not None:
-            attempt_age = days_since(failure.checked, today)
-            if attempt_age is not None and 0 <= attempt_age <= max_age:
-                blind = failure.status
-                blind_detail = failure.detail
+        attempt_age = (
+            days_since(failure.checked, today) if failure is not None else None
+        )
+        if fresh or attempt_age is None or not 0 <= attempt_age <= max_age:
+            failure = None
         entries.append(
             CoverageEntry(
-                want=want,
-                checked=checked,
-                age=age,
-                fresh=fresh,
-                blind=blind,
-                blind_detail=blind_detail,
-                attempted=attempted,
+                want=want, checked=checked, age=age, fresh=fresh, failure=failure
             )
         )
     return Coverage(entries=tuple(entries), days=max_age)
@@ -724,9 +726,11 @@ def coverage(
 
 def status_text(entry: CoverageEntry) -> str:
     """Why a wanted figure is not fresh, in the words the report uses."""
-    if entry.failed:
-        text = f"{entry.blind} ({entry.attempted})"
-        return f"{text}, {entry.blind_detail}" if entry.blind_detail else text
+    if entry.failure is not None:
+        text = f"{entry.failure.status} ({entry.failure.checked})"
+        if entry.failure.detail:
+            text = f"{text}, {entry.failure.detail}"
+        return f"{text}, new" if entry.failure.new else text
     if entry.checked is None:
         return "never read"
     return "stale"

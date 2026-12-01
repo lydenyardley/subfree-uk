@@ -14,8 +14,8 @@ archaeology.
 Exit status is 1 when any category is a week or more past its checked date, or
 when any wanted price or offer is missing from the ledger, older than the
 coverage window, or on a page that was reached and gave no price. A shop that
-refuses the page is listed and does not fail the run. That is the run that
-opens the issue.
+starts refusing the page fails one run, and is listed without failing it after
+that. That is the run that opens the issue.
 
     python build/refresh.py
     python build/refresh.py --list          # one page per line, for a diff
@@ -71,13 +71,14 @@ def main():
         print(
             f"coverage\t{cov.fresh_count}/{cov.total}\t"
             f"{cov.stale_count} stale\t{cov.missing_count} missing\t"
-            f"{cov.refused_count} refused\t{cov.unreadable_count} unreadable"
+            f"{cov.refused_count} refused\t{cov.new_refusal_count} new\t"
+            f"{cov.unreadable_count} unreadable"
         )
         for entry in cov.entries:
             if entry.fresh:
                 continue
             age = "-" if entry.age is None else f"{entry.age}d"
-            state = entry.blind or (
+            state = (entry.failure.status if entry.failure else None) or (
                 "missing" if entry.checked is None else "stale"
             )
             print(

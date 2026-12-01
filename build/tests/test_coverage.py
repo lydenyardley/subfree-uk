@@ -58,12 +58,13 @@ def ledger_with_failure(
     detail: str = "HTTP 403",
     checked: str = "2026-11-16",
     read: str = "2026-11-01",
+    new: bool = False,
 ) -> Ledger:
     return Ledger(
         rows={"oura-4": RowEntry(price=PriceEntry(100.0, None, read))},
         updated="",
         failures={
-            "oura-4": RowFailures(price=Failure(status, detail, checked))
+            "oura-4": RowFailures(price=Failure(status, detail, checked, new))
         },
     )
 
@@ -76,6 +77,7 @@ class FailuresTests(unittest.TestCase):
         cov = coverage(wanted()[:1], ledger_with_failure(), day)
 
         self.assertEqual(cov.refused_count, 1)
+        self.assertEqual(cov.new_refusal_count, 0)
         self.assertEqual(cov.unreadable_count, 0)
         self.assertEqual(cov.stale_count, 0)
         self.assertEqual(cov.missing_count, 0)
@@ -83,7 +85,23 @@ class FailuresTests(unittest.TestCase):
         self.assertEqual(
             cov.summary(),
             "0 of 1 wanted prices and offers were checked within 7 days (0%). "
-            "1 source refused by the shop.",
+            "1 known refusal.",
+        )
+
+    def test_a_new_refusal_fails_the_run(self) -> None:
+        day = date(2026, 11, 16)
+        cov = coverage(wanted()[:1], ledger_with_failure(new=True), day)
+
+        self.assertEqual(cov.refused_count, 1)
+        self.assertEqual(cov.new_refusal_count, 1)
+        self.assertFalse(cov.healthy)
+        self.assertEqual(
+            cov.summary(),
+            "0 of 1 wanted prices and offers were checked within 7 days (0%). "
+            "1 new refusal.",
+        )
+        self.assertIn(
+            "blocked (2026-11-16), HTTP 403, new", "\n".join(coverage_lines(cov))
         )
 
     def test_a_page_we_reached_but_could_not_read_fails(self) -> None:
@@ -144,7 +162,8 @@ class FailuresTests(unittest.TestCase):
         self.assertEqual(cov.refused_count, 1)
         self.assertEqual(cov.missing_count, 0)
         self.assertTrue(cov.healthy)
-        self.assertEqual(cov.entries[0].attempted, "2026-11-16")
+        assert cov.entries[0].failure is not None
+        self.assertEqual(cov.entries[0].failure.checked, "2026-11-16")
 
     def test_a_fresh_read_outranks_an_old_refusal(self) -> None:
         day = date(2026, 11, 16)
@@ -156,8 +175,7 @@ class FailuresTests(unittest.TestCase):
 
         self.assertTrue(cov.healthy)
         self.assertEqual(cov.unreadable_count, 0)
-        self.assertEqual(cov.entries[0].blind, "")
-        self.assertEqual(cov.entries[0].attempted, "2026-11-09")
+        self.assertIsNone(cov.entries[0].failure)
 
     def test_the_report_names_the_refusal_and_its_day(self) -> None:
         day = date(2026, 11, 16)
