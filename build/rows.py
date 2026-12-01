@@ -1047,7 +1047,7 @@ dict(cat="cameras", id="reo-e1out", brand="Reolink", model="E1 Outdoor Pro", rec
  rec_src="reo_e1out", history_src="reo_e1out", ha_src="ha_reo", plan_src="reo_e1out", unverified=""),
 dict(cat="cameras", id="reo-altas", brand="Reolink", model="Altas PT Ultra", rec="yes", power=["battery"], ha=2,
  power_note="The battery lasts up to 500 days in PIR mode, or 96 hours recording continuously.",
- price=139.99, price_note="Reolink UK store, 1 camera with a Solar Panel 2, checked 16 November 2026", price_src="reo_altas", checked_iso="2026-11-16",
+ price=139.99, price_note="Reolink UK: Altas PT Ultra, 1 camera with a Solar Panel 2, checked 16 November 2026", price_src="reo_altas", checked_iso="2026-11-16",
  extra=CARD, extra_note="+ SanDisk 64 GB microSD card", extra_src="sandisk_card", free_records=True,
  sub=None, sub_name="No plan needed",
  best="A gate or yard watched all day: 4K pan-tilt with 96 hours of continuous recording",

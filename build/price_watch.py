@@ -79,24 +79,30 @@ COVERAGE_DAYS = 7
 REFUSALS_PATH = HERE / "price_refusals.json"
 ACCEPTABLE_STATUSES = FALLBACK_STATUSES | {DEAD}
 
-# The pages that list more than one product or variant, where the recorded row
-# is one of them. A JSON-LD product or a card must be matched there; one CSS
-# price on the page could belong to a neighbour. A product page with one
-# recorded row and one price is safe to read with CSS when it has no JSON-LD.
+# The pages that list more than one product, where the recorded row is one of
+# them. A card must be matched there; one CSS price on the page could belong to
+# a neighbour. A product page with one recorded row and one price is safe to
+# read with CSS when it has no JSON-LD.
 LISTING_SOURCES = {
-    "reo_arguspt",
     "reo_store",
+}
+
+# A product page whose URL opens whichever variant the server picked. Reolink
+# renders that kit as the current selection, puts the other in a box beside it,
+# and repeats the choice in its JSON-LD, so the price has to come from the card
+# that names the row. All three Reolink camera rows come from this template.
+VARIANT_SOURCES = {
+    "reo_argus",
+    "reo_arguspt",
+    "reo_altas",
 }
 
 # The Blink Gen 2 last price is a review citation, not a live shop page.
 PRICE_WATCH_SKIP = {"cc_blink_gen2"}
 
 # The cards on pages without JSON-LD. The card text holds the name the row is
-# matched on and the current and crossed-out prices in that order. The Reolink
-# product page selects a two-camera bundle, and the single kit sits in the
-# vendor's secondary variation box beside it.
+# matched on and the current and crossed-out prices in that order.
 LISTING_CSS: dict[str, tuple[str, ...]] = {
-    "reo_arguspt": ("[class*='reo-secondary-best-variation-box']",),
     "reo_store": ("[class*='product-details']",),
 }
 
@@ -104,7 +110,9 @@ LISTING_CSS: dict[str, tuple[str, ...]] = {
 # product page needs no name yet, while a page holding several products or
 # variants does. These are the shortest strings that pick the right one.
 ROW_MATCH: dict[str, dict[str, str]] = {
+    "reo_argus": {"reo-argus4": "1 Camera (White) + 1 Solar Panel 2 (White)"},
     "reo_arguspt": {"reo-arguspt": "1 Camera (Wi-Fi 6, White)"},
+    "reo_altas": {"reo-altas": "1 Camera (White) + 1 Solar Panel 2 (White)"},
     "reo_store": {
         "reo-wifi": "Reolink Video Doorbell WiFi",
         "reo-poe": "Reolink Video Doorbell PoE",
@@ -973,6 +981,25 @@ async def read_listing_cards(page: Any, selectors: Sequence[str]) -> list[str]:
     )
 
 
+async def read_variant_cards(page: Any) -> list[str]:
+    """The variants a product page offers, each as one line: label, then prices."""
+    return await page.evaluate(
+        r"""() => {
+            const NL = String.fromCharCode(10);
+            const flat = (value) => (value || '').split(NL).join(' ').replace(/\s+/g, ' ').trim();
+            const out = [];
+            const desc = document.querySelector('.version-desc');
+            const summary = desc && desc.closest('.product-details');
+            const price = summary && summary.querySelector('.price-content');
+            if (desc && price) out.push(flat(desc.innerText) + ' ' + flat(price.innerText));
+            for (const box of document.querySelectorAll('.product-secondary-best-variation')) {
+                out.push(flat(box.innerText));
+            }
+            return out.filter(Boolean);
+        }"""
+    )
+
+
 def card_price(value: str) -> float | None:
     """The first sterling price on one product card."""
     found = CARD_PRICE.search(value.replace("\xa0", " "))
@@ -1091,15 +1118,20 @@ async def probe_site(
             if SOFT_ERROR.search(text[:2000]):
                 return failed(BLOCKED, "a bot wall or soft error is in the page text")
 
-            products = await read_jsonld(page)
-            listing_cards: list[str] = []
-            if source in LISTING_SOURCES:
-                listing_cards = await read_listing_cards(
-                    page, LISTING_CSS.get(source, ())
-                )
+            # A variant page repeats whichever kit it defaulted to in its
+            # JSON-LD, so that figure would be the default, not the row.
+            variant = source in VARIANT_SOURCES
+            products = [] if variant else await read_jsonld(page)
+            cards: list[str] = []
+            if variant:
+                cards = await read_variant_cards(page)
+            elif source in LISTING_SOURCES:
+                cards = await read_listing_cards(page, LISTING_CSS.get(source, ()))
             observations: list[Observation] = []
             allow_single = (
-                len(site_wants) == 1 and source not in LISTING_SOURCES
+                len(site_wants) == 1
+                and not variant
+                and source not in LISTING_SOURCES
             )
             for want in site_wants:
                 adapter = adapter_for(want)
@@ -1132,9 +1164,7 @@ async def probe_site(
 
                 if not allow_single:
                     hits = [
-                        card
-                        for card in listing_cards
-                        if card_matches(want, adapter, card)
+                        card for card in cards if card_matches(want, adapter, card)
                     ]
                     if len(hits) == 1:
                         number = card_price(hits[0])
@@ -1144,22 +1174,25 @@ async def probe_site(
                                     want=want,
                                     status=READ,
                                     observed=number,
-                                    method="listing card",
+                                    method="variant card" if variant else "listing card",
                                 )
                             )
                             continue
                     if len(hits) > 1:
-                        detail = f"{len(hits)} listing cards match {adapter.match!r}"
                         kind = AMBIGUOUS
+                        detail = f"{len(hits)} cards match {adapter.match!r}"
                     elif hits:
-                        detail = "listing card has no sterling price"
                         kind = UNREADABLE
-                    elif listing_cards:
+                        detail = "the card has no sterling price"
+                    elif variant:
+                        kind = UNREADABLE
+                        detail = f"no card names {adapter.match!r}"
+                    elif cards:
+                        kind = UNREADABLE
                         detail = "no matching listing card"
-                        kind = UNREADABLE
                     else:
-                        detail = why if products else "no JSON-LD; listing page needs a product match"
                         kind = AMBIGUOUS if products else UNREADABLE
+                        detail = why if products else "no JSON-LD; listing page needs a product match"
                     observations.append(
                         Observation(want=want, status=kind, detail=detail)
                     )

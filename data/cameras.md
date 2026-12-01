@@ -71,7 +71,7 @@ Last checked 17 November 2026. 19 cameras. As an Amazon Associate I earn from qu
 ### Reolink Altas PT Ultra
 - **Best for:** A gate or yard watched all day: 4K pan-tilt with 96 hours of continuous recording
 - **Main catch:** The card is extra, and continuous recording empties the battery in about four days without sun.
-- **Price:** £139.99 (Reolink UK store, 1 camera with a Solar Panel 2, checked 1 December 2026)
+- **Price:** £139.99 (Reolink UK: Altas PT Ultra, 1 camera with a Solar Panel 2, checked 1 December 2026)
 - **3-year cost, no plan:** £139.99 + £26.99 (SanDisk 64 GB microSD card) = £166.98
 - **3-year cost, with plan:** No plan needed: the free route keeps the recording
 - **Storage:** microSD (up to 512 GB) or a Reolink Home Hub; card not included
