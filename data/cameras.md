@@ -9,8 +9,8 @@ Last checked 17 November 2026. 19 cameras. As an Amazon Associate I earn from qu
 | Aqara Camera E1 | Yes | [£69.98](https://www.aqara-shop.co.uk/product/aqara-camera-e1/) | 6 | £96.97 | — | The cheapest way to keep footage without a plan | The card and the power supply are both extra. |
 | eufy Indoor Cam E30 | Yes | [£69.99](https://www.anker.com/uk/products/t8417221) | 6 | £96.98 | — | A room, a pet or a nanny cam: 4K and on-device AI | The card is extra, and the camera only joins 2.4 GHz Wi-Fi. |
 | Reolink RLC-820A | Yes | [£79.99](https://reolink.com/gb/product/rlc-820a/) | 7 | £106.98 | — | A wired install on a budget: 4K for £80, with nothing held back | Needs a PoE switch or injector, an Ethernet run to the camera, and a card. |
-| Reolink Argus PT Ultra | Yes | [£97.99](https://reolink.com/gb/product/argus-pt-ultra/) | 7 | £124.98 | — | A garden corner on a budget: 4K pan and tilt for £98, with nothing held back | The card is extra, and the 3W solar panel has to keep a pan-tilt head charged all year. |
 | TP-Link Tapo C660 KIT | Yes | [£99.99](https://uk.store.tapo.com/products/tapo-c660-kit-4k-clarity-solar-powered-pan-tilt-battery-security-camera-kit) | 5 | £126.98 | £207.63 | A sunny wall with no socket: 4K, solar and a card slot | Not on Home Assistant's supported Tapo camera list, and the card is extra. |
+| Reolink Argus PT Ultra | Yes | [£111.99](https://reolink.com/gb/product/argus-pt-ultra/) | 7 | £138.98 | — | A garden corner on a budget: 4K pan and tilt for £112, with nothing held back | The card is extra, and the 3W solar panel has to keep a pan-tilt head charged all year. |
 | Aqara Camera Hub G3 | Yes | [£119.99](https://www.aqara-shop.co.uk/product/aqara-camera-hub-g3/) | 6 | £146.98 | — | A hallway that also needs a Zigbee hub | The card is extra, and HomeKit Secure Video records at 1080p. |
 | Reolink E1 Outdoor Pro | Yes | [£129.99](https://reolink.com/gb/product/e1-outdoor-pro/) | 7 | £156.98 | — | A wide garden: 355° pan, 3× optical zoom and no fees | Mains power at the camera, it is only IP65, and the card is extra. |
 | Reolink Altas PT Ultra | Yes | [£139.99](https://reolink.com/gb/product/altas-pt-ultra/) | 7 | £166.98 | — | A gate or yard watched all day: 4K pan-tilt with 96 hours of continuous recording | The card is extra, and continuous recording empties the battery in about four days without sun. |
@@ -83,10 +83,10 @@ Last checked 17 November 2026. 19 cameras. As an Amazon Associate I earn from qu
 - **Sources:** [Reolink UK: Altas PT Ultra](https://reolink.com/gb/product/altas-pt-ultra/) · [Home Assistant: Reolink](https://www.home-assistant.io/integrations/reolink/) · [Argos: SanDisk High Endurance 64 GB](https://www.argos.co.uk/product/2656586)
 
 ### Reolink Argus PT Ultra
-- **Best for:** A garden corner on a budget: 4K pan and tilt for £98, with nothing held back
+- **Best for:** A garden corner on a budget: 4K pan and tilt for £112, with nothing held back
 - **Main catch:** The card is extra, and the 3W solar panel has to keep a pan-tilt head charged all year.
-- **Price:** £97.99 (Reolink UK: Argus PT Ultra, 1 camera with a solar panel (was £139.99), checked 23 November 2026)
-- **3-year cost, no plan:** £97.99 + £26.99 (SanDisk 64 GB microSD card) = £124.98
+- **Price:** £111.99 (Reolink UK: Argus PT Ultra, 1 camera with a black solar panel (was £139.99), checked 1 December 2026)
+- **3-year cost, no plan:** £111.99 + £26.99 (SanDisk 64 GB microSD card) = £138.98
 - **3-year cost, with plan:** No plan needed: the free route keeps the recording
 - **Storage:** microSD (up to 512 GB) or a Reolink Home Hub; card not included
 - **Free:** live view yes; alerts yes; smart detection: Free: person, vehicle and animal detection on the device
