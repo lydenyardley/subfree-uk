@@ -151,6 +151,17 @@ class FixtureTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(products, [])
         self.assertEqual(first_price(values), (189.99, "GBP"))
 
+    async def test_aqara_css_fallback_reads_the_current_discount(self) -> None:
+        page = await self.open_fixture("aqara-sale.html")
+        try:
+            want = make_want(
+                url="https://www.aqara-shop.co.uk/product/aqara-camera-e1/"
+            )
+            values = await read_css(page, adapter_for(want).css)
+        finally:
+            await page.close()
+        self.assertEqual(first_price(values), (48.98, "GBP"))
+
     async def test_no_numeric_price_is_unreadable(self) -> None:
         page = await self.open_fixture("unreadable.html")
         try:

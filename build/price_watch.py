@@ -146,7 +146,10 @@ CSS_BY_HOST: dict[str, tuple[str, ...]] = {
     "uk.store.tapo.com": (".product__price", ".price"),
     "www.arlo.com": (".product-price", ".price"),
     "www.easygates.co.uk": (".product-price", ".price"),
-    "www.aqara-shop.co.uk": (".product-price", ".price"),
+    "www.aqara-shop.co.uk": (
+        ".price ins .woocommerce-Price-amount",
+        ".price .woocommerce-Price-amount",
+    ),
     "www.amazon.co.uk": (
         "#corePrice_feature_div .a-price .a-offscreen",
         "#tp_price_block_total_price_ww .a-offscreen",
