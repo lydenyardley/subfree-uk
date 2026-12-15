@@ -33,6 +33,8 @@ from price_watch import (
     Product,
     Want,
     adapter_for,
+    amazon_location_is_uk,
+    amazon_read_url,
     availability_state,
     card_matches,
     card_price,
@@ -53,6 +55,7 @@ from price_watch import (
     read_stock,
     read_variant_cards,
     oura_product,
+    set_amazon_uk_location,
     report,
     same_reading,
     stock_label,
@@ -162,6 +165,41 @@ class FixtureTests(unittest.IsolatedAsyncioTestCase):
         finally:
             await page.close()
         self.assertEqual(first_price(values), (48.98, "GBP"))
+
+    async def test_amazon_outside_the_uk_sets_a_uk_postcode_and_gbp(self) -> None:
+        page = await self.open_fixture("amazon-us-location.html")
+        try:
+            changed = await set_amazon_uk_location(page, 5000)
+            location = await page.locator(
+                "#nav-global-location-popover-link"
+            ).inner_text()
+            cookies = {
+                cookie["name"]: cookie["value"]
+                for cookie in await page.context.cookies()
+            }
+        finally:
+            await page.close()
+        self.assertTrue(changed)
+        self.assertIn("London EC4N8AF", location)
+        self.assertEqual(cookies.get("i18n-prefs"), "GBP")
+        self.assertTrue(amazon_location_is_uk("Deliver to Birmingham B46"))
+        self.assertFalse(amazon_location_is_uk("Deliver to United States"))
+
+    def test_amazon_probe_drops_the_associates_tag(self) -> None:
+        self.assertEqual(
+            amazon_read_url(
+                "https://www.amazon.co.uk/dp/B0G62K1Y6C?tag=subfreeuk-21"
+            ),
+            "https://www.amazon.co.uk/dp/B0G62K1Y6C",
+        )
+        self.assertEqual(
+            amazon_read_url("https://www.amazon.co.uk/dp/X?th=1&tag=subfreeuk-21"),
+            "https://www.amazon.co.uk/dp/X?th=1",
+        )
+        self.assertEqual(
+            amazon_read_url("https://www.amazon.com/dp/X?tag=subfreeuk-21"),
+            "https://www.amazon.com/dp/X?tag=subfreeuk-21",
+        )
 
     async def test_no_numeric_price_is_unreadable(self) -> None:
         page = await self.open_fixture("unreadable.html")

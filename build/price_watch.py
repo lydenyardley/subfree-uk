@@ -54,7 +54,7 @@ from dataclasses import dataclass, replace
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
-from urllib.parse import urlparse
+from urllib.parse import parse_qsl, urlencode, urlparse, urlsplit, urlunsplit
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -300,6 +300,15 @@ USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
 )
+AMAZON_UK_HOST = "www.amazon.co.uk"
+AMAZON_UK_POSTCODE = "EC4N 8AF"
+AMAZON_UK_LOCATION = re.compile(
+    r"\bunited kingdom\b|"
+    r"\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b|"
+    r"\b[A-Z]{1,2}\d[A-Z\d]?\b",
+    re.IGNORECASE,
+)
+
 
 
 @dataclass(frozen=True)
@@ -1146,6 +1155,88 @@ async def dismiss_google_consent(
     return await page.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)
 
 
+def amazon_location_is_uk(text: str) -> bool:
+    """Whether Amazon's delivery line names a UK address or the UK."""
+    return AMAZON_UK_LOCATION.search(text) is not None
+
+
+def amazon_read_url(url: str) -> str:
+    """The Amazon UK product URL without its Associates tag.
+
+    Amazon's tagged link sends a visitor outside the UK to the US store, so
+    the probe reads the untagged product page on amazon.co.uk.
+    """
+    parts = urlsplit(url)
+    if parts.netloc.lower() != AMAZON_UK_HOST:
+        return url
+    params = parse_qsl(parts.query, keep_blank_values=True)
+    query = [(key, value) for key, value in params if key.lower() != "tag"]
+    if len(query) == len(params):
+        return url
+    return urlunsplit(parts._replace(query=urlencode(query)))
+
+
+async def dismiss_amazon_interstitial(
+    page: Any, url: str, timeout_ms: int
+) -> Any | None:
+    """Pass Amazon's continue-shopping wall and reload the product behind it."""
+    button = page.locator(
+        'form[action*="validateCaptcha"] button[type="submit"]'
+    )
+    if not await button.count():
+        return None
+    await button.first.click(timeout=timeout_ms)
+    await page.wait_for_load_state("domcontentloaded", timeout=timeout_ms)
+    await page.wait_for_timeout(2000)
+    return await page.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)
+
+
+async def set_amazon_uk_location(page: Any, timeout_ms: int) -> bool:
+    """Set a UK delivery postcode and GBP on an Amazon UK page outside the UK."""
+    link = page.locator("#nav-global-location-popover-link")
+    try:
+        await link.first.wait_for(state="visible", timeout=min(timeout_ms, 10000))
+    except Exception:
+        return False
+    if amazon_location_is_uk(await link.first.inner_text()):
+        return False
+    await link.first.click(timeout=timeout_ms)
+    postcode = page.locator("#GLUXZipUpdateInput")
+    await postcode.wait_for(state="visible", timeout=min(timeout_ms, 15000))
+    await postcode.fill(AMAZON_UK_POSTCODE, timeout=timeout_ms)
+    await page.locator("#GLUXZipUpdate").click(timeout=timeout_ms)
+    await page.wait_for_timeout(4000)
+    await page.wait_for_load_state("domcontentloaded", timeout=timeout_ms)
+    await page.wait_for_timeout(2000)
+    await page.context.add_cookies(
+        [
+            {
+                "name": "i18n-prefs",
+                "value": "GBP",
+                "domain": ".amazon.co.uk",
+                "path": "/",
+            }
+        ]
+    )
+    return True
+
+
+async def prepare_amazon(page: Any, url: str, timeout_ms: int) -> Any | None:
+    """Get past Amazon's wall and read the product with UK delivery in GBP."""
+    response = None
+    try:
+        response = await dismiss_amazon_interstitial(page, url, timeout_ms)
+        if response is not None:
+            await page.wait_for_timeout(3000)
+        if await set_amazon_uk_location(page, timeout_ms):
+            response = await page.goto(
+                url, wait_until="domcontentloaded", timeout=timeout_ms
+            )
+    except Exception:
+        return None
+    return response
+
+
 async def probe_site(
     browser: Any,
     source: str,
@@ -1175,14 +1266,22 @@ async def probe_site(
                     await route.continue_()
 
             await page.route("**/*", block_assets)
+            url = site_wants[0].url
+            amazon = urlparse(url).netloc.lower() == AMAZON_UK_HOST
+            read_url = amazon_read_url(url) if amazon else url
             response = await page.goto(
-                site_wants[0].url, wait_until="domcontentloaded", timeout=timeout_ms
+                read_url, wait_until="domcontentloaded", timeout=timeout_ms
             )
             response = (
-                await dismiss_google_consent(page, site_wants[0].url, timeout_ms)
+                await dismiss_google_consent(page, read_url, timeout_ms)
                 or response
             )
             await page.wait_for_timeout(3000)
+            if amazon:
+                prepared = await prepare_amazon(page, read_url, timeout_ms)
+                if prepared is not None:
+                    response = prepared
+                    await page.wait_for_timeout(3000)
             status = response.status if response is not None else 0
             title = await page.title()
             body = await page.locator("body").inner_text(timeout=5000)

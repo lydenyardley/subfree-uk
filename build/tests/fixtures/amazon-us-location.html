@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en-GB">
+<head><meta charset="utf-8"><title>Amazon UK location</title></head>
+<body>
+  <a id="nav-global-location-popover-link" href="#">Deliver to United States</a>
+  <div class="a-popover" hidden>
+    <h4>Choose your location</h4>
+    <h5>or enter a UK mainland postcode</h5>
+    <input id="GLUXZipUpdateInput" type="text" maxlength="10">
+    <span id="GLUXZipUpdate"><input type="submit"><span>Apply</span></span>
+  </div>
+  <script>
+    const link = document.getElementById("nav-global-location-popover-link");
+    const popover = document.querySelector(".a-popover");
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      popover.hidden = false;
+    });
+    document.getElementById("GLUXZipUpdate").addEventListener("click", () => {
+      link.textContent = "Deliver to London EC4N8AF";
+      popover.hidden = true;
+    });
+  </script>
+</body>
+</html>
