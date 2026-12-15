@@ -428,7 +428,7 @@ DOORBELLS = {
     "noun": "doorbell",
     "nouns": "doorbells",
     "nav": "Doorbells",
-    "checked_iso": "2026-11-02",
+    "checked_iso": "2026-12-15",
 
     # Each brand's newest model in this category, read from the vendor's own UK
     # store. Where a brand sells more than one newest model — a battery and a
@@ -630,7 +630,7 @@ CAMERAS = {
     "noun": "security camera",
     "nouns": "security cameras",
     "nav": "Cameras",
-    "checked_iso": "2026-11-17",
+    "checked_iso": "2026-12-15",
 
     # Each brand's newest model in this category, read from the vendor's own UK
     # store. Where a brand sells more than one newest model, the entry names the
@@ -803,7 +803,7 @@ RINGS = {
     "noun": "smart ring",
     "nouns": "smart rings",
     "nav": "Smart rings",
-    "checked_iso": "2026-11-17",
+    "checked_iso": "2026-12-15",
 
     # The model each brand is selling now, as of the date above. A brand in the
     # table with no entry here fails `category records`, so a lineup cannot be
@@ -1117,7 +1117,7 @@ PRINTERS = {
     "noun": "printer",
     "nouns": "printers",
     "nav": "Printers",
-    "checked_iso": "2026-11-17",
+    "checked_iso": "2026-12-15",
 
     # The model each brand sells now, as of the date above. HP's Envy is the
     # newest Envy all-in-one; Brother's J1310DW is the current small inkjet;
@@ -1280,10 +1280,12 @@ PET_METHOD = {
     ),
     "with_plan": (
         "<sup>b</sup> <b>{period}, with plan</b> = price + {months} × the "
-        "cheapest UK monthly plan that keeps the tracker working. Paying yearly "
-        "is cheaper: Tractive's Basic year is £84, Pawfit's £71.88, and "
-        "Weenect's yearly rate is £6.67 a month. A tracker with no plan says "
-        "<i>No plan</i>. Every tracker's sums are under <i>Details</i>."
+        "plan used for that tracker, which is its monthly plan where one is "
+        "sold and its yearly plan otherwise. Paying yearly is cheaper where "
+        "a monthly plan exists: Tractive's Basic year is £84, Pawfit's "
+        "£71.88, and Weenect's yearly rate is £6.67 a month. A tracker with "
+        "no plan says <i>No plan</i>. Every tracker's sums are under "
+        "<i>Details</i>."
     ),
     "score": (
         "<b>Free-feature score (out of {score_max}):</b> no subscription "
@@ -1316,9 +1318,11 @@ PET_METHOD = {
         "Without a plan: the tracker's price, plus any collar or holder it "
         "needs. A tracker whose core function needs a plan is shown at its "
         "price alone, and the table says it does not track without one.",
-        "With a plan: price + {months} × the cheapest UK monthly plan that keeps "
-        "it working. Paying yearly is cheaper: Tractive's Basic year is £84, "
-        "Pawfit's £71.88 and Weenect's yearly rate is £6.67 a month.",
+        "With a plan: price + {months} × the plan used for that tracker. That "
+        "is its monthly plan where one is sold and its yearly plan otherwise. "
+        "Paying yearly is cheaper where a monthly plan exists: Tractive's "
+        "Basic year is £84, Pawfit's £71.88 and Weenect's yearly rate is £6.67 "
+        "a month.",
         "A collar, roaming data, batteries, charging and price rises are left "
         "out.",
     ],
@@ -1407,7 +1411,7 @@ PET_TRACKERS = {
     "noun": "pet tracker",
     "nouns": "pet trackers",
     "nav": "Pet trackers",
-    "checked_iso": "2026-11-09",
+    "checked_iso": "2026-12-15",
 
     "current": {
         "PitPat": "pitpat-gps",
@@ -1485,7 +1489,7 @@ PET_TRACKERS = {
         '{v:pitpat-gps:PitPat} is the best without a subscription, at {p:pitpat-gps}.',
         '{v:pawva-x01-plus:PAWVA X01+} is the cheapest GPS tracker, at {p:pawva-x01-plus}.',
         '{v:apple-airtag-2:AirTag} is the cheap cat option if your cat stays near phones.',
-        '{v:tractive-dog-6:Tractive} and the other GPS trackers need a plan; yearly is cheaper than monthly.',
+        '{v:tractive-dog-6:Tractive} and the other GPS trackers need a plan; its dog plan has no monthly option.',
     ),
     "short_tones": ("best", "batt", "batt", "avoid"),
     "short_head": "The short answer",
@@ -1499,9 +1503,9 @@ PET_TRACKERS = {
         ("batt", "Best for cats:", "{v:tractive-cat-6-mini:Tractive CAT 6 Mini}",
          " if you will pay, or an {v:apple-airtag-2:AirTag}, {p:apple-airtag-2}, "
          "if your cat stays near other people's phones."),
-        ("avoid", "Avoid if you won't pay monthly:", "{v:tractive-dog-6:Tractive DOG 6}",
-         " does nothing without a plan, and monthly billing is the dearest way "
-         "to keep it running."),
+        ("avoid", "Avoid if you won't pay for a plan:", "{v:tractive-dog-6:Tractive DOG 6}",
+         " does nothing without a plan, and its Basic plan is billed yearly or "
+         "over two years."),
     ),
 
     "score_max": 8,
@@ -1731,7 +1735,7 @@ BABY_MONITORS = {
     "noun": "baby monitor",
     "nouns": "baby monitors",
     "nav": "Baby monitors",
-    "checked_iso": "2026-11-17",
+    "checked_iso": "2026-12-15",
 
     "current": {
         "VTech": "vtech-vm4263",

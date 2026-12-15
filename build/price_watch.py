@@ -112,7 +112,7 @@ LISTING_CSS: dict[str, tuple[str, ...]] = {
 # variants does. These are the shortest strings that pick the right one.
 ROW_MATCH: dict[str, dict[str, str]] = {
     "reo_argus": {"reo-argus4": "1 Camera (White) + 1 Solar Panel 2 (White)"},
-    "reo_arguspt": {"reo-arguspt": "1 Camera (Wi-Fi 6, White)"},
+    "reo_arguspt": {"reo-arguspt": "1 Camera (Wi-Fi 6, White) + 1 Solar Panel (Black)"},
     "reo_altas": {"reo-altas": "1 Camera (White) + 1 Solar Panel 2 (White)"},
     "reo_store": {
         "reo-wifi": "Reolink Video Doorbell WiFi",
@@ -133,7 +133,12 @@ DEFAULT_CSS: tuple[str, ...] = (
 
 CSS_BY_HOST: dict[str, tuple[str, ...]] = {
     "en-uk.ring.com": (".product__price", ".price", "[data-product-price]"),
-    "store.google.com": ("[data-test='price']", "[data-testid='price']", ".price"),
+    "store.google.com": (
+        "[data-component-name='pricing_price_base']",
+        "[data-test='price']",
+        "[data-testid='price']",
+        ".price",
+    ),
     "www.eufy.com": ("[data-product-price]", ".price"),
     "www.anker.com": ("[data-product-price]", ".price"),
     "store.reolink.com": (".product-price", ".price"),

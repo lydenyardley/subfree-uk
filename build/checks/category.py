@@ -452,10 +452,14 @@ def page_behaviour(ctx):
         page.select_option("#sort", "price")
         page.wait_for_timeout(200)
         first = page.locator("tbody.item:not([hidden])").first.get_attribute("data-price")
-        cheapest = min(row["price"] for row in rows)
-        if first is None or abs(float(first) - cheapest) > 0.005:
+        # A Check price row sorts last and carries no data-price, so the first
+        # priced row is the cheapest of the rows that still print a figure.
+        priced = [row["price"] for row in rows if not row.get("price_check")]
+        if not priced:
+            problems.append(f"{cat['page']} has no priced row to sort by price")
+        elif first is None or abs(float(first) - min(priced)) > 0.005:
             problems.append(
-                f"{cat['page']} sorts by price to {first!r}, not the row at {cheapest:.2f}"
+                f"{cat['page']} sorts by price to {first!r}, not the row at {min(priced):.2f}"
             )
         boxes = page.locator("input.cmp")
         wanted = min(2, len(rows))

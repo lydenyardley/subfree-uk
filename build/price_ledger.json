@@ -1,77 +1,80 @@
 {
   "version": 1,
-  "updated": "2026-12-01T18:04:00+00:00",
+  "updated": "2026-12-15T10:49:00+00:00",
   "rows": {
     "amazfit-helio": {
       "price": {
         "base": 149.9,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
+        "price": 109.9,
         "in_stock": true
       }
     },
     "apple-airtag-2": {
       "price": {
         "base": 29.0,
-        "checked": "2026-12-01"
+        "checked": "2026-12-15"
       }
     },
     "aqara-e1": {
       "price": {
         "base": 55.99,
-        "checked": "2026-12-01",
-        "price": 69.98,
+        "checked": "2026-12-15",
+        "price": 48.98,
         "in_stock": true
       }
     },
     "aqara-g100": {
       "price": {
         "base": 36.98,
-        "checked": "2026-12-01",
-        "price": 41.99,
+        "checked": "2026-12-15",
+        "price": 29.99,
         "in_stock": true
       }
     },
     "aqara-g3": {
       "price": {
         "base": 119.99,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
+        "price": 79.99,
         "in_stock": true
       }
     },
     "aqara-g350": {
       "price": {
         "base": 139.99,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
+        "price": 118.99,
         "in_stock": true
       }
     },
     "aqara-g4": {
       "price": {
         "base": 69.0,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
         "in_stock": false
       }
     },
     "aqara-g410": {
       "price": {
         "base": 129.98,
-        "checked": "2026-12-01",
-        "price": 149.99,
+        "checked": "2026-12-15",
+        "price": 99.98,
         "in_stock": true
       }
     },
     "aqara-g5pro": {
       "price": {
         "base": 169.99,
-        "checked": "2026-12-01",
-        "price": 199.99,
+        "checked": "2026-12-15",
+        "price": 139.99,
         "in_stock": true
       }
     },
     "arlo": {
       "price": {
         "base": 69.99,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
         "price": 68.99,
         "in_stock": true
       }
@@ -79,7 +82,7 @@
     "arlo-fhd": {
       "price": {
         "base": 49.99,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
         "price": 45.99,
         "in_stock": true
       }
@@ -87,7 +90,7 @@
     "blink": {
       "price": {
         "base": 59.99,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
         "price": 24.99,
         "in_stock": true
       }
@@ -95,14 +98,14 @@
     "blink-mini4k": {
       "price": {
         "base": 69.99,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
         "in_stock": true
       }
     },
     "blink-out2k": {
       "price": {
         "base": 89.99,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
         "price": 34.99,
         "in_stock": true
       }
@@ -110,149 +113,148 @@
     "blink-out4": {
       "price": {
         "base": 64.99,
-        "checked": "2026-12-01"
+        "checked": "2026-12-15"
       }
     },
     "brother-dcp-j1200w": {
       "price": {
         "base": 40.0,
-        "checked": "2026-12-01",
-        "in_stock": true
+        "checked": "2026-12-15",
+        "in_stock": false
       }
     },
     "brother-dcp-j1310dw": {
       "price": {
         "base": 132.23,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
         "in_stock": true
       }
     },
     "canon-pixma-g3570": {
       "price": {
         "base": 229.99,
-        "checked": "2026-12-01",
-        "in_stock": false
+        "checked": "2026-12-15",
+        "in_stock": true
       }
     },
     "canon-pixma-g3590": {
       "price": {
         "base": 249.99,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
         "in_stock": true
       }
     },
     "canon-pixma-ts6550i": {
       "price": {
         "base": 89.99,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
         "in_stock": true
       }
     },
     "epson-et-2951": {
       "price": {
         "base": 319.99,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
+        "price": 279.99,
         "in_stock": true
       }
     },
     "eufy-c10": {
       "price": {
         "base": 114.99,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
         "in_stock": true
       }
     },
     "eufy-c31": {
       "price": {
         "base": 89.99,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
         "in_stock": true
       }
     },
     "eufy-e30": {
       "price": {
         "base": 69.99,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
         "in_stock": true
       }
     },
     "eufy-e340": {
       "price": {
         "base": 169.99,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
         "in_stock": true
       }
     },
     "eufy-s340": {
       "price": {
         "base": 179.0,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
         "in_stock": true
       }
     },
     "eufy-s4": {
       "price": {
         "base": 269.99,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
         "in_stock": true
       }
     },
     "ezviz-db2": {
       "price": {
         "base": 137.99,
-        "checked": "2026-12-01",
-        "in_stock": true
+        "checked": "2026-12-15",
+        "in_stock": false
       }
     },
     "ezviz-ep3x": {
       "price": {
         "base": 99.99,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
         "in_stock": true
       }
     },
     "hik": {
       "price": {
         "base": 295.0,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
         "in_stock": true
       }
     },
     "hp-envy-6520e": {
       "price": {
         "base": 115.63,
-        "checked": "2026-12-01",
-        "price": 99.99,
-        "in_stock": false
+        "checked": "2026-12-15",
+        "price": 112.22,
+        "in_stock": true
       }
     },
     "hp-envy-6530e": {
       "price": {
         "base": 89.99,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
         "in_stock": true
       }
     },
     "nanit-pro": {
       "price": {
         "base": 299.0,
-        "checked": "2026-12-01",
-        "price": 209.3
+        "checked": "2026-12-15"
       }
     },
     "nest": {
       "price": {
         "base": 179.99,
-        "checked": "2026-12-01",
-        "price": 149.99
+        "checked": "2026-12-15"
       }
     },
     "oura-4": {
       "offers": {
         "amz_oura4": {
           "base": 244.0,
-          "checked": "2026-12-01",
-          "price": 199.0,
+          "checked": "2026-12-15",
+          "price": 161.06,
           "in_stock": true
         },
         "argos_oura4": {
@@ -269,11 +271,11 @@
         },
         "currys_oura5": {
           "base": 399.0,
-          "checked": "2026-12-01"
+          "checked": "2026-12-15"
         },
         "oura_store5": {
           "base": 399.0,
-          "checked": "2026-12-01",
+          "checked": "2026-12-15",
           "in_stock": true
         }
       }
@@ -281,35 +283,35 @@
     "owlet-dream-sock": {
       "price": {
         "base": 299.99,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
         "in_stock": true
       }
     },
     "pawfit-3": {
       "price": {
         "base": 54.99,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
         "in_stock": true
       }
     },
     "pawva-x01-plus": {
       "price": {
         "base": 77.99,
-        "checked": "2026-12-01",
-        "in_stock": false
+        "checked": "2026-12-15",
+        "in_stock": true
       }
     },
     "pawva-x05": {
       "price": {
         "base": 84.99,
-        "checked": "2026-12-01",
-        "in_stock": true
+        "checked": "2026-12-15",
+        "in_stock": false
       }
     },
     "philips-scd881": {
       "price": {
         "base": 109.99,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
         "price": 129.99,
         "in_stock": true
       }
@@ -317,15 +319,15 @@
     "philips-scd951": {
       "price": {
         "base": 157.99,
-        "checked": "2026-12-01",
-        "price": 172.99,
+        "checked": "2026-12-15",
+        "price": 172.97,
         "in_stock": true
       }
     },
     "pitpat-gps": {
       "price": {
         "base": 99.0,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
         "price": 149.0
       }
     },
@@ -333,8 +335,8 @@
       "offers": {
         "amz_rc2": {
           "base": 259.0,
-          "checked": "2026-12-01",
-          "price": 170.0,
+          "checked": "2026-12-15",
+          "price": 181.3,
           "in_stock": true
         },
         "argos_rc2": {
@@ -343,7 +345,7 @@
         },
         "currys_rc2": {
           "base": 259.0,
-          "checked": "2026-12-01",
+          "checked": "2026-12-15",
           "in_stock": false
         }
       }
@@ -351,14 +353,15 @@
     "rc-2-air": {
       "price": {
         "base": 179.0,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
+        "price": 149.0,
         "in_stock": true
       }
     },
     "rc-3": {
       "price": {
         "base": 309.0,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
         "price": 278.1,
         "in_stock": true
       }
@@ -366,20 +369,21 @@
     "reo-altas": {
       "price": {
         "base": 139.99,
-        "checked": "2026-12-01"
+        "checked": "2026-12-15"
       }
     },
     "reo-argus4": {
       "price": {
         "base": 135.99,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
         "price": 169.99
       }
     },
     "reo-arguspt": {
       "price": {
         "base": 111.99,
-        "checked": "2026-12-01"
+        "checked": "2026-12-15",
+        "price": 118.99
       }
     },
     "reo-batt": {
@@ -391,168 +395,169 @@
     "reo-batt2": {
       "price": {
         "base": 139.99,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
         "in_stock": true
       }
     },
     "reo-e1out": {
       "price": {
         "base": 129.99,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
         "in_stock": true
       }
     },
     "reo-poe": {
       "price": {
         "base": 99.99,
-        "checked": "2026-12-01"
+        "checked": "2026-12-15"
       }
     },
     "reo-rlc820a": {
       "price": {
         "base": 79.99,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
+        "price": 63.99,
         "in_stock": true
       }
     },
     "reo-wifi": {
       "price": {
         "base": 82.49,
-        "checked": "2026-12-01",
-        "price": 119.99
+        "checked": "2026-12-15",
+        "price": 82.79
       }
     },
     "ring": {
       "price": {
         "base": 39.99,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
         "in_stock": true
       }
     },
     "ring-2kplus": {
       "price": {
         "base": 69.99,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
         "in_stock": true
       }
     },
     "ring-4kpro": {
       "price": {
         "base": 219.99,
-        "checked": "2026-12-01",
-        "in_stock": false
+        "checked": "2026-12-15",
+        "in_stock": true
       }
     },
     "ring-elite": {
       "price": {
         "base": 449.99,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
         "in_stock": true
       }
     },
     "ring-outplus": {
       "price": {
         "base": 39.99,
-        "checked": "2026-12-01",
-        "in_stock": false
+        "checked": "2026-12-15",
+        "in_stock": true
       }
     },
     "ring-outpro": {
       "price": {
         "base": 119.99,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
         "in_stock": true
       }
     },
     "ring-w2k": {
       "price": {
         "base": 29.99,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
+        "price": 34.99,
         "in_stock": true
       }
     },
     "ring-w2kplus": {
       "price": {
         "base": 79.99,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
         "in_stock": true
       }
     },
     "ring-wpro": {
       "price": {
         "base": 129.99,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
         "in_stock": true
       }
     },
     "samsung-ring": {
       "offers": {
-        "amz_samsung": {
+        "currys_samsung": {
           "base": 399.0,
-          "checked": "2026-12-01",
-          "price": 355.91,
-          "in_stock": true
+          "checked": "2026-12-15"
         }
       }
     },
     "tapo-c660": {
       "price": {
         "base": 109.99,
-        "checked": "2026-12-01",
-        "price": 99.99,
+        "checked": "2026-12-15",
+        "price": 119.99,
         "in_stock": true
       }
     },
     "tapo-c675d": {
       "price": {
         "base": 176.79,
-        "checked": "2026-12-01",
-        "price": 239.99,
+        "checked": "2026-12-15",
+        "price": 169.99,
         "in_stock": true
       }
     },
     "tapo-d235": {
       "price": {
         "base": 83.19,
-        "checked": "2026-12-01",
-        "price": 119.99,
+        "checked": "2026-12-15",
+        "price": 79.99,
         "in_stock": true
       }
     },
     "tapo-d235l": {
       "price": {
         "base": 77.99,
-        "checked": "2026-12-01",
-        "price": 109.99,
+        "checked": "2026-12-15",
+        "price": 74.99,
         "in_stock": true
       }
     },
     "tapo-d260": {
       "price": {
         "base": 219.99,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
+        "price": 179.99,
         "in_stock": true
       }
     },
     "tapo-td21": {
       "price": {
         "base": 44.19,
-        "checked": "2026-12-01",
-        "price": 56.0,
-        "in_stock": true
+        "checked": "2026-12-15",
+        "price": 40.99,
+        "in_stock": false
       }
     },
     "tractive-cat-6-mini": {
       "price": {
         "base": 59.0,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
         "in_stock": true
       }
     },
     "tractive-dog-6": {
       "price": {
         "base": 59.0,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
         "price": 35.4,
         "in_stock": true
       }
@@ -561,7 +566,8 @@
       "offers": {
         "amz_ultra": {
           "base": 329.0,
-          "checked": "2026-12-01",
+          "checked": "2026-12-15",
+          "price": 179.0,
           "in_stock": true
         },
         "argos_ultra": {
@@ -574,21 +580,22 @@
     "ultra-pro": {
       "price": {
         "base": 429.0,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
+        "price": 343.2,
         "in_stock": true
       }
     },
     "vtech-vm4263": {
       "price": {
         "base": 59.99,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
         "in_stock": true
       }
     },
     "weenect-xt": {
       "price": {
         "base": 44.99,
-        "checked": "2026-12-01",
+        "checked": "2026-12-15",
         "in_stock": true
       }
     }
@@ -599,7 +606,7 @@
         "argos_oura4": {
           "status": "blocked",
           "detail": "HTTP 403",
-          "checked": "2026-12-01"
+          "checked": "2026-12-15"
         }
       }
     },
@@ -608,7 +615,7 @@
         "argos_oura5": {
           "status": "blocked",
           "detail": "HTTP 403",
-          "checked": "2026-12-01"
+          "checked": "2026-12-15"
         }
       }
     },
@@ -617,7 +624,7 @@
         "argos_rc2": {
           "status": "blocked",
           "detail": "HTTP 403",
-          "checked": "2026-12-01"
+          "checked": "2026-12-15"
         }
       }
     },
@@ -625,7 +632,7 @@
       "price": {
         "status": "blocked",
         "detail": "HTTP 403",
-        "checked": "2026-12-01"
+        "checked": "2026-12-15"
       }
     },
     "ultra-air": {
@@ -633,7 +640,7 @@
         "argos_ultra": {
           "status": "blocked",
           "detail": "HTTP 403",
-          "checked": "2026-12-01"
+          "checked": "2026-12-15"
         }
       }
     }
