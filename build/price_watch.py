@@ -123,19 +123,21 @@ ROW_MATCH: dict[str, dict[str, str]] = {
 
 # Oura picks the price currency from the visitor's country, so a probe outside
 # the UK gets USD on the rendered page. Its own commerce API accepts an explicit
-# UK region and currency and returns the GBP price the UK page shows. This maps
-# the recorded source to the product key that API publishes.
+# UK region and currency, plus the page's cart ID so a sale price is returned
+# instead of the regular price. This maps the recorded source to the product key
+# that API publishes.
 OURA_PRODUCTS: dict[str, str] = {
+    "oura_store4": "OuraRing4Silver",
     "oura_store5": "OuraRing5Silver",
 }
 OURA_QUERY = """
-  query Product($productKey: String!, $region: String, $currency: String) {
+  query Product($productKey: String!, $region: String, $currency: String, $cartId: String) {
     content(region: $region, currency: $currency) {
       product(productKey: $productKey) {
         productKey
         title
         price { amount currencyCode }
-        displayPrice { price { amount currencyCode } }
+        displayPrice(cartId: $cartId) { price { amount currencyCode } }
       }
     }
   }
@@ -812,22 +814,30 @@ async def read_oura_product(page: Any, want: Want) -> Product | None:
     product_key = OURA_PRODUCTS.get(want.source)
     if product_key is None:
         return None
+    cart_id = None
+    try:
+        for cookie in await page.context.cookies():
+            if cookie.get("name") == "cartId" and cookie.get("value"):
+                cart_id = str(cookie["value"])
+                break
+    except Exception:
+        pass
     try:
         payload = await page.evaluate(
-            """async ({query, productKey}) => {
+            """async ({query, productKey, cartId}) => {
                 const response = await fetch("https://api.commerce.ouraring.com/graphql", {
                     method: "POST",
                     headers: {"Content-Type": "application/json"},
                     body: JSON.stringify({
                         query,
-                        variables: {productKey, region: "GB", currency: "GBP"},
+                        variables: {productKey, region: "GB", currency: "GBP", cartId},
                         operationName: "Product",
                     }),
                 });
                 if (!response.ok) return null;
                 return await response.json();
             }""",
-            {"query": OURA_QUERY, "productKey": product_key},
+            {"query": OURA_QUERY, "productKey": product_key, "cartId": cart_id},
         )
     except Exception:
         return None

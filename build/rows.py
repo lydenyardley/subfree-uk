@@ -159,7 +159,6 @@ S = {
  # Smart rings: Amazon UK listings carry the GBP price for one size, and the
  # vendor's own page carries what the ring measures. The membership page is
  # Oura's; the others publish that no plan is needed.
- "amz_oura4": ("Amazon UK: Oura Ring 4", "https://www.amazon.co.uk/dp/B0D9WWB3WX"),
  "oura_membership": ("Oura Membership UK", "https://ouraring.com/membership"),
  "oura_free": ("Oura support: what a membership adds", "https://support.ouraring.com/hc/en-us/articles/4409086524819-Oura-Membership"),
  "ha_oura": ("Home Assistant: Oura (community)", "https://github.com/louispires/Oura-Home-Assistant-Integration"),
@@ -186,6 +185,7 @@ S = {
  "argos_rc2": ("Argos: RingConn Gen 2", "https://www.argos.co.uk/product/7614640"),
  "currys_rc2": ("Currys: RingConn Gen 2", "https://www.currys.co.uk/products/ringconn-gen-2-smart-ring-matte-black-size-7-10278293.html"),
  "currys_samsung": ("Currys: Samsung Galaxy Ring", "https://www.currys.co.uk/products/samsung-galaxy-ring-titanium-black-size-12-10266941.html"),
+ "oura_store4": ("Oura: Ring 4", "https://ouraring.com/store/rings/oura-ring-4/silver"),
  "oura_store5": ("Oura: Ring 5", "https://ouraring.com/store/rings/oura-ring-5/silver"),
  "argos_oura5": ("Argos: Oura Ring 5", "https://www.argos.co.uk/product/8566340"),
  "currys_oura5": ("Currys: Oura Ring 5", "https://www.currys.co.uk/products/oura-ring-5-silver-size-8-10304738.html"),
@@ -1342,8 +1342,7 @@ dict(cat="rings", id="oura-5", brand="Oura", model="Ring 5", rec="brief", power=
 dict(cat="rings", id="oura-4", brand="Oura", model="Ring 4", rec="brief", power=["eight"], ha=1,
  offers=[
   dict(shop="Argos", src="argos_oura4", price=244.00, pay=PAY_RETAIL, note="Silver, size 6"),
-  dict(shop="Amazon UK", src="amz_oura4", price=244.00, pay=PAY_AMAZON,
-        note="Silver, size 9; other sizes and finishes differ"),
+  dict(shop="Oura", src="oura_store4", price=244.30, pay=PAY_RETAIL, note="Silver, size 9"),
  ],
  extra=0, extra_note="", free_records=False,
  sub=5.99, sub_name="Oura Membership",
@@ -1359,7 +1358,7 @@ dict(cat="rings", id="oura-4", brand="Oura", model="Ring 4", rec="brief", power=
  ha_text="A community HACS integration brings the ring's data into Home Assistant through Oura's cloud API. Oura blocks API access without an active membership, so the integration needs the plan too.",
  wifi="iPhone and Android",
  score=dict(rec=1,sleep=0,hr=0,spo2=0,extra=0,ha=1),
- src=["amz_oura4","argos_oura4","oura_membership","oura_free","ha_oura"],
+ src=["oura_store4","argos_oura4","oura_membership","oura_free","ha_oura"],
  rec_src="oura_free", history_src="oura_free", ha_src="ha_oura", plan_src="oura_membership",
  nosub_say="£244 buys the ring. Without the membership only three daily scores work.", unverified=""),
 dict(cat="rings", id="ultra-air", brand="Ultrahuman", model="Ring AIR", rec="yes", power=["six"], ha=1,

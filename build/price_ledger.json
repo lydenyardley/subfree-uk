@@ -251,15 +251,14 @@
     },
     "oura-4": {
       "offers": {
-        "amz_oura4": {
-          "base": 244.0,
-          "checked": "2026-12-15",
-          "price": 161.06,
-          "in_stock": true
-        },
         "argos_oura4": {
           "base": 244.0,
           "checked": "2026-11-23"
+        },
+        "oura_store4": {
+          "base": 244.3,
+          "checked": "2026-12-15",
+          "in_stock": true
         }
       }
     },
