@@ -122,13 +122,17 @@ ROW_MATCH: dict[str, dict[str, str]] = {
 }
 
 # Oura picks the price currency from the visitor's country, so a probe outside
-# the UK gets USD on the rendered page. Its own commerce API accepts an explicit
-# UK region and currency, plus the page's cart ID so a sale price is returned
-# instead of the regular price. This maps the recorded source to the product key
-# that API publishes.
+# the UK gets USD on the rendered page and a US cart without the UK sale. Its
+# own commerce API accepts an explicit UK region and currency, and applying the
+# UK store's promotion to the cart makes displayPrice return the price the UK
+# page shows. This maps the recorded source to the product key that API
+# publishes and, where the UK page is on sale, its promotion code.
 OURA_PRODUCTS: dict[str, str] = {
     "oura_store4": "OuraRing4Silver",
     "oura_store5": "OuraRing5Silver",
+}
+OURA_PROMOTIONS: dict[str, str] = {
+    "oura_store4": "primeday_fy27_EMEA",
 }
 OURA_QUERY = """
   query Product($productKey: String!, $region: String, $currency: String, $cartId: String) {
@@ -139,6 +143,16 @@ OURA_QUERY = """
         price { amount currencyCode }
         displayPrice(cartId: $cartId) { price { amount currencyCode } }
       }
+    }
+  }
+"""
+OURA_PROMOTION = """
+  mutation SavePromotion($cartId: String, $promotionCode: String!) {
+    cartSavePromotion(cartId: $cartId, promotionCode: $promotionCode) {
+      cartId
+      resultCategory
+      errorCode
+      invalidReason
     }
   }
 """
@@ -822,6 +836,29 @@ async def read_oura_product(page: Any, want: Want) -> Product | None:
                 break
     except Exception:
         pass
+    promotion = OURA_PROMOTIONS.get(want.source)
+    if promotion and cart_id:
+        try:
+            await page.evaluate(
+                """async ({query, cartId, promotionCode}) => {
+                    await fetch("https://api.commerce.ouraring.com/graphql", {
+                        method: "POST",
+                        headers: {"Content-Type": "application/json"},
+                        body: JSON.stringify({
+                            query,
+                            variables: {cartId, promotionCode},
+                            operationName: "SavePromotion",
+                        }),
+                    });
+                }""",
+                {
+                    "query": OURA_PROMOTION,
+                    "cartId": cart_id,
+                    "promotionCode": promotion,
+                },
+            )
+        except Exception:
+            pass
     try:
         payload = await page.evaluate(
             """async ({query, productKey, cartId}) => {
