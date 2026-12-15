@@ -515,7 +515,7 @@ DOORBELLS = {
     "short": (
         'Wired doorbell: {v:reo-wifi:Reolink WiFi}, {p:reo-wifi}',
         'Renting or no wires: {v:tapo-d235:Tapo D235}, {p:tapo-d235}',
-        'Cheapest that records free: {v:tapo-td21:Tapo TD21}, {p:tapo-td21}',
+        'Cheapest that records free: {v:tapo-d235l:Tapo D235L}, {p:tapo-d235l}',
         '{v:ring:Ring} needs a plan. {v:blink:Blink} and {v:arlo:Arlo} need extra kit.',
     ),
     "short_tones": ("pick", "pick", "pick", "avoid"),
@@ -525,8 +525,8 @@ DOORBELLS = {
          ", {p:reo-wifi} ({c:reo-wifi} over 3 yrs). Same wires, records to a card (or the {v:reo-poe:PoE}, {p:reo-poe}, if you can run a cable)."),
         ("pick", "Renting or no wires:", "{v:tapo-d235:Tapo D235}",
          ", {p:tapo-d235} ({c:tapo-d235}). Battery, or hardwired for 24/7."),
-        ("pick", "Cheapest that records free:", "{v:tapo-td21:Tapo TD21}",
-         ", {p:tapo-td21} ({c:tapo-td21}). Basic, card sits in the doorbell."),
+        ("pick", "Cheapest that records free:", "{v:tapo-d235l:Tapo D235L}",
+         ", {p:tapo-d235l} ({c:tapo-d235l}). 2K, wider view, card extra."),
         ("avoid", "Avoid if you won't pay monthly:", "{v:ring:Ring}",
          " records nothing without a plan; {v:blink:Blink} and {v:arlo:Arlo} need extra kit."),
     ),
@@ -1172,10 +1172,9 @@ PRINTERS = {
         "{v:canon-pixma-g3590:Canon PIXMA G3590} is the best overall without an ink plan. It costs {p:canon-pixma-g3590} and its bottles cover three years.",
         "{v:canon-pixma-ts6550i:Canon PIXMA TS6550i} costs {p:canon-pixma-ts6550i}, and its £4.49 plan brings three years to {k:canon-pixma-ts6550i}.",
         "{v:epson-et-2951:Epson EcoTank ET-2951} is the fastest tank at {p:epson-et-2951}, printing 15 mono pages a minute.",
-        "{v:brother-dcp-j1200w:Brother DCP-J1200W} is the cheapest cartridge printer on retail ink at {c:brother-dcp-j1200w} over 3 years, while the clearance lasts.",
         "{v:hp-envy-6530e:HP Envy 6530e} needs an HP account, and retail ink takes it to {c:hp-envy-6530e}.",
     ),
-    "short_tones": ("best", "pick", "pick", "pick", "avoid"),
+    "short_tones": ("best", "pick", "pick", "avoid"),
     "short_head": "The short answer",
     "aside": (
         ("best", "Best overall without an ink plan:", "{v:canon-pixma-g3590:Canon PIXMA G3590}",
@@ -1184,8 +1183,6 @@ PRINTERS = {
          " costs {p:canon-pixma-ts6550i}, and £4.49 a month covers 100 pages; three years come to {k:canon-pixma-ts6550i}."),
         ("batt", "Fastest tank:", "{v:epson-et-2951:Epson EcoTank ET-2951}",
          " costs {p:epson-et-2951} and prints 15 mono and 8 colour pages a minute."),
-        ("batt", "Cheapest cartridge ink:", "{v:brother-dcp-j1200w:Brother DCP-J1200W}",
-         " costs {c:brother-dcp-j1200w} over 3 years on retail LC424 ink, and Ryman's £40 is a clearance price."),
         ("avoid", "Dearest to run:", "{v:hp-envy-6520e:HP Envy 6520e}",
          " costs {p:hp-envy-6520e}, and retail ink takes it to {c:hp-envy-6520e}; HP+ requires an account."),
     ),
@@ -1280,12 +1277,11 @@ PET_METHOD = {
     ),
     "with_plan": (
         "<sup>b</sup> <b>{period}, with plan</b> = price + {months} × the "
-        "plan used for that tracker, which is its monthly plan where one is "
-        "sold and its yearly plan otherwise. Paying yearly is cheaper where "
-        "a monthly plan exists: Tractive's Basic year is £84, Pawfit's "
-        "£71.88, and Weenect's yearly rate is £6.67 a month. A tracker with "
-        "no plan says <i>No plan</i>. Every tracker's sums are under "
-        "<i>Details</i>."
+        "tracker's monthly plan, or its yearly plan's monthly rate where no "
+        "monthly plan is sold. Paying yearly is cheaper where a monthly plan "
+        "exists: Tractive's Basic year is £84, Pawfit's £71.88, and Weenect's "
+        "yearly rate is £6.67 a month. A tracker with no plan says "
+        "<i>No plan</i>. Every tracker's sums are under <i>Details</i>."
     ),
     "score": (
         "<b>Free-feature score (out of {score_max}):</b> no subscription "
@@ -1318,11 +1314,10 @@ PET_METHOD = {
         "Without a plan: the tracker's price, plus any collar or holder it "
         "needs. A tracker whose core function needs a plan is shown at its "
         "price alone, and the table says it does not track without one.",
-        "With a plan: price + {months} × the plan used for that tracker. That "
-        "is its monthly plan where one is sold and its yearly plan otherwise. "
-        "Paying yearly is cheaper where a monthly plan exists: Tractive's "
-        "Basic year is £84, Pawfit's £71.88 and Weenect's yearly rate is £6.67 "
-        "a month.",
+        "With a plan: price + {months} × the tracker's monthly plan, or its "
+        "yearly plan's monthly rate where no monthly plan is sold. Paying "
+        "yearly is cheaper where a monthly plan exists: Tractive's Basic year "
+        "is £84, Pawfit's £71.88 and Weenect's yearly rate is £6.67 a month.",
         "A collar, roaming data, batteries, charging and price rises are left "
         "out.",
     ],
@@ -1339,7 +1334,7 @@ PET_CSV_HEAD = [
     "Brand", "Model", "Subscription needed?", "How it finds your pet",
     "UK price (£)", "Price note", "Price source", "Best for", "Main catch",
     "Free-feature score (/{score_max})", "3-yr cost without a plan (£)",
-    "3-yr cost with a plan, monthly (£)", "Cheapest 3-yr cost to track (£)",
+    "3-yr cost with a plan (£)", "Cheapest 3-yr cost to track (£)",
     "Maths: no plan", "Maths: with plan", "Battery", "Live updates",
     "Safe zones", "Location history", "Without a plan", "Behind the plan",
     "Plan & UK price", "Plan price region", "Cat fit", "Works with", "Sources",

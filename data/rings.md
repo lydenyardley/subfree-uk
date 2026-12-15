@@ -5,13 +5,13 @@ Last checked 15 December 2026. 9 smart rings. As an Amazon Associate I earn from
 | Smart ring | Subscription? | Price | Score /8 | 3 yrs, no subscription | 3 yrs, with membership | Best for | Main catch |
 |---|---|---|---|---|---|---|---|
 | Amazfit Helio Ring | No subscription | [£109.90](https://uk.amazfit.com/products/amazfit-helio-ring) | 6 | £109.90 | — | The cheapest smart ring, with no subscription for the basics | Only three sizes, and Aura's advanced sleep coaching is a paid extra. |
-| Ultrahuman Ring PRO | No subscription | [£343.20](https://www.ultrahuman.com/gb/ring-pro/buy) | 6 | £343.20 | — | The most capable Ultrahuman: a 15-day ring and a charger that stores a year of data | AFib detection is a £49/year add-on, it costs £164 more than the Ring AIR, and Home Assistant support for the PRO is undocumented. |
+| Ultrahuman Ring PRO | No subscription | [£343.20](https://www.ultrahuman.com/gb/ring-pro/buy) | 6 | £343.20 | — | The most capable Ultrahuman: a 15-day ring and a charger that stores a year of data | AFib detection is a £49/year add-on, and Home Assistant support for the PRO is undocumented. |
 | Samsung Galaxy Ring | No subscription | [£399.00](https://www.currys.co.uk/products/samsung-galaxy-ring-titanium-black-size-12-10266941.html) | 6 | £399.00 | — | Samsung phone owners: no subscription and the deepest Samsung Health integration | Android only, with no iPhone support, and no Home Assistant route. |
 | Oura Ring 5 | Scores only without a plan | [£399.00](https://www.argos.co.uk/product/8566340) | 2 | £399.00 | £614.64 | The current Oura, if the newest sensors are worth the membership to you | Only three daily scores work without the £5.99 membership, it costs more than the Ring 4, and Oura's sizing differs from its other rings. |
 | RingConn Gen 2 Air | No subscription | [Check price](https://www.amazon.co.uk/dp/B0DWK4QQ7H?tag=subfreeuk-21) | 5 | Check price | — | A RingConn without the sleep-apnea, vascular or vibration extras | No sleep-apnea insights, no vibration, and no Home Assistant. |
 | Ultrahuman Ring AIR | No subscription | [Check price](https://www.amazon.co.uk/dp/B0H3B3GL17?tag=subfreeuk-21) | 6 | Check price | — | Home Assistant tinkerers: the data is free, and a HACS integration pulls it in | No SpO2 reading, and the Home Assistant route is a community cloud integration. |
 | RingConn Gen 2 | No subscription | [Check price](https://www.amazon.co.uk/dp/B0DG2QKMFX?tag=subfreeuk-21) | 6 | Check price | — | The best value RingConn: 12 days, sleep-apnea insights and no subscription | No vibration alerts, no Home Assistant, and Gen 3 adds more sleep and vascular detail. |
-| RingConn Gen 3 | No subscription | [Check price](https://www.amazon.co.uk/dp/B0GVSGY854?tag=subfreeuk-21) | 6 | Check price | — | The best all-round ring: 14 days, no subscription and the deepest sleep data | No Home Assistant integration, and it costs £97 more than the Gen 2. |
+| RingConn Gen 3 | No subscription | [Check price](https://www.amazon.co.uk/dp/B0GVSGY854?tag=subfreeuk-21) | 6 | Check price | — | The best all-round ring: 14 days, no subscription and the deepest sleep data | No Home Assistant integration. |
 | Oura Ring 4 | Scores only without a plan | [Check price](https://www.amazon.co.uk/dp/B0D9WWB3WX?tag=subfreeuk-21) | 2 | Check price | Check price | The most detailed sleep and recovery data, if you will pay monthly | Without the £5.99 monthly membership, only three daily scores work. |
 
 ## Detail
@@ -60,7 +60,7 @@ Last checked 15 December 2026. 9 smart rings. As an Amazon Associate I earn from
 
 ### Ultrahuman Ring PRO
 - **Best for:** The most capable Ultrahuman: a 15-day ring and a charger that stores a year of data
-- **Main catch:** AFib detection is a £49/year add-on, it costs £164 more than the Ring AIR, and Home Assistant support for the PRO is undocumented.
+- **Main catch:** AFib detection is a £49/year add-on, and Home Assistant support for the PRO is undocumented.
 - **Price:** £343.20 (Ultrahuman UK, Bionic Gold with sizing kit, checked 15 December 2026)
 - **3-year cost, no subscription:** £343.20
 - **3-year cost, with membership:** No membership offered or needed
@@ -102,7 +102,7 @@ Last checked 15 December 2026. 9 smart rings. As an Amazon Associate I earn from
 
 ### RingConn Gen 3
 - **Best for:** The best all-round ring: 14 days, no subscription and the deepest sleep data
-- **Main catch:** No Home Assistant integration, and it costs £97 more than the Gen 2.
+- **Main catch:** No Home Assistant integration.
 - **Price:** Check price (Amazon UK, checked 15 December 2026)
 - **3-year cost, no subscription:** Check price
 - **3-year cost, with membership:** No membership offered or needed

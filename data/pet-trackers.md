@@ -129,5 +129,5 @@ Last checked 15 December 2026. 8 trackers. As an Amazon Associate I earn from qu
 
 ## How the 3-year costs are worked out
 - Without a plan: the tracker's price, plus any collar or holder it needs. A tracker whose core function needs a plan is shown at its price alone, and the table says it does not track without one.
-- With a plan: price + 36 × the plan used for that tracker. That is its monthly plan where one is sold and its yearly plan otherwise. Paying yearly is cheaper where a monthly plan exists: Tractive's Basic year is £84, Pawfit's £71.88 and Weenect's yearly rate is £6.67 a month.
+- With a plan: price + 36 × the tracker's monthly plan, or its yearly plan's monthly rate where no monthly plan is sold. Paying yearly is cheaper where a monthly plan exists: Tractive's Basic year is £84, Pawfit's £71.88 and Weenect's yearly rate is £6.67 a month.
 - A collar, roaming data, batteries, charging and price rises are left out.

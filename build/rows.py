@@ -514,7 +514,7 @@ dict(cat="printers", id="brother-dcp-j1200w", brand="Brother", model="DCP-J1200W
  extra=180.00, extra_note="+ 2.4 LC424 multipacks (750 pages each)", extra_src="brother_j1200w_ink", free_records=True,
  sub=4.49, sub_name="Brother EcoPro 100",
  best="The cheapest way into a 3-in-1, while the clearance lasts",
- catch="The £40 is a clearance on a printer Brother no longer prices, and retail LC424 ink costs £180 over three years.",
+ catch="Brother no longer prices it, and retail LC424 ink costs £180 over three years.",
  storage="In-box inks: about 720 black and 480 colour pages",
  live="16 ipm mono, 9 ipm colour (ISO)", alerts="Manual",
  ai="Yes, flatbed scan and copy",
@@ -1388,7 +1388,7 @@ dict(cat="rings", id="ultra-pro", brand="Ultrahuman", model="Ring PRO", rec="yes
  price=429.00, price_note="Ultrahuman UK, Bionic Gold with sizing kit", price_src="ultra_pro",
  extra=0, extra_note="", free_records=True, sub=None, sub_name="No subscription",
  best="The most capable Ultrahuman: a 15-day ring and a charger that stores a year of data",
- catch="AFib detection is a £49/year add-on, it costs £164 more than the Ring AIR, and Home Assistant support for the PRO is undocumented.",
+ catch="AFib detection is a £49/year add-on, and Home Assistant support for the PRO is undocumented.",
  storage="Ultrahuman's cloud, plus up to 250 days on the ring and a year in the PRO charger.",
  live="Yes, in the app.", alerts="Yes, recovery and movement nudges.",
  ai="Free: sleep stages, HRV, SpO2, skin temperature, stress, recovery, cycle and Ultra Age insights. AFib detection is a paid PowerPlug.",
@@ -1450,7 +1450,7 @@ dict(cat="rings", id="rc-3", brand="RingConn", model="Gen 3", rec="yes", power=[
  price=309.00, price_note="Amazon UK", price_src="amz_rc3", buy="amz_rc3", price_check=True,
  extra=0, extra_note="", free_records=True, sub=None, sub_name="No subscription",
  best="The best all-round ring: 14 days, no subscription and the deepest sleep data",
- catch="No Home Assistant integration, and it costs £97 more than the Gen 2.",
+ catch="No Home Assistant integration.",
  storage="RingConn's cloud. The app holds the history and shows it on the phone.",
  live="Yes, in the app.",
  alerts="Yes, vibration alerts on the ring.",
@@ -1507,8 +1507,9 @@ dict(cat="rings", id="amazfit-helio", brand="Amazfit", model="Helio Ring", rec="
 # ---------- pet trackers ----------
 # A "no subscription" tracker is one of three things, and the row says which:
 # data included with the price, a plan that is required, or a Bluetooth tag with
-# no GPS at all. The monthly plan is the basis of the with-plan sum, so a yearly
-# plan that is cheaper is named in the method rather than quietly used.
+# no GPS at all. The with-plan sum uses a monthly plan where one is sold, or a
+# yearly plan's monthly rate where none is sold; cheaper yearly prices are named
+# in the method rather than quietly used.
 dict(cat="pet-trackers", id="pitpat-gps", brand="PitPat", model="Dog GPS Tracker", rec="yes", power=["included"], ha=1,
  price=99.00, price_note="PitPat UK, £149.00 list", price_src="pitpat_product", checked_iso="2026-11-16",
  extra=0, extra_note="", free_records=True, sub=None, sub_name="No PitPat plan",

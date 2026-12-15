@@ -11,7 +11,7 @@ Last checked 15 December 2026. 8 printers. As an Amazon Associate I earn from qu
 | Brother DCP-J1310DW | Yes | [£132.23](https://store.brother.co.uk/devices/inkjet/dcpj/dcpj1310dw) | 7 | £409.69 | £293.87 | A current Brother whose cartridges print 500 pages each | The starter cartridges run out after about 200 pages, and retail LC521 ink costs £277 over three years. |
 | HP Envy 6530e | Original ink only | [£89.99](https://www.hp.com/gb-en/shop/products/printers/hp-envy-6530e-all-in-one-printer-714p1b-687) | 4 | £637.34 | £323.63 | A light household that will take the ink plan | Retail ink is the dearest here, HP+ needs an account, and the printer is set to original HP ink. |
 | HP Envy 6520e | Original ink only | [£112.22](https://www.amazon.co.uk/HP-Printer-Wireless-Automatic-Printing/dp/B0DYZWYQW2?tag=subfreeuk-21) | 4 | £659.57 | £345.86 | A household that wants automatic duplex and will take the plan | Costs £22 more than the 6530e, and retail 308 ink is the dearest route here. |
-| Brother DCP-J1200W | Yes | [Check price](https://www.ryman.co.uk/brother-dcp-j1200w-3-in-1-wireless-inkjet-printer-1) | 6 | Check price | Check price | The cheapest way into a 3-in-1, while the clearance lasts | The £40 is a clearance on a printer Brother no longer prices, and retail LC424 ink costs £180 over three years. |
+| Brother DCP-J1200W | Yes | [Check price](https://www.ryman.co.uk/brother-dcp-j1200w-3-in-1-wireless-inkjet-printer-1) | 6 | Check price | Check price | The cheapest way into a 3-in-1, while the clearance lasts | Brother no longer prices it, and retail LC424 ink costs £180 over three years. |
 
 ## Detail
 
@@ -87,7 +87,7 @@ Last checked 15 December 2026. 8 printers. As an Amazon Associate I earn from qu
 
 ### Brother DCP-J1200W
 - **Best for:** The cheapest way into a 3-in-1, while the clearance lasts
-- **Main catch:** The £40 is a clearance on a printer Brother no longer prices, and retail LC424 ink costs £180 over three years.
+- **Main catch:** Brother no longer prices it, and retail LC424 ink costs £180 over three years.
 - **Price:** Check price (Ryman clearance (was £69.99), sold out at the check; Brother no longer prices it, checked 15 December 2026)
 - **3-year cost, retail ink:** Check price + £180.00 (2.4 LC424 multipacks (750 pages each))
 - **3-year cost, with plan:** Check price + 36 × £4.49 (Brother EcoPro 100)
