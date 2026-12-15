@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-15T10:49:00+00:00",
+  "updated": "2026-12-15T22:54:28+00:00",
   "rows": {
     "amazfit-helio": {
       "price": {
@@ -226,7 +226,7 @@
       "price": {
         "base": 115.63,
         "checked": "2026-12-15",
-        "price": 112.22,
+        "price": 126.49,
         "in_stock": true
       }
     },
@@ -600,6 +600,48 @@
     }
   },
   "failures": {
+    "aqara-e1": {
+      "price": {
+        "status": "error",
+        "detail": "Error: Page.goto: net::ERR_CONNECTION_REFUSED at https://www.aqara-shop.co.uk/product/aqara-camera-e1/\nCall log:\n  - navigating to \"https://www.aqara-shop.co.uk/product/aqara-camera-e1/\", waiting until \"domcontentloaded\"\n",
+        "checked": "2026-12-15"
+      }
+    },
+    "aqara-g100": {
+      "price": {
+        "status": "error",
+        "detail": "Error: Page.goto: net::ERR_CONNECTION_REFUSED at https://www.aqara-shop.co.uk/product/aqara-camera-g100-select/\nCall log:\n  - navigating to \"https://www.aqara-shop.co.uk/product/aqara-camera-g100-select/\", waiting until \"domcontentloaded\"\n",
+        "checked": "2026-12-15"
+      }
+    },
+    "aqara-g350": {
+      "price": {
+        "status": "error",
+        "detail": "Error: Page.goto: net::ERR_CONNECTION_REFUSED at https://www.aqara-shop.co.uk/product/aqara-camera-hub-g350-select/\nCall log:\n  - navigating to \"https://www.aqara-shop.co.uk/product/aqara-camera-hub-g350-select/\", waiting until \"domcontentloaded\"\n",
+        "checked": "2026-12-15"
+      }
+    },
+    "aqara-g5pro": {
+      "price": {
+        "status": "error",
+        "detail": "Error: Page.goto: net::ERR_CONNECTION_REFUSED at https://www.aqara-shop.co.uk/product/aqara-camera-hub-g5-pro-wi-fi-32gb/\nCall log:\n  - navigating to \"https://www.aqara-shop.co.uk/product/aqara-camera-hub-g5-pro-wi-fi-32gb/\", waiting until \"domcontentloaded\"\n",
+        "checked": "2026-12-15"
+      }
+    },
+    "brother-dcp-j1200w": {
+      "price": {
+        "status": "blocked",
+        "detail": "HTTP 403",
+        "checked": "2026-12-15"
+      }
+    },
+    "ezviz-ep3x": {
+      "price": {
+        "status": "blocked",
+        "detail": "HTTP 403",
+        "checked": "2026-12-15"
+      }
+    },
     "oura-4": {
       "offers": {
         "argos_oura4": {
@@ -612,6 +654,11 @@
     "oura-5": {
       "offers": {
         "argos_oura5": {
+          "status": "blocked",
+          "detail": "HTTP 403",
+          "checked": "2026-12-15"
+        },
+        "currys_oura5": {
           "status": "blocked",
           "detail": "HTTP 403",
           "checked": "2026-12-15"
@@ -630,7 +677,7 @@
     "reo-batt": {
       "price": {
         "status": "blocked",
-        "detail": "HTTP 403",
+        "detail": "a bot wall or soft error is in the page text",
         "checked": "2026-12-15"
       }
     },
