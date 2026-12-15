@@ -52,6 +52,7 @@ from price_watch import (
     read_listing_cards,
     read_stock,
     read_variant_cards,
+    oura_product,
     report,
     same_reading,
     stock_label,
@@ -179,6 +180,35 @@ class FixtureTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(products), 1)
         self.assertEqual(products[0].price, 399.00)
         self.assertEqual(products[0].currency, "GBP")
+
+    def test_oura_api_reads_gbp_and_rejects_usd(self) -> None:
+        payload = {
+            "data": {"content": {"product": {
+                "productKey": "OuraRing5Silver",
+                "title": "Oura Ring 5 - Silver",
+                "price": {"amount": 399, "currencyCode": "GBP"},
+                "displayPrice": {
+                    "price": {"amount": 349, "currencyCode": "GBP"}
+                },
+            }}}
+        }
+        product = oura_product(payload, "OuraRing5Silver")
+        assert product is not None
+        self.assertEqual(
+            (product.name, product.price, product.currency),
+            ("Oura Ring 5 - Silver", 349.0, "GBP"),
+        )
+        usd = {
+            "data": {"content": {"product": {
+                "productKey": "OuraRing5Silver",
+                "title": "Oura Ring 5 - Silver",
+                "price": {"amount": 399, "currencyCode": "USD"},
+                "displayPrice": {
+                    "price": {"amount": 399, "currencyCode": "USD"}
+                },
+            }}}
+        }
+        self.assertIsNone(oura_product(usd, "OuraRing5Silver"))
 
     def test_price_parser_handles_a_grouped_price(self) -> None:
         self.assertEqual(parse_money("£1,234.56"), (1234.56, "GBP"))

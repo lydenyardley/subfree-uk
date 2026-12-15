@@ -121,6 +121,26 @@ ROW_MATCH: dict[str, dict[str, str]] = {
     "weenect_xt": {"weenect-xt": "GPS dog tracker"},
 }
 
+# Oura picks the price currency from the visitor's country, so a probe outside
+# the UK gets USD on the rendered page. Its own commerce API accepts an explicit
+# UK region and currency and returns the GBP price the UK page shows. This maps
+# the recorded source to the product key that API publishes.
+OURA_PRODUCTS: dict[str, str] = {
+    "oura_store5": "OuraRing5Silver",
+}
+OURA_QUERY = """
+  query Product($productKey: String!, $region: String, $currency: String) {
+    content(region: $region, currency: $currency) {
+      product(productKey: $productKey) {
+        productKey
+        title
+        price { amount currencyCode }
+        displayPrice { price { amount currencyCode } }
+      }
+    }
+  }
+"""
+
 # CSS is the fallback for pages without a usable Product offer. Host defaults
 # cover the shop platforms. The last three selectors are generic metadata that
 # many shops emit even when they publish no JSON-LD.
@@ -747,6 +767,64 @@ def choose_product(
     return None, f"no product matches {match!r}"
 
 
+def oura_product(payload: object, product_key: str) -> Product | None:
+    """One GBP product from Oura's commerce API, or nothing if it is not GBP."""
+    if not isinstance(payload, Mapping):
+        return None
+    data = payload.get("data")
+    if not isinstance(data, Mapping):
+        return None
+    content = data.get("content")
+    if not isinstance(content, Mapping):
+        return None
+    raw = content.get("product")
+    if not isinstance(raw, Mapping) or raw.get("productKey") != product_key:
+        return None
+    display = raw.get("displayPrice")
+    offer = display.get("price") if isinstance(display, Mapping) else None
+    if not isinstance(offer, Mapping):
+        offer = raw.get("price")
+    if not isinstance(offer, Mapping):
+        return None
+    if str(offer.get("currencyCode") or "").upper() != "GBP":
+        return None
+    parsed = parse_money(offer.get("amount"))
+    if parsed is None:
+        return None
+    return Product(
+        name=str(raw.get("title") or product_key),
+        price=parsed[0],
+        currency="GBP",
+    )
+
+
+async def read_oura_product(page: Any, want: Want) -> Product | None:
+    """Ask Oura's commerce API for the product in the UK region and currency."""
+    product_key = OURA_PRODUCTS.get(want.source)
+    if product_key is None:
+        return None
+    try:
+        payload = await page.evaluate(
+            """async ({query, productKey}) => {
+                const response = await fetch("https://api.commerce.ouraring.com/graphql", {
+                    method: "POST",
+                    headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify({
+                        query,
+                        variables: {productKey, region: "GB", currency: "GBP"},
+                        operationName: "Product",
+                    }),
+                });
+                if (!response.ok) return null;
+                return await response.json();
+            }""",
+            {"query": OURA_QUERY, "productKey": product_key},
+        )
+    except Exception:
+        return None
+    return oura_product(payload, product_key)
+
+
 def adapter_for(want: Want) -> Adapter:
     host = urlparse(want.url).netloc.lower()
     return Adapter(
@@ -1145,6 +1223,20 @@ async def probe_site(
             for want in site_wants:
                 adapter = adapter_for(want)
                 product, why = choose_product(products, want, adapter, allow_single)
+                if want.source in OURA_PRODUCTS and (
+                    product is None or product.currency != "GBP"
+                ):
+                    uk_product = await read_oura_product(page, want)
+                    if uk_product is not None:
+                        observations.append(
+                            Observation(
+                                want=want,
+                                status=READ,
+                                observed=uk_product.price,
+                                method="Oura UK API",
+                            )
+                        )
+                        continue
                 if product is not None:
                     if product.currency and product.currency != "GBP":
                         observations.append(
