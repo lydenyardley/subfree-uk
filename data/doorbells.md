@@ -4,6 +4,7 @@ Last checked 15 December 2026. 28 doorbells. As an Amazon Associate I earn from 
 
 | Doorbell | Records free? | Price | Score /8 | 3 yrs, no plan | 3 yrs, with plan | Best for | Main catch |
 |---|---|---|---|---|---|---|---|
+| TP-Link Tapo TD21 | Yes | [£40.99](https://uk.store.tapo.com/products/battery-video-doorbell-2k-3mp-colour-night-vision-tapo-td21) | 5 | £67.98 | £148.63 | The tightest budget | Basic, and the microSD card sits in the doorbell, so a thief takes the footage with it. |
 | EZVIZ EP3x Pro | Yes | [£99.99](https://www.chesterdigitalsupplies.co.uk/ezviz-ep3x-pro) | 6 | £99.99 | £279.63 | Two cameras on a budget, with storage built in | Expert Reviews found its motion detection unreliable and the app confusing. |
 | TP-Link Tapo D235L | Yes | [£74.99](https://uk.store.tapo.com/products/tapo-d235l-tapo-video-doorbell-camera) | 5 | £101.98 | £182.63 | A cheaper 2K Tapo with a wider view and eight months of battery | The microSD card is extra, and Home Assistant has no route to the live video. |
 | TP-Link Tapo D235 | Yes | [£79.99](https://uk.store.tapo.com/products/video-doorbell-wired-and-battery-tapo-d235) | 5 | £106.98 | £187.63 | An easy battery doorbell that can be hardwired for 24/7 recording | The microSD card is extra, and Home Assistant has no route to the live video. |
@@ -27,7 +28,6 @@ Last checked 15 December 2026. 28 doorbells. As an Amazon Associate I earn from 
 | Ring Battery Video Doorbell 4K Pro | No | [£219.99](https://en-uk.ring.com/products/battery-doorbell-pro-2nd-gen) | 2 | £219.99 | £399.63 | Ring households that want the sharpest battery doorbell | Saves no video at all unless you pay £4.99 a month, and Ring publishes no battery-life figure. |
 | Google Nest Doorbell (battery) | Only briefly (3 hrs) | [£179.99](https://store.google.com/gb/product/nest_doorbell_battery?hl=en-GB) | 4 | £179.99 | £467.99 | Google Home households who want polished smart alerts | Only 3 hours of free history. Anything longer is £8 a month. |
 | Ring Wired Video Doorbell 4K Elite | No | [£449.99](https://en-uk.ring.com/products/wired-doorbell-elite-2nd-gen) | 2 | £449.99 | £629.63 | Gated entries and new builds that can run an Ethernet cable to the door | Saves no video at all unless you pay £4.99 a month, and it needs PoE+ from a switch or injector. |
-| TP-Link Tapo TD21 | Yes | [Check price](https://uk.store.tapo.com/products/battery-video-doorbell-2k-3mp-colour-night-vision-tapo-td21) | 5 | Check price | Check price | The tightest budget | Basic, and the microSD card sits in the doorbell, so a thief takes the footage with it. |
 | Blink Battery Doorbell 2K+ | Only with extra kit | [Check price](https://www.amazon.co.uk/dp/B0G62K1Y6C?tag=subfreeuk-21) | 2 | Check price | Check price | The cheapest way into Amazon's ecosystem, if you catch a deal | Saves nothing without a £40 Sync Module 2 and a USB stick, and live view cuts off after 5 minutes. |
 | Aqara Video Doorbell G4 | Yes | [Check price](https://www.easygates.co.uk/product/aqara-smart-video-doorbell-g4/) | 6 | Check price | — | Free face recognition, Android or iPhone | Runs on AA batteries unless wired, and setting it up in Home Assistant is fiddly. |
 | Blink Video Doorbell (2nd Gen) | Only with extra kit | [Check price](https://coolcuration.com/blink-video-doorbell-review) | 2 | Check price | Check price | The older 1440p Blink, if you find one in stock | Saves nothing without a £40 Sync Module 2 and a USB stick, and Amazon UK's new stock has sold out. |
@@ -38,7 +38,7 @@ Last checked 15 December 2026. 28 doorbells. As an Amazon Associate I earn from 
 ### Ring Battery Video Doorbell 2K
 - **Best for:** Alexa households happy to pay the monthly plan
 - **Main catch:** Saves no video at all unless you pay £4.99 a month.
-- **Price:** £39.99 (Ring UK, in stock, checked 15 December 2026)
+- **Price:** £39.99 (Ring UK, in stock, checked 20 December 2026)
 - **3-year cost, no plan:** £39.99 (but no recordings)
 - **3-year cost, with plan:** £39.99 + 36 × £4.99 (Ring Solo) = £219.63
 - **Storage:** None. No on-device or hub storage.
@@ -52,7 +52,7 @@ Last checked 15 December 2026. 28 doorbells. As an Amazon Associate I earn from 
 ### Ring Battery Video Doorbell 2K Plus
 - **Best for:** A Ring battery doorbell with a head-to-toe 2K view and a battery you can swap
 - **Main catch:** Saves no video at all unless you pay £4.99 a month, and it costs £30 more than the 2K.
-- **Price:** £69.99 (Ring UK, in stock, checked 15 December 2026)
+- **Price:** £69.99 (Ring UK, in stock, checked 20 December 2026)
 - **3-year cost, no plan:** £69.99 (but no recordings)
 - **3-year cost, with plan:** £69.99 + 36 × £4.99 (Ring Solo) = £249.63
 - **Storage:** None. No on-device or hub storage.
@@ -66,7 +66,7 @@ Last checked 15 December 2026. 28 doorbells. As an Amazon Associate I earn from 
 ### Ring Battery Video Doorbell 4K Pro
 - **Best for:** Ring households that want the sharpest battery doorbell
 - **Main catch:** Saves no video at all unless you pay £4.99 a month, and Ring publishes no battery-life figure.
-- **Price:** £219.99 (Ring UK, checked 15 December 2026)
+- **Price:** £219.99 (Ring UK, checked 20 December 2026)
 - **3-year cost, no plan:** £219.99 (but no recordings)
 - **3-year cost, with plan:** £219.99 + 36 × £4.99 (Ring Solo) = £399.63
 - **Storage:** None. No on-device or hub storage.
@@ -80,7 +80,7 @@ Last checked 15 December 2026. 28 doorbells. As an Amazon Associate I earn from 
 ### Ring Wired Video Doorbell 2K
 - **Best for:** The cheapest way into Ring if you already have doorbell wiring
 - **Main catch:** Saves no video at all unless you pay £4.99 a month.
-- **Price:** £34.99 (Ring UK, in stock, checked 15 December 2026)
+- **Price:** £34.99 (Ring UK, in stock, checked 20 December 2026)
 - **3-year cost, no plan:** £34.99 (but no recordings)
 - **3-year cost, with plan:** £34.99 + 36 × £4.99 (Ring Solo) = £214.63
 - **Storage:** None. No on-device or hub storage.
@@ -94,7 +94,7 @@ Last checked 15 December 2026. 28 doorbells. As an Amazon Associate I earn from 
 ### Ring Wired Video Doorbell 2K Plus
 - **Best for:** A wired Ring with radar motion and a head-to-toe 2K view
 - **Main catch:** Saves no video at all unless you pay £4.99 a month, and there is no battery option.
-- **Price:** £79.99 (Ring UK, in stock, checked 15 December 2026)
+- **Price:** £79.99 (Ring UK, in stock, checked 20 December 2026)
 - **3-year cost, no plan:** £79.99 (but no recordings)
 - **3-year cost, with plan:** £79.99 + 36 × £4.99 (Ring Solo) = £259.63
 - **Storage:** None. No on-device or hub storage.
@@ -108,7 +108,7 @@ Last checked 15 December 2026. 28 doorbells. As an Amazon Associate I earn from 
 ### Ring Wired Video Doorbell 4K Pro
 - **Best for:** Ring households replacing an existing wired bell
 - **Main catch:** Saves no video at all unless you pay £4.99 a month, and there is no battery option.
-- **Price:** £129.99 (Ring UK, in stock, checked 15 December 2026)
+- **Price:** £129.99 (Ring UK, in stock, checked 20 December 2026)
 - **3-year cost, no plan:** £129.99 (but no recordings)
 - **3-year cost, with plan:** £129.99 + 36 × £4.99 (Ring Solo) = £309.63
 - **Storage:** None. No on-device or hub storage.
@@ -122,7 +122,7 @@ Last checked 15 December 2026. 28 doorbells. As an Amazon Associate I earn from 
 ### Ring Wired Video Doorbell 4K Elite
 - **Best for:** Gated entries and new builds that can run an Ethernet cable to the door
 - **Main catch:** Saves no video at all unless you pay £4.99 a month, and it needs PoE+ from a switch or injector.
-- **Price:** £449.99 (Ring UK, checked 15 December 2026)
+- **Price:** £449.99 (Ring UK, checked 20 December 2026)
 - **3-year cost, no plan:** £449.99 (but no recordings)
 - **3-year cost, with plan:** £449.99 + 36 × £4.99 (Ring Solo) = £629.63
 - **Storage:** None. No on-device or hub storage.
@@ -150,7 +150,7 @@ Last checked 15 December 2026. 28 doorbells. As an Amazon Associate I earn from 
 ### eufy Video Doorbell E340
 - **Best for:** Busy doorsteps with lots of parcels: a second camera looks straight down
 - **Main catch:** Expensive, Home Assistant support is unofficial, and eufy had a cloud-privacy scandal in 2022.
-- **Price:** £169.99 (eufy UK (RRP £169.99), checked 15 December 2026)
+- **Price:** £169.99 (eufy UK (RRP £169.99), checked 20 December 2026)
 - **3-year cost, no plan:** £169.99
 - **3-year cost, with plan:** £169.99 + 36 × £3.99 (eufy Cloud Backup Basic) = £313.63
 - **Storage:** 8 GB in the doorbell; optional HomeBase S380 (16 GB, expandable)
@@ -164,7 +164,7 @@ Last checked 15 December 2026. 28 doorbells. As an Amazon Associate I earn from 
 ### eufy Video Doorbell C31
 - **Best for:** A cheap eufy with 24/7 recording, if you can hardwire it
 - **Main catch:** 24/7 recording and pre-roll only work hardwired (16-24V, 30VA) with your existing chime bypassed; the microSD card is sold separately.
-- **Price:** £89.99 (eufy UK, checked 15 December 2026)
+- **Price:** £89.99 (eufy UK, checked 20 December 2026)
 - **3-year cost, no plan:** £89.99 + £26.99 (SanDisk 64 GB microSD card) = £116.98
 - **3-year cost, with plan:** £89.99 + 36 × £3.99 (eufy Cloud Backup Basic) = £233.63
 - **Storage:** microSD up to 128 GB (not included); optional HomeBase S380
@@ -178,7 +178,7 @@ Last checked 15 December 2026. 28 doorbells. As an Amazon Associate I earn from 
 ### eufy Video Doorbell S4
 - **Best for:** A busy doorstep where a tall visitor and a low parcel must both fit
 - **Main catch:** The dearest doorbell here, it needs your existing wiring, and Home Assistant support is unofficial.
-- **Price:** £269.99 (Anker UK, with Chime 2, checked 15 December 2026)
+- **Price:** £269.99 (Anker UK, with Chime 2, checked 20 December 2026)
 - **3-year cost, no plan:** £269.99
 - **3-year cost, with plan:** £269.99 + 36 × £3.99 (eufy Cloud Backup Basic) = £413.63
 - **Storage:** 4 GB built into the doorbell; no card slot
@@ -192,7 +192,7 @@ Last checked 15 December 2026. 28 doorbells. As an Amazon Associate I earn from 
 ### Reolink Video Doorbell WiFi
 - **Best for:** Homes with existing doorbell wiring, plus Home Assistant or NVR users
 - **Main catch:** Needs doorbell transformer wiring, and the microSD card is sold separately.
-- **Price:** £82.79 (Reolink UK store, checked 15 December 2026)
+- **Price:** £82.79 (Reolink UK store, checked 20 December 2026)
 - **3-year cost, no plan:** £82.79 + £26.99 (SanDisk 64 GB microSD card) = £109.78
 - **3-year cost, with plan:** £82.79 + 36 × £4.58 (Reolink Cloud Upgraded single-device) = £247.67
 - **Storage:** microSD (up to 256 GB) and/or a Reolink NVR; RTSP/ONVIF
@@ -206,7 +206,7 @@ Last checked 15 December 2026. 28 doorbells. As an Amazon Associate I earn from 
 ### Reolink Video Doorbell PoE
 - **Best for:** The most reliable, fully local setup, if you can run an Ethernet cable
 - **Main catch:** Needs an Ethernet cable to the door and a PoE switch or injector.
-- **Price:** £99.99 (Reolink UK store, checked 15 December 2026)
+- **Price:** £99.99 (Reolink UK store, checked 20 December 2026)
 - **3-year cost, no plan:** £99.99 + £26.99 (SanDisk 64 GB microSD card) = £126.98
 - **3-year cost, with plan:** No subscription offered or needed
 - **Storage:** microSD and/or NVR; RTSP/ONVIF
@@ -234,7 +234,7 @@ Last checked 15 December 2026. 28 doorbells. As an Amazon Associate I earn from 
 ### Reolink Battery Video Doorbell (2nd Gen)
 - **Best for:** A battery doorbell with a head-to-toe 2K view and no fees
 - **Main catch:** The microSD card is not in the box, and without doorbell wiring the battery comes off to charge.
-- **Price:** £139.99 (Reolink UK store, checked 15 December 2026)
+- **Price:** £139.99 (Reolink UK store, checked 20 December 2026)
 - **3-year cost, no plan:** £139.99 + £26.99 (SanDisk 64 GB microSD card) = £166.98
 - **3-year cost, with plan:** £139.99 + 36 × £4.17 (Reolink Cloud Standard (up to 5 cameras)) = £290.11
 - **Storage:** microSD (up to 512 GB) in the doorbell, or a Home Hub or NVR; card not included
@@ -248,7 +248,7 @@ Last checked 15 December 2026. 28 doorbells. As an Amazon Associate I earn from 
 ### TP-Link Tapo D235
 - **Best for:** An easy battery doorbell that can be hardwired for 24/7 recording
 - **Main catch:** The microSD card is extra, and Home Assistant has no route to the live video.
-- **Price:** £79.99 (Tapo UK, in stock (RRP £119.99), checked 15 December 2026)
+- **Price:** £79.99 (Tapo UK, in stock (RRP £119.99), checked 20 December 2026)
 - **3-year cost, no plan:** £79.99 + £26.99 (SanDisk 64 GB microSD card) = £106.98
 - **3-year cost, with plan:** £79.99 + 36 × £2.99 (Tapo Care) = £187.63
 - **Storage:** microSD (up to 512 GB) in the doorbell itself
@@ -262,7 +262,7 @@ Last checked 15 December 2026. 28 doorbells. As an Amazon Associate I earn from 
 ### TP-Link Tapo D235L
 - **Best for:** A cheaper 2K Tapo with a wider view and eight months of battery
 - **Main catch:** The microSD card is extra, and Home Assistant has no route to the live video.
-- **Price:** £74.99 (Tapo UK (RRP £109.99), checked 15 December 2026)
+- **Price:** £74.99 (Tapo UK (RRP £109.99), checked 20 December 2026)
 - **3-year cost, no plan:** £74.99 + £26.99 (SanDisk 64 GB microSD card) = £101.98
 - **3-year cost, with plan:** £74.99 + 36 × £2.99 (Tapo Care) = £182.63
 - **Storage:** microSD (up to 512 GB) in the doorbell itself
@@ -276,9 +276,9 @@ Last checked 15 December 2026. 28 doorbells. As an Amazon Associate I earn from 
 ### TP-Link Tapo TD21
 - **Best for:** The tightest budget
 - **Main catch:** Basic, and the microSD card sits in the doorbell, so a thief takes the footage with it.
-- **Price:** Check price (Tapo UK, sold out at the check (RRP £56.00), checked 15 December 2026)
-- **3-year cost, no plan:** Check price + £26.99 (SanDisk 64 GB microSD card)
-- **3-year cost, with plan:** Check price + 36 × £2.99 (Tapo Care)
+- **Price:** £40.99 (Tapo UK, sold out at the check (RRP £56.00), checked 20 December 2026)
+- **3-year cost, no plan:** £40.99 + £26.99 (SanDisk 64 GB microSD card) = £67.98
+- **3-year cost, with plan:** £40.99 + 36 × £2.99 (Tapo Care) = £148.63
 - **Storage:** microSD up to 512 GB, in the doorbell itself
 - **Free:** live view yes; alerts yes; smart detection: Free: person detection
 - **History without plan:** Yes, on card
@@ -290,7 +290,7 @@ Last checked 15 December 2026. 28 doorbells. As an Amazon Associate I earn from 
 ### TP-Link Tapo Doorbell Pro (D260)
 - **Best for:** Tapo households that want 4K and radar detection with no plan
 - **Main catch:** The dearest Tapo doorbell here, the card is extra, and Home Assistant has no route to the live video.
-- **Price:** £179.99 (Tapo UK, in stock, checked 15 December 2026)
+- **Price:** £179.99 (Tapo UK, in stock, checked 20 December 2026)
 - **3-year cost, no plan:** £179.99 + £26.99 (SanDisk 64 GB microSD card) = £206.98
 - **3-year cost, with plan:** £179.99 + 36 × £2.99 (Tapo Care) = £287.63
 - **Storage:** microSD (up to 512 GB) in the doorbell itself
@@ -304,7 +304,7 @@ Last checked 15 December 2026. 28 doorbells. As an Amazon Associate I earn from 
 ### Arlo Essential Video Doorbell 2K (2nd gen)
 - **Best for:** People who already own Arlo cameras
 - **Main catch:** Recording needs a £7.99/month plan or a separate hub costing about £110.
-- **Price:** £68.99 (Arlo UK, half price (was £139.99), checked 15 December 2026)
+- **Price:** £68.99 (Arlo UK, half price (was £139.99), checked 20 December 2026)
 - **3-year cost, no plan:** £68.99 + £125.98 (Arlo SmartHub £109.99 + SanDisk 64 GB USB stick) = £194.97
 - **3-year cost, with plan:** £68.99 + 36 × £7.99 (Arlo Secure (1 camera)) = £356.63
 - **Storage:** Only through an Arlo SmartHub (VMB4540, USB) or a Base Station
@@ -318,7 +318,7 @@ Last checked 15 December 2026. 28 doorbells. As an Amazon Associate I earn from 
 ### Arlo Essential Wireless Video Doorbell FHD
 - **Best for:** The cheapest Arlo doorbell, if you already run Arlo kit
 - **Main catch:** Records nothing without a £7.99/month plan or a hub costing about £110, and it is only 1080p.
-- **Price:** £45.99 (Arlo UK, Black Friday price (was £89.99), checked 15 December 2026)
+- **Price:** £45.99 (Arlo UK, Black Friday price (was £89.99), checked 20 December 2026)
 - **3-year cost, no plan:** £45.99 + £125.98 (Arlo SmartHub £109.99 + SanDisk 64 GB USB stick) = £171.97
 - **3-year cost, with plan:** £45.99 + 36 × £7.99 (Arlo Secure (1 camera)) = £333.63
 - **Storage:** Only through an Arlo SmartHub (VMB4540, USB) or a Base Station
@@ -332,7 +332,7 @@ Last checked 15 December 2026. 28 doorbells. As an Amazon Associate I earn from 
 ### Aqara Video Doorbell G4
 - **Best for:** Free face recognition, Android or iPhone
 - **Main catch:** Runs on AA batteries unless wired, and setting it up in Home Assistant is fiddly.
-- **Price:** Check price (EasyGates, UK retailer (RRP £119), sold out at the check, checked 15 December 2026)
+- **Price:** Check price (EasyGates, UK retailer (RRP £119), sold out at the check, checked 20 December 2026)
 - **3-year cost, no plan:** Check price + £26.99 (SanDisk 64 GB microSD card)
 - **3-year cost, with plan:** No subscription offered or needed
 - **Storage:** microSD (up to 512 GB) in the indoor chime
@@ -346,7 +346,7 @@ Last checked 15 December 2026. 28 doorbells. As an Amazon Associate I earn from 
 ### Aqara Doorbell Camera Hub G410 Select
 - **Best for:** Apple Home or Matter households that want a doorbell and a hub in one
 - **Main catch:** The chime hub holds the card, which is not included, and no power supply is in the box.
-- **Price:** £99.98 (Aqara UK Shop (RRP £149.99), checked 15 December 2026)
+- **Price:** £99.98 (Aqara UK Shop (RRP £149.99), checked 20 December 2026)
 - **3-year cost, no plan:** £99.98 + £26.99 (SanDisk 64 GB microSD card) = £126.97
 - **3-year cost, with plan:** No subscription offered or needed
 - **Storage:** microSD (up to 512 GB) in the indoor chime hub, NAS, or Aqara's encrypted cloud
@@ -360,7 +360,7 @@ Last checked 15 December 2026. 28 doorbells. As an Amazon Associate I earn from 
 ### Blink Battery Doorbell 2K+
 - **Best for:** The cheapest way into Amazon's ecosystem, if you catch a deal
 - **Main catch:** Saves nothing without a £40 Sync Module 2 and a USB stick, and live view cuts off after 5 minutes.
-- **Price:** Check price (Amazon UK, without the Sync Module, checked 15 December 2026)
+- **Price:** Check price (Amazon UK, without the Sync Module, checked 20 December 2026)
 - **3-year cost, no plan:** Check price + £55.98 (Sync Module 2 £39.99 + SanDisk 64 GB USB stick)
 - **3-year cost, with plan:** Check price + 36 × £2.50 (Blink Basic)
 - **Storage:** Only through a Sync Module 2 + USB stick (1–256 GB); clips aren't encrypted
@@ -388,7 +388,7 @@ Last checked 15 December 2026. 28 doorbells. As an Amazon Associate I earn from 
 ### EZVIZ EP3x Pro
 - **Best for:** Two cameras on a budget, with storage built in
 - **Main catch:** Expert Reviews found its motion detection unreliable and the app confusing.
-- **Price:** £99.99 (Chester Digital Supplies, UK retailer, checked 15 December 2026)
+- **Price:** £99.99 (Chester Digital Supplies, UK retailer, checked 20 December 2026)
 - **3-year cost, no plan:** £99.99
 - **3-year cost, with plan:** £99.99 + 36 × £4.99 (EZVIZ CloudPlay 7-day) = £279.63
 - **Storage:** 32 GB built in, no card needed
@@ -402,7 +402,7 @@ Last checked 15 December 2026. 28 doorbells. As an Amazon Associate I earn from 
 ### EZVIZ DB2 Pro Kit
 - **Best for:** Flats and rentals: no wiring, and footage stays indoors in the chime
 - **Main catch:** 2.4 GHz Wi-Fi only, and the card is sold separately.
-- **Price:** Check price (ER Tech, UK retailer, sold out at the check, checked 15 December 2026)
+- **Price:** Check price (ER Tech, UK retailer, sold out at the check, checked 20 December 2026)
 - **3-year cost, no plan:** Check price + £26.99 (SanDisk 64 GB microSD card)
 - **3-year cost, with plan:** Check price + 36 × £4.99 (EZVIZ CloudPlay 7-day)
 - **Storage:** microSD (up to 256 GB) in the included indoor chime
@@ -416,7 +416,7 @@ Last checked 15 December 2026. 28 doorbells. As an Amazon Associate I earn from 
 ### Hikvision DS-KB6003-WIP
 - **Best for:** Only worth it if an installer is fitting a Hikvision system anyway
 - **Main catch:** Discontinued by Hikvision, and the only UK listing we found is a fitted install at £295.
-- **Price:** £295.00 (Only UK listing found (fitted install); the model is discontinued, checked 15 December 2026)
+- **Price:** £295.00 (Only UK listing found (fitted install); the model is discontinued, checked 20 December 2026)
 - **3-year cost, no plan:** £295.00 + £26.99 (SanDisk 64 GB microSD card) = £321.99
 - **3-year cost, with plan:** No subscription offered or needed
 - **Storage:** microSD up to 128 GB; RTSP to an NVR
