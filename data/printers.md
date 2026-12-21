@@ -18,7 +18,7 @@ Last checked 15 December 2026. 8 printers. As an Amazon Associate I earn from qu
 ### Epson EcoTank ET-2951
 - **Best for:** A busy household that wants the ink paid for up front
 - **Main catch:** The dearest printer here, and the paper tray holds only 100 sheets.
-- **Price:** £279.99 (Epson UK, checked 20 December 2026)
+- **Price:** £279.99 (Epson UK, checked 21 December 2026)
 - **3-year cost, retail ink:** £279.99
 - **3-year cost, with plan:** No ink plan offered or needed
 - **Ink in the box:** Six bottles in the box: 6,600 black and 5,500 colour pages
@@ -32,7 +32,7 @@ Last checked 15 December 2026. 8 printers. As an Amazon Associate I earn from qu
 ### Canon PIXMA G3590
 - **Best for:** A cheaper tank that still covers three years of ink
 - **Main catch:** Slower than the Epson at 11/6 ipm, with the same 100-sheet tray.
-- **Price:** £249.99 (Canon UK store, checked 20 December 2026)
+- **Price:** £249.99 (Canon UK store, checked 21 December 2026)
 - **3-year cost, retail ink:** £249.99
 - **3-year cost, with plan:** No ink plan offered or needed
 - **Ink in the box:** Four GI-51 bottles in the box: 6,000 black and 7,700 colour pages
@@ -46,7 +46,7 @@ Last checked 15 December 2026. 8 printers. As an Amazon Associate I earn from qu
 ### Canon PIXMA G3570
 - **Best for:** A heavy household that can live without automatic duplex
 - **Main catch:** Older than the G3590, and two-sided printing is manual rather than automatic.
-- **Price:** £229.99 (Canon UK store (was £264.98), checked 20 December 2026)
+- **Price:** £229.99 (Canon UK store (was £264.98), checked 21 December 2026)
 - **3-year cost, retail ink:** £229.99
 - **3-year cost, with plan:** No ink plan offered or needed
 - **Ink in the box:** Four GI-51 bottles in the box: 6,000 black and 7,700 colour pages
@@ -60,7 +60,7 @@ Last checked 15 December 2026. 8 printers. As an Amazon Associate I earn from qu
 ### Canon PIXMA TS6550i
 - **Best for:** A cheap printer with the cheapest plan route
 - **Main catch:** The starter cartridges hold about 180 pages each.
-- **Price:** £89.99 (Canon UK store, checked 20 December 2026)
+- **Price:** £89.99 (Canon UK store, checked 21 December 2026)
 - **3-year cost, retail ink:** £89.99 + £365.94 (6 PG-595XL/CL-586XL packs (300 pages each)) = £455.93
 - **3-year cost, with plan:** £89.99 + 36 × £4.49 (PIXMA Print Plan 100) = £251.63
 - **Ink in the box:** Starter cartridges: about 180 black and 180 colour pages
@@ -74,7 +74,7 @@ Last checked 15 December 2026. 8 printers. As an Amazon Associate I earn from qu
 ### Brother DCP-J1310DW
 - **Best for:** A current Brother whose cartridges print 500 pages each
 - **Main catch:** The starter cartridges run out after about 200 pages, and retail LC521 ink costs £277 over three years.
-- **Price:** £132.23 (Brother UK store, checked 20 December 2026)
+- **Price:** £132.23 (Brother UK store, checked 21 December 2026)
 - **3-year cost, retail ink:** £132.23 + £277.46 (36 months of LC521 cartridges) = £409.69
 - **3-year cost, with plan:** £132.23 + 36 × £4.49 (Brother EcoPro 100) = £293.87
 - **Ink in the box:** Starter cartridges only: about 200 black and 200 colour pages
@@ -102,7 +102,7 @@ Last checked 15 December 2026. 8 printers. As an Amazon Associate I earn from qu
 ### HP Envy 6530e
 - **Best for:** A light household that will take the ink plan
 - **Main catch:** Retail ink is the dearest here, HP+ needs an account, and the printer is set to original HP ink.
-- **Price:** £89.99 (HP UK (was £106), checked 20 December 2026)
+- **Price:** £89.99 (HP UK (was £106), checked 21 December 2026)
 - **3-year cost, retail ink:** £89.99 + £547.35 (15 HP 308 black/tri-colour packs) = £637.34
 - **3-year cost, with plan:** £89.99 + 36 × £6.49 (HP Instant Ink 100 pages) = £323.63
 - **Ink in the box:** Setup cartridges only: about 120 black and 75 colour pages
@@ -116,7 +116,7 @@ Last checked 15 December 2026. 8 printers. As an Amazon Associate I earn from qu
 ### HP Envy 6520e
 - **Best for:** A household that wants automatic duplex and will take the plan
 - **Main catch:** Costs £22 more than the 6530e, and retail 308 ink is the dearest route here.
-- **Price:** Check price (Amazon UK, in stock, checked 20 December 2026)
+- **Price:** Check price (Amazon UK, in stock, checked 21 December 2026)
 - **3-year cost, retail ink:** Check price + £547.35 (15 HP 308 black/tri-colour packs)
 - **3-year cost, with plan:** Check price + 36 × £6.49 (HP Instant Ink 100 pages)
 - **Ink in the box:** Setup cartridges only: about 120 black and 75 colour pages
