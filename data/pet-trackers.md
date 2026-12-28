@@ -18,7 +18,7 @@ Last checked 15 December 2026. 8 trackers. As an Amazon Associate I earn from qu
 ### PitPat Dog GPS Tracker
 - **Best for:** A dog owner who wants tracking and saved walks without any monthly fee
 - **Main catch:** The dearest tracker here, it has no geofencing, and the optional LIFE plan adds Video Vet and loss replacement.
-- **Price:** £119.00 (PitPat UK, £149.00 list, checked 27 December 2026)
+- **Price:** £119.00 (PitPat UK, £149.00 list, checked 28 December 2026)
 - **3-year cost, no plan:** £119.00
 - **3-year cost, with plan:** No subscription offered or needed
 - **Battery:** PitPat's specification says up to 6 weeks; its product page says several days
@@ -32,7 +32,7 @@ Last checked 15 December 2026. 8 trackers. As an Amazon Associate I earn from qu
 ### PAWVA X01+
 - **Best for:** The cheapest way to get GPS tracking with no monthly fee
 - **Main catch:** Ten years is PAWVA's own figure for the SIM's life, and the 2G fallback behind it closes by 2033.
-- **Price:** £77.99 (PAWVA UK, checked 27 December 2026)
+- **Price:** £77.99 (PAWVA UK, checked 28 December 2026)
 - **3-year cost, no plan:** £77.99
 - **3-year cost, with plan:** No subscription offered or needed
 - **Battery:** Up to 5 days with 10-minute Smart Interval updates
@@ -46,7 +46,7 @@ Last checked 15 December 2026. 8 trackers. As an Amazon Associate I earn from qu
 ### PAWVA X05
 - **Best for:** A walker or kennel tracking several dogs on one app
 - **Main catch:** The X05 page promises no recurring costs ever; PAWVA's warranty puts the Lifetime SIM at ten years from activation.
-- **Price:** Check price (PAWVA UK, sold out at the check, checked 27 December 2026)
+- **Price:** Check price (PAWVA UK, sold out at the check, checked 28 December 2026)
 - **3-year cost, no plan:** Check price
 - **3-year cost, with plan:** No subscription offered or needed
 - **Battery:** Up to 10 days on standby, with a 2-hour recharge
@@ -60,7 +60,7 @@ Last checked 15 December 2026. 8 trackers. As an Amazon Associate I earn from qu
 ### Tractive DOG 6
 - **Best for:** The fastest live updates, if you will pay for a plan
 - **Main catch:** Nothing works without a plan, Basic covers one country, and the 14-day battery needs Power Saving Zones.
-- **Price:** £59.00 (Tractive UK, checked 27 December 2026)
+- **Price:** £59.00 (Tractive UK, checked 28 December 2026)
 - **3-year cost, no plan:** £59.00 (but it does not track without a plan)
 - **3-year cost, with plan:** £59.00 + 36 × £7.00 (Tractive Basic, yearly) = £311.00
 - **Battery:** Up to 14 days with Power Saving Zones; up to 6 days without
@@ -74,7 +74,7 @@ Last checked 15 December 2026. 8 trackers. As an Amazon Associate I earn from qu
 ### Tractive CAT 6 Mini
 - **Best for:** The best cat tracker if you will pay for a plan
 - **Main catch:** Nothing works without a plan, and the 7-day battery falls to 4 days without Power Saving Zones.
-- **Price:** £59.00 (Tractive UK, checked 27 December 2026)
+- **Price:** £59.00 (Tractive UK, checked 28 December 2026)
 - **3-year cost, no plan:** £59.00 (but it does not track without a plan)
 - **3-year cost, with plan:** £59.00 + 36 × £13.50 (Tractive Basic, monthly) = £545.00
 - **Battery:** Up to 7 days with Power Saving Zones; up to 4 days without
@@ -88,7 +88,7 @@ Last checked 15 December 2026. 8 trackers. As an Amazon Associate I earn from qu
 ### Weenect XT
 - **Best for:** The fastest live updates and the longest plan history
 - **Main catch:** A plan is required, the charger is not included, and at 54 g it is the heaviest tracker here.
-- **Price:** £44.99 (Weenect UK, checked 27 December 2026)
+- **Price:** £44.99 (Weenect UK, checked 28 December 2026)
 - **3-year cost, no plan:** £44.99 (but it does not track without a plan)
 - **3-year cost, with plan:** £44.99 + 36 × £13.00 (Weenect monthly) = £512.99
 - **Battery:** Up to 3 weeks with power-saving areas; about 7 days of continuous tracking
@@ -102,7 +102,7 @@ Last checked 15 December 2026. 8 trackers. As an Amazon Associate I earn from qu
 ### Pawfit Pawfit 3
 - **Best for:** A cheaper plan for a dog or a larger cat
 - **Main catch:** A plan is required, Basic keeps only 24 hours of history, and the 5-second updates are FIND mode only.
-- **Price:** £43.99 (Amazon UK, checked 27 December 2026)
+- **Price:** £43.99 (Amazon UK, checked 28 December 2026)
 - **3-year cost, no plan:** £43.99 (but it does not track without a plan)
 - **3-year cost, with plan:** £43.99 + 36 × £9.99 (Pawfit Basic, monthly) = £403.63
 - **Battery:** Up to 8 days
@@ -116,7 +116,7 @@ Last checked 15 December 2026. 8 trackers. As an Amazon Associate I earn from qu
 ### Apple AirTag (2nd generation)
 - **Best for:** A cat that stays close to other people's phones
 - **Main catch:** Not a GPS tracker: it only reports when a nearby Find My device hears it, needs an iPhone, and has no history or safe zones.
-- **Price:** £29.00 (Apple UK, one pack, checked 27 December 2026)
+- **Price:** £29.00 (Apple UK, one pack, checked 28 December 2026)
 - **3-year cost, no plan:** £29.00
 - **3-year cost, with plan:** No subscription offered or needed
 - **Battery:** More than a year on a replaceable CR2032 battery
