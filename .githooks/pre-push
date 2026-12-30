@@ -1,8 +1,10 @@
 #!/bin/sh
 # Refuse a push the full audit fails, before it reaches the remote.
+# A push whose every commit has the tree the price refresh just audited,
+# with a clean working tree, reuses that result.
 # Enable once per clone with: git config core.hooksPath .githooks
 set -e
 
 py=python3
 command -v "$py" >/dev/null 2>&1 || py=python
-exec "$py" build/check.py
+exec "$py" build/check_push.py

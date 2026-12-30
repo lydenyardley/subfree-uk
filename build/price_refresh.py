@@ -25,6 +25,7 @@ import argparse
 import os
 import subprocess
 import sys
+import tempfile
 from datetime import datetime
 from pathlib import Path
 
@@ -66,6 +67,45 @@ def git_output(*args: str) -> str:
     result = run(["git", *args])
     return result.stdout.strip()
 
+
+
+AUDITED_TREE = "SUBFREE_AUDITED_TREE"
+
+
+def working_tree_id() -> str | None:
+    """The tree id of the working tree, written through a temporary index."""
+    with tempfile.TemporaryDirectory(prefix="subfree-tree-") as tmp:
+        env = {
+            **os.environ,
+            "GIT_INDEX_FILE": str(Path(tmp) / "index"),
+            "GIT_TERMINAL_PROMPT": "0",
+        }
+        for args in (["read-tree", "HEAD"], ["add", "-A"]):
+            if subprocess.run(["git", *args], cwd=ROOT, env=env, capture_output=True).returncode:
+                return None
+        written = subprocess.run(
+            ["git", "write-tree"], cwd=ROOT, env=env, text=True, capture_output=True
+        )
+        return written.stdout.strip() if written.returncode == 0 else None
+
+
+def push_audited_tree(audited: str | None) -> bool:
+    """Push, letting pre-push reuse the audit when the committed tree is the audited one."""
+    env = {k: v for k, v in os.environ.items() if k != AUDITED_TREE}
+    if audited and git_output("rev-parse", "HEAD^{tree}") == audited:
+        env[AUDITED_TREE] = audited
+        say(f"The committed tree {audited[:12]} is the one that passed the full audit.")
+    say("$ git push")
+    result = subprocess.run(
+        ["git", "push"], cwd=ROOT, text=True, capture_output=True, check=False, env=env
+    )
+    if result.returncode:
+        say(result.stdout.strip())
+        say(result.stderr.strip())
+        return False
+    if result.stderr.strip():
+        say(result.stderr.strip())
+    return True
 
 def park_changes(started_clean: bool) -> None:
     """Keep a failed run out of the next one without throwing it away."""
@@ -143,6 +183,7 @@ def main(argv: list[str] | None = None) -> int:
     if not checked([str(PYTHON), "build/check.py"]):
         park_changes(started_clean)
         return 6
+    audited = working_tree_id()
 
     changed = git_output("status", "--porcelain")
     if not changed:
@@ -176,7 +217,7 @@ def main(argv: list[str] | None = None) -> int:
             return 10
         return 0
 
-    if not checked(["git", "push"]):
+    if not push_audited_tree(audited):
         say("The commit is local; the push failed and needs attention.")
         return 9
     say("Price refresh committed and pushed.")
