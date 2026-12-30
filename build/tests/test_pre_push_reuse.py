@@ -70,6 +70,10 @@ def git(repo: Path, *args: str, env: dict[str, str] | None = None) -> subprocess
 
 def commit_setup(repo: Path, message: str) -> None:
     git(repo, "add", "-A")
+    # Once these files are committed, the clone already matches them and the
+    # baseline commit has nothing to record.
+    if not git(repo, "status", "--porcelain").stdout.strip():
+        return
     done = git(repo, "commit", "--quiet", "-m", message)
     if done.returncode:
         raise AssertionError(f"setup commit failed: {done.stdout}{done.stderr}")
