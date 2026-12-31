@@ -109,7 +109,7 @@ class PrePushReuseTest(unittest.TestCase):
         git(cls.base, "config", "commit.gpgsign", "false")
         commit_setup(cls.base, "test: baseline")
         cls.baseline = git(cls.base, "rev-parse", "HEAD").stdout.strip()
-        subprocess.run(["git", "init", "--quiet", "--bare", str(cls.remote)], check=True)
+        subprocess.run(["git", "init", "--quiet", "--bare", "-b", "main", str(cls.remote)], check=True)
         git(cls.base, "remote", "set-url", "origin", str(cls.remote))
 
     baseline: str
@@ -127,7 +127,7 @@ class PrePushReuseTest(unittest.TestCase):
             self.log.unlink()
         # Each case starts with the remote level with the baseline. Moving the
         # bare remote's ref directly sends nothing, so no hook runs here.
-        moved = git(self.remote, "fetch", "--quiet", "--force", str(self.base), "+refs/heads/main:refs/heads/main")
+        moved = git(self.remote, "fetch", "--quiet", "--update-shallow", "--force", str(self.base), "+refs/heads/main:refs/heads/main")
         self.assertEqual(moved.returncode, 0, moved.stderr)
         git(self.base, "branch", "--set-upstream-to=origin/main")
 
@@ -228,7 +228,7 @@ class PrePushReuseTest(unittest.TestCase):
         (build / "build.py").write_text(STUB_BUILD, encoding="utf-8", newline="\n")
         commit_setup(self.base, "test: stub the refresh steps")
         stub_head = git(self.base, "rev-parse", "HEAD").stdout.strip()
-        moved = git(self.remote, "fetch", "--quiet", "--force", str(self.base), "+HEAD:refs/heads/main")
+        moved = git(self.remote, "fetch", "--quiet", "--update-shallow", "--force", str(self.base), "+HEAD:refs/heads/main")
         self.assertEqual(moved.returncode, 0, moved.stderr)
         git(self.base, "update-index", "-q", "--refresh")
         self.assertEqual(git(self.base, "status", "--porcelain").stdout.strip(), "")
